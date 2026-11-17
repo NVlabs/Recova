@@ -1,0 +1,91 @@
+{
+  "run_directory": "runs/20261029T233012.59943_828f3a",
+  "threshold_mm": 10.0,
+  "divergence": {
+    "object": "pencil_sleeve",
+    "from_s": 24.0,
+    "to_s": 25.5,
+    "clean_frames_before_after": [
+      288,
+      306
+    ],
+    "real_moved_mm": 35.93132438114953,
+    "sim_moved_mm": 7.808035232867349,
+    "difference_mm": 28.272355258729444,
+    "real_move_xy_mm": [
+      2.1439739676258895,
+      -35.86730331945145
+    ],
+    "sim_move_xy_mm": [
+      1.8030383884313772,
+      -7.597003801995933
+    ],
+    "phases": [
+      {
+        "index": 5,
+        "start_s": 24.0,
+        "end_s": 31.933,
+        "label": "p5 24.0-31.9 s (right open -> left close)",
+        "after": "right open"
+      }
+    ],
+    "finger_contacts_inside": [
+      {
+        "finger_body": "left_left_link_finger",
+        "object": "apple_pencil",
+        "first_time_s": 19.964170557022133,
+        "last_time_s": 55.28958987998957,
+        "contact_duration_s": 2.2720449555713564,
+        "max_normal_force_N": 11.671693611406987
+      }
+    ],
+    "first_contacts_inside": {},
+    "deepest_contact": null,
+    "end_effector_error_mm": {
+      "left": {
+        "mean_mm": 10.807368421052631,
+        "max_mm": 16.91
+      },
+      "right": {
+        "mean_mm": 14.06842105263158,
+        "max_mm": 19.16
+      }
+    },
+    "gripper_commands": {
+      "left_gripper": {
+        "at_start": 0.038333850201880765,
+        "at_end": 0.0475
+      },
+      "right_gripper": {
+        "at_start": 0.028820904361248696,
+        "at_end": 0.03842720021037869
+      }
+    },
+    "other_objects": {},
+    "images": {
+      "24.00": {
+        "main": "tasks/assemble_pen/20260919T225734798480-da43d0cd/build/alignment/20261029T233012.59943_828f3a/divergence/main_t0024.00_sidebyside.png",
+        "bottom": "tasks/assemble_pen/20260919T225734798480-da43d0cd/build/alignment/20261029T233012.59943_828f3a/divergence/bottom_t0024.00_sidebyside.png",
+        "left": "tasks/assemble_pen/20260919T225734798480-da43d0cd/build/alignment/20261029T233012.59943_828f3a/divergence/left_t0024.00_sidebyside.png",
+        "right": "tasks/assemble_pen/20260919T225734798480-da43d0cd/build/alignment/20261029T233012.59943_828f3a/divergence/right_t0024.00_sidebyside.png"
+      },
+      "24.75": {
+        "main": "tasks/assemble_pen/20260919T225734798480-da43d0cd/build/alignment/20261029T233012.59943_828f3a/divergence/main_t0024.75_sidebyside.png",
+        "bottom": "tasks/assemble_pen/20260919T225734798480-da43d0cd/build/alignment/20261029T233012.59943_828f3a/divergence/bottom_t0024.75_sidebyside.png",
+        "left": "tasks/assemble_pen/20260919T225734798480-da43d0cd/build/alignment/20261029T233012.59943_828f3a/divergence/left_t0024.75_sidebyside.png",
+        "right": "tasks/assemble_pen/20260919T225734798480-da43d0cd/build/alignment/20261029T233012.59943_828f3a/divergence/right_t0024.75_sidebyside.png"
+      },
+      "25.50": {
+        "main": "tasks/assemble_pen/20260919T225734798480-da43d0cd/build/alignment/20261029T233012.59943_828f3a/divergence/main_t0025.50_sidebyside.png",
+        "bottom": "tasks/assemble_pen/20260919T225734798480-da43d0cd/build/alignment/20261029T233012.59943_828f3a/divergence/bottom_t0025.50_sidebyside.png",
+        "left": "tasks/assemble_pen/20260919T225734798480-da43d0cd/build/alignment/20261029T233012.59943_828f3a/divergence/left_t0025.50_sidebyside.png",
+        "right": "tasks/assemble_pen/20260919T225734798480-da43d0cd/build/alignment/20261029T233012.59943_828f3a/divergence/right_t0025.50_sidebyside.png"
+      }
+    }
+  },
+  "objects_scored": [
+    "apple_pencil",
+    "pencil_sleeve"
+  ],
+  "hint": "between 24.0 s and 25.5 s the fingers touch apple_pencil but pencil_sleeve moves 36 mm in the video and 8 mm in the simulation: the grasp does not take hold (grasp height, friction, tab geometry) or the contact is with the wrong part"
+}

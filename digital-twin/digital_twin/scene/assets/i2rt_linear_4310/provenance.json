@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/i2rt-robotics/i2rt",
+  "commit": "5b72c47239bd056d0fa6c1a39edeb0537c89443c",
+  "source_path": "i2rt/robot_models/gripper/linear_4310",
+  "license": "MIT; see LICENSE",
+  "files_sha256": {
+    "linear_4310.xml": "5efce6081df033204b5d9fb7fb4363c3a7680e21d907d20e0483abee17465ad9",
+    "LICENSE": "7cd0a0224a287ebd6c45703eb6623d264c7810f8958d65de8f99e87ccd9f4891",
+    "assets/gripper.stl": "d949c401186197d842ca8f9b23bfcbf24bed8461b421df06093c65e4ead21f5d",
+    "assets/tip_right.stl": "8f620aae9c15e00e2ea4e5bf5e9a49e7edb2d23128b8955cfacc0da8da45c72f",
+    "assets/tip_left.stl": "03d94f53d7b5e9e1871ea6f3925c68d7a2f894b08e0c575fa0b9ed4024684ff7"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "objects": {
+    "apple_pencil": {
+      "position": [
+        0.42,
+        0.122,
+        0.74985
+      ],
+      "quaternion": [
+        0.45243470931178265,
+        0.0,
+        0.0,
+        -0.8917975296052141
+      ]
+    },
+    "pencil_sleeve": {
+      "position": [
+        0.464,
+        -0.127,
+        0.7461
+      ],
+      "quaternion": [
+        0.7193398003386512,
+        0.0,
+        0.0,
+        -0.6946583704589973
+      ]
+    },
+    "pencil_tray": {
+      "position": [
+        0.46393020100659504,
+        -0.1250012183459618,
+        0.74765
+      ],
+      "quaternion": [
+        0.7193398003386512,
+        0.0,
+        0.0,
+        -0.6946583704589973
+      ]
+    }
+  },
+  "packaging_revision": {
+    "paper_fold_height_m": 0.03,
+    "sleeve_table_sliding_friction": 0.65,
+    "evidence": "Review feedback on the first replay (runs/20261029T233012.59943_828f3a): the left gripper closed at 16 s with its grasp site 10 mm short of the pull tab in world x and at the foot height of the 14 mm fold (site z 0.7473 m, fold base 0.7487 m), pinching only the lowest millimetres of the paper; the tab was never held and the tray never slid out. Raising the fold to 30 mm (the upper limit of the revision range, as used by the accepted reinsert_pen twin) lets the same fingertips meet more paper; width, mass per height and position are otherwise unchanged and the fold stays a single rigid plate. The sleeve/table sliding friction is set to 0.65, the friction the inherited contact already used (maximum of worktop 0.65 and sleeve bottom 0.22), so only the fold height is intended to change; the explicit sleeve/table contact pair also carries the revision's solref/solimp, a small side effect. The 30 mm height is a test hypothesis chosen to compensate an arm-reach discrepancy, not a measured paper height; the real fold height is not known from the videos."
+  },
+  "task_evidence": "Same task and hardware as the accepted assemble_pen twin, but a different recording whose pencil and sleeve start in different places: the pencil lies further from the right arm, rotated with its tip towards the lower right of the top image, and the sleeve/tray lies almost square to the table edge.",
+  "evidence": "Initial poses estimated from the first frame of this recording's top camera (not surveyed): pixel positions were read from the 40 px grid and converted to the table plane z=0.746 m with the calibrated top camera (`locate`, 0.5 px reprojection RMS). Pencil: flat end at pixel (182,227), tip at (259,282), i.e. world (0.469,0.189) to (0.371,0.054); centre (0.420,0.122), yaw -126.2 deg with local +x towards the tip (accepted convention); length 166 mm matches the Apple Pencil Pro specification. Sleeve/tray: outline centre pixel (365,233) -> world (0.464,-0.127); long edge tilted about 2 deg (right end higher) -> yaw -88 deg, same orientation convention as the accepted layout (open end with the tray step at image left). The tray keeps the accepted 2 mm offset along the sleeve axis and the accepted z values. Packaging dimensions, masses, contact settings, cameras and robot base registration are inherited unchanged from the accepted assemble_pen twin and are estimates from one recording."
+}

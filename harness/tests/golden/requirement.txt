@@ -1,0 +1,12 @@
+Task instruction: "Draw a tile from the wall."
+Operator notes on how the policy behaves: "The policy lays the tile flat before standing it up."
+
+Images [1]-[4]: the scene at the START of the task (top camera, bottom camera, left wrist camera, right wrist camera).
+
+Write the completion requirement for this task: a concise, objectively
+checkable description of what the scene must look like once the task has been
+fully completed (object positions/arrangement, gripper state, anything that
+must NOT have changed). 1-3 sentences, only about the final scene state, and
+verifiable purely from camera images.
+
+Reply with JSON exactly like: {"requirement": "<the requirement>"}

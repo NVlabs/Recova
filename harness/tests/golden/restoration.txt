@@ -1,0 +1,19 @@
+A recovery is being performed on a robot manipulation scene.
+Recovery instruction: "Place the drawn tile back onto the tile wall."
+
+Images [1]-[4]: the scene BEFORE the task started (top camera, bottom camera, left wrist camera, right wrist camera).
+Images [5]-[8]: the CURRENT scene (top camera, bottom camera, left wrist camera, right wrist camera).
+
+Has the recovery been completed? The INITIAL images define what a valid
+pre-task state looks like — judge purely by comparing the CURRENT scene
+against them. If the current arrangement matches the initial one (or is an
+equivalently workable starting state), the scene IS restored, regardless of
+how the recovery instruction is worded. Exact object positions need not
+match. Answer false only when a disturbance relative to the initial scene is
+still clearly present (objects displaced, fallen, or missing compared to the
+initial images). If the recovery instruction names a group (a row, wall, or
+stack) that does not exist yet, one correctly placed object counts as its
+first member. An extra object moved by mistake counts as a disturbance
+until it reaches a valid position — lying loose on the table is not one.
+
+Reply with JSON exactly like: {"restored": true/false, "reason": "<one short sentence>"}

@@ -1,0 +1,17 @@
+Task instruction: "Draw a tile from the wall."
+Completion requirement: "One more tile stands at the end of the hand row."
+
+Images [1]-[4]: the scene at the START of the task (top camera, bottom camera, left wrist camera, right wrist camera).
+Images [5]-[8]: the CURRENT scene (top camera, bottom camera, left wrist camera, right wrist camera).
+
+Has the task been fully completed — does the CURRENT scene satisfy the
+completion requirement? Compare against the initial scene to judge what has
+changed. Be strict: answer true only when the requirement is clearly and
+completely satisfied in the current images; partial progress or an ambiguous
+view is false. If the requirement names a group (a row, wall, or stack) that
+does not exist yet, one correctly placed object counts as its first member.
+Check EVERY moved object, not just the most visible one: if any object left
+its initial position but sits at no valid goal position (e.g. an extra one
+lying loose on the table), the task is NOT complete.
+
+Reply with JSON exactly like: {"complete": true/false, "reason": "<one short sentence>"}

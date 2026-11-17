@@ -1,0 +1,8 @@
+{
+  "task_name": "mahjong_recover",
+  "task": "Place the drawn tile back onto the tile wall.",
+  "completion_requirement": "",
+  "policy_behavior_notes": "",
+  "learned_recover_skills": [],
+  "sessions": []
+}

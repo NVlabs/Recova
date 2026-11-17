@@ -1,0 +1,144 @@
+{
+  "task": "Synthetic fixture: replay the recorded Cartesian pusher moving a block across the table.",
+  "scene": {
+    "model": "station.xml",
+    "objects": [
+      {
+        "name": "block",
+        "size": [
+          0.023,
+          0.022,
+          0.022
+        ],
+        "position": [
+          0,
+          0.012,
+          0.022
+        ],
+        "mass": 0.06,
+        "friction": [
+          0.4,
+          0.005,
+          0.0001
+        ],
+        "evidence": "Synthetic test object. Baseline intentionally has wrong width and lateral position."
+      }
+    ],
+    "parameters": [
+      {
+        "name": "block_size",
+        "element": "geom",
+        "target": "block_collision",
+        "attribute": "size",
+        "initial": [
+          0.023,
+          0.022,
+          0.022
+        ],
+        "lower": [
+          0.015,
+          0.018,
+          0.018
+        ],
+        "upper": [
+          0.028,
+          0.028,
+          0.028
+        ],
+        "units": "half-extents m",
+        "evidence": "Synthetic fixture caliper dimensions are 0.036 x 0.044 x 0.044 m; adjust half-extents accordingly."
+      },
+      {
+        "name": "block_initial_position",
+        "element": "body",
+        "target": "block",
+        "attribute": "pos",
+        "initial": [
+          0,
+          0.012,
+          0.022
+        ],
+        "lower": [
+          -0.01,
+          -0.02,
+          0.022
+        ],
+        "upper": [
+          0.01,
+          0.02,
+          0.028
+        ],
+        "units": "m",
+        "evidence": "Synthetic initial reference centre is [0,0,0.022] m; reference poses are simulated, not real."
+      }
+    ],
+    "tracked_bodies": [
+      "block"
+    ]
+  },
+  "replay": {
+    "format": "json",
+    "path": "actions.json",
+    "timing": "timestamps",
+    "last_hold_s": 0,
+    "interpolation": "linear",
+    "initial_state": "provided",
+    "initial_qpos": {
+      "slide_x": [
+        0
+      ]
+    },
+    "channels": [
+      {
+        "actuator": "pusher_x",
+        "column": 0,
+        "semantics": "position",
+        "unit": "m",
+        "mapping_evidence": "Recorded absolute translation target for the synthetic prismatic axis."
+      }
+    ]
+  },
+  "agent": {
+    "model": "gpt-6-astra",
+    "reasoning_effort": "max",
+    "api_key_env": "TWIN_API_KEY",
+    "max_output_tokens": 64000,
+    "max_output_tokens_limit": 128000,
+    "timeout_s": 3600,
+    "retries": 1,
+    "pricing": {
+      "model": "gpt-6-astra",
+      "input_per_million": 10.0,
+      "cached_input_per_million": 1.0,
+      "cache_write_per_million": 12.5,
+      "output_per_million": 50.0,
+      "long_context_threshold": 272000,
+      "long_input_multiplier": 2.0,
+      "long_output_multiplier": 1.5,
+      "as_of": "2026-09-17",
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-astra"
+    }
+  },
+  "render": {
+    "width": 480,
+    "height": 360,
+    "fps": 15,
+    "lookat": [
+      0.04,
+      0,
+      0.025
+    ],
+    "distance": 0.65
+  },
+  "output_dir": "../../runs",
+  "assumptions": [
+    "This entire example is synthetic and cannot establish real-world agreement."
+  ],
+  "observations": "observations.json",
+  "video": {
+    "path": "reference.mp4",
+    "source": "synthetic",
+    "time_offset_s": 0,
+    "alignment_evidence": "Generated from the exact same synthetic action timeline; endpoint display is rounded to video FPS."
+  }
+}

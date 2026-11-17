@@ -1,0 +1,152 @@
+{
+  "recording": "../../../data/recordings/reinsert_pen/20260920T050746052644-6d5f32ed",
+  "template": "../assemble_pen",
+  "template_station_sha256": "45a450816a423f7164764f60d39b48677d87f7ebe0cae7c9d99227e8d64caf8f",
+  "template_config_sha256": "0e2b6a33c0fb7b8917b2817c64ab713176e98e7ca98d927cf1b97818460cb33c",
+  "inherited_file_hashes": {
+    "assets/link1.stl": "2283bab1300cfdd1a04aaf09503093d7d6d19bf2144abf3429d563b596920903",
+    "assets/d405.stl": "8a9a84dd9c9a67687e5ad0b37a7ed334dbfea6b0f995fef28524cc8da5f21ed2",
+    "assets/link5.stl": "b32ece2e963cd028d68290a904223826070be52ce8f0988e3ad36bf75be3582f",
+    "assets/ultra_base.stl": "11d1916a48aba000a0e1046e70e19381400a09a2973ebd45894526e99b49bbe5",
+    "assets/table_wood.png": "24275d9c8a69aa85db1ae61ad010afa65e821f2f9a5665dba362d7d3b49eed2e",
+    "assets/link4.stl": "f6e980b8064a1396b17e87065de50286abf616f94b55e1ccff92e889218de220",
+    "assets/link3.stl": "5b51658509771514738d0f2271df5f271cd8ae0b6a4bf3787d8463d5ab582593",
+    "assets/link2.stl": "4fd4df2916be71391c6c6ea6ffbdb3c270ce67c71c2bb7d42d44736c0be2af98",
+    "calibration/cam3_cam_extrinsics_L.json.meta.json": "d2622f45d414030742f6bdc44a222298dc355840ed5f3723c7e8fe51f0f08174",
+    "calibration/cam3_cam_extrinsics_R.json.meta.json": "10c5715b8bca541c32e0c33fde43cebbf04f0b22263a80bb1b632bcd59da4b41",
+    "calibration/cam3_cam_extrinsics_R.json": "98c4b237bb1d652c6999cd1f67b9aec0a3bd032c3c56e4aab6f5d8c36692b9ff",
+    "calibration/front_cam_extrinsics_L.json.meta.json": "101945de22d31f1059d1f8bb2567234391914d67283b787c4dd04bbccbe28cf3",
+    "calibration/cam3_intrinsics.json": "df3b1c7ff68bf66e8ba801ee358d39650324de91caaf5e795264f2edd37b313f",
+    "calibration/front_cam_intrinsics.json": "df3b1c7ff68bf66e8ba801ee358d39650324de91caaf5e795264f2edd37b313f",
+    "calibration/front_cam_extrinsics_R.json": "32f9920ad62a666a0f283fc6cd55118b0616052f382606514dfe5a85288ae784",
+    "calibration/front_cam_extrinsics_R.json.meta.json": "613554d150c4dbbdca584f55218bc9d7b7989a21c45b79a81af81f19610645a8",
+    "calibration/cam3_cam_extrinsics_L.json": "ad96d692949064974ed13444319a34714f96e36c47d350026a60db465eb86b27",
+    "calibration/cam2_intrinsics.json": "df3b1c7ff68bf66e8ba801ee358d39650324de91caaf5e795264f2edd37b313f",
+    "calibration/front_cam_extrinsics_L.json": "0a361f28a5214d8ec081113eeab17686bfb5aea2fd0ca2cce0a671d20124232a",
+    "calibration/cam0_intrinsics.json": "df3b1c7ff68bf66e8ba801ee358d39650324de91caaf5e795264f2edd37b313f"
+  },
+  "sample_count": 1164,
+  "duration_s": 38.79987978935242,
+  "gripper_motor_endpoint_changes": {
+    "left": {
+      "before": [
+        6.42462043183032,
+        1.0713740749217973
+      ],
+      "after": [
+        6.363965819790952,
+        1.1099031052109556
+      ]
+    },
+    "right": {
+      "before": [
+        6.598191805905241,
+        1.2243457694361783
+      ],
+      "after": [
+        6.579499504081788,
+        1.2170977340352476
+      ]
+    }
+  },
+  "packaging_revision": {
+    "paper_fold_height_m": 0.03,
+    "sleeve_table_sliding_friction": 0.22,
+    "evidence": "The previous full run reaches closure at34.5s but reopens as the rigid upright paper catches the withdrawing finger. Three passive 10mm sections preserve the 30mm envelope and mass while allowing local bending. The paper surface uses a 2ms contact time constant to prevent deep fingertip overlap; other friction and contact priorities are retained. A current saved-state12\u201337s diagnostic retains the pencil and ends0.124mm extended with0.665mm maximum contact penetration. These are effective reconstruction estimates, not independently measured material properties.",
+    "paper_upright_bending": {
+      "segments": 3,
+      "stiffness": 0.008,
+      "damping": 0.00013
+    },
+    "paper_surface_contact": {
+      "time_constant_s": 0.002,
+      "solmix": 1000
+    }
+  },
+  "layout": {
+    "objects": {
+      "apple_pencil": {
+        "position": [
+          0.33920107862174015,
+          0.0032374395531927207,
+          0.7672
+        ],
+        "quaternion": [
+          0.6756406587221108,
+          -0.03129909342918961,
+          -0.028732029155032264,
+          -0.7360057999314253
+        ]
+      },
+      "pencil_sleeve": {
+        "position": [
+          0.3158639814608907,
+          -0.1754225164976948,
+          0.7461
+        ],
+        "quaternion": [
+          0.6762513062595986,
+          0.0,
+          0.0,
+          -0.7366710057971513
+        ]
+      },
+      "pencil_tray": {
+        "position": [
+          0.3316571246502997,
+          0.008902133585246663,
+          0.74765
+        ],
+        "quaternion": [
+          0.6762513062595986,
+          0.0,
+          0.0,
+          -0.7366710057971513
+        ]
+      }
+    },
+    "keyframe_times_s": [
+      0,
+      6,
+      10,
+      14,
+      16,
+      18,
+      20,
+      24,
+      26,
+      30,
+      34,
+      36
+    ],
+    "task_evidence": "The video starts with a partly open package and a pencil tilted onto the sleeve. The left gripper lifts and reseats the pencil; both arms then close the package.",
+    "evidence": "Initial object poses retain the preceding reinsert reconstruction:185mm initial drawer extension, yaw-1.65627rad, pencil5mm longitudinal/+8mm lateral in the tray and pitched0.085rad. All initial poses and robot base registrations are unchanged by this correction. These are reconstructed estimates, not surveyed poses.",
+    "packaging_revision": {
+      "paper_fold_height_m": 0.03,
+      "sleeve_table_sliding_friction": 0.22,
+      "evidence": "The previous full run reaches closure at34.5s but reopens as the rigid upright paper catches the withdrawing finger. Three passive 10mm sections preserve the 30mm envelope and mass while allowing local bending. The paper surface uses a 2ms contact time constant to prevent deep fingertip overlap; other friction and contact priorities are retained. A current saved-state12\u201337s diagnostic retains the pencil and ends0.124mm extended with0.665mm maximum contact penetration. These are effective reconstruction estimates, not independently measured material properties.",
+      "paper_upright_bending": {
+        "segments": 3,
+        "stiffness": 0.008,
+        "damping": 0.00013
+      },
+      "paper_surface_contact": {
+        "time_constant_s": 0.002,
+        "solmix": 1000
+      }
+    }
+  },
+  "assumptions": [
+    "All 1,164 source actions are replayed once with their original timestamps; no smoothing, clipping or retiming.",
+    "The video starts with a partly open package and a pencil tilted onto the sleeve. The left gripper lifts and reseats the pencil; both arms then close the package.",
+    "The accepted cameras, robot base registration, YAM/D405 meshes, table, visual materials, solver and controllers are retained. The passive paper fold and sleeve/table contact have the explicit reconstruction revision described below.",
+    "Pencil, sleeve and tray are independent free bodies. The inherited paper joints are passive. No grasp attachment, object trajectory or prescribed drawer motion is added.",
+    "Packaging properties, camera extrinsics and wrist mounts retain the documented reconstruction estimates. Lens distortion and exposure are not simulated.",
+    "Normalized gripper commands retain the accepted 47.5mm travel mapping and bounded effective servo; session motor endpoints are saved as provenance.",
+    "One local replay, zero API calls, then wait for human review.",
+    "Initial object poses retain the preceding reinsert reconstruction:185mm initial drawer extension, yaw-1.65627rad, pencil5mm longitudinal/+8mm lateral in the tray and pitched0.085rad. All initial poses and robot base registrations are unchanged by this correction. These are reconstructed estimates, not surveyed poses.",
+    "Paper-fold height is 30 mm, retaining width, thickness, mass per area and the existing passive attachment joints. The sleeve/worktop pair uses sliding friction 0.22, torsion .002 and rolling .00005; other friction coefficients are retained. The previous full run reaches closure at34.5s but reopens as the rigid upright paper catches the withdrawing finger. Three passive 10mm sections preserve the 30mm envelope and mass while allowing local bending. The paper surface uses a 2ms contact time constant to prevent deep fingertip overlap; other friction and contact priorities are retained. A current saved-state12\u201337s diagnostic retains the pencil and ends0.124mm extended with0.665mm maximum contact penetration. These are effective reconstruction estimates, not independently measured material properties.",
+    "The upright paper is divided into 3 sections with passive ball bends: stiffness 0.008 Nm/rad and damping 0.00013 Nms/rad. These effective compliance estimates let the tab yield during the closing push and finger withdrawal.",
+    "Paper surface contact uses a 0.002 s time constant, unit damping ratio and solver mixing weight 1000. Bending occurs at the passive paper joints; the stiffer contact surface limits fingertip penetration. Friction, contact priorities and all non-paper contact settings are retained."
+  ]
+}

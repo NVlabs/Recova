@@ -1,0 +1,71 @@
+{
+  "objects": {
+    "apple_pencil": {
+      "position": [
+        0.3216646179403282,
+        0.06124436833780409,
+        0.7515499999999999
+      ],
+      "quaternion": [
+        0.698293679598596,
+        0,
+        0,
+        -0.7158113836987041
+      ]
+    },
+    "pencil_sleeve": {
+      "position": [
+        0.3245164508135133,
+        -0.21653782272328398,
+        0.7461
+      ],
+      "quaternion": [
+        0.7094668792096674,
+        0,
+        0,
+        -0.7047387794810891
+      ]
+    },
+    "pencil_tray": {
+      "position": [
+        0.3216646179403282,
+        0.06124436833780409,
+        0.7461
+      ],
+      "quaternion": [
+        0.698293679598596,
+        0,
+        0,
+        -0.7158113836987041
+      ]
+    }
+  },
+  "keyframe_times_s": [
+    0,
+    5,
+    8,
+    10,
+    12,
+    15,
+    20,
+    30,
+    35,
+    38,
+    40,
+    42,
+    44
+  ],
+  "task_evidence": "The pencil starts seated in a detached tray. The left gripper grasps the tray sides and makes alignment adjustments toward the sleeve, then releases and pushes the paper end while the right hand braces and closes the package.",
+  "evidence": "Initial sleeve pose and all longitudinal object positions retain the top-camera reconstruction. Tray and seated pen are shifted12mm toward the arm to centre the approach. Wrist imagery and contact diagnostics constrain these initial-pose estimates; they are not measured 3D poses. Cameras and robot bases remain unchanged.",
+  "inherited_packaging_revision": "The template already contains its accepted three-section passive paper model, 2ms paper surface contact and explicit sleeve/table friction. No packaging revision is reapplied.",
+  "box_fit": {
+    "outer_width_increase_m": 0.006,
+    "entrance_bevel_m": 0.006,
+    "gripper_friction": [
+      0.3,
+      0.001,
+      3e-05
+    ],
+    "evidence": "Detached-tray grasp fits a53mm outer tray and56mm sleeve width (6mm increase), giving held opening0.571 versus recorded0.576; the47mm template gives0.509. The pencil recess, object lengths/heights, estimated masses, paper model and visual materials are preserved; rectangular body inertias reflect the revised width. Four separate sleeve panels have6mm entrance bevels through their1.2mm thickness so the detached tray can feed into the hollow sleeve. Effective finger sliding/torsional/rolling friction is estimated as0.3/0.001/0.00003 for this packaging contact; controller gains/force limits and all other contact settings are retained. These estimates were selected from bounded checks, not independent dimension or friction measurements."
+  }
+}

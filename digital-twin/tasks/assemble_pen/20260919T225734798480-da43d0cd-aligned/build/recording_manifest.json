@@ -1,0 +1,25 @@
+{
+  "recording": "data/recordings/assemble_pen/20260919T225734798480-da43d0cd",
+  "hashed_at": "2026-11-01T19:35:57.125337+00:00",
+  "files": {
+    "action-left-pos.npy": "92d0f2b29f303360119eb6728a23b0007509abc7abe681b3568ec0072de44962",
+    "action-right-pos.npy": "3766968a41d4eac5336aa69058a2e5eb5240a4c02103af5d49f7d31bb9ef4fad",
+    "action-source.json": "38dca182c79efd6d8edb244a491cd09b82935ce226c674f5ed42d36eac33172e",
+    "bottom_camera-images-rgb.mp4": "292b1666279a541294c970100bf7507b5faf636c97af4a9305ad519b79ebb0f3",
+    "clipped.npy": "bb76bc4dc2ec54360482fb38c2b596f6a026a72ed5883bf7c5acab6204e311c6",
+    "left-gripper_pos.npy": "2ed29a43e0ce19636295e24e94bed17608cec4bdd4006e7617595a9f0e2c0d42",
+    "left-joint_pos.npy": "93e178c45d6ff5e7c87b1bad39768b1b6b2b04be86895e1fd0a3e25d42c81559",
+    "left_camera-images-rgb.mp4": "327dd3b4d96161b6d64f83a3432126b29deaab9e2c5bb6ff761a6439f12a3661",
+    "metadata.json": "55557081822ba2f22a2b1b7e64e7c0d1ed5182bfcc41f100b3b3dafffea5d4d7",
+    "qc_report.json": "82633c241a6b27e2230efa202dc0afc22cd0e3178eca64a1b04691c76751430f",
+    "raw_gello.npy": "5f78f7330cac406aa180e4f543ed0c7c8027cb8d29adf2dcf4070bced8061789",
+    "right-gripper_pos.npy": "318e5ea8890dabf9d9216b2ffc9d9e5b25f139149af526f032af0ef32b8f1259",
+    "right-joint_pos.npy": "b07b80e461801c6a33cbd54c56a107db6693d8ee9d60cfbfd4146a48d7799695",
+    "right_camera-images-rgb.mp4": "8358f642a0b4e2aaf8bad0b80e48531b5a1422b8984da0dc0efe4df8a9113719",
+    "step_id.npy": "84c92182aa1f473185017b4aca184b62905ea2a4ae898f70033f29ddd62f3ab2",
+    "steps.jsonl": "0171122d2f5b834233e6c8cca97d44bedd1415685124f4e9ca9e6a15ff89b61b",
+    "timestamp.npy": "2c4ec356d96d76462104d76da6814e0e6ceacb05e299908f003609999885729f",
+    "timing.npz": "6155b3b7485bfbcbe7318920388575326b44d129cf830442818264093ee52bb0",
+    "top_camera-images-rgb.mp4": "e20949ecd1219ed7044b5015aca26afe608942b7a56a6474652e8e70321823b2"
+  }
+}

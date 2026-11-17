@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+-->
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>YAM · Fail-Recover</title>
+<style>
+  :root {
+    --bg: #0c0d10; --panel: #111318; --card: #16181e; --line: #22252c;
+    --text: #e8eaed; --muted: #878e9a; --faint: #565d68;
+    --green: #3dd68c; --amber: #f5a524; --violet: #a78bfa; --red: #f0605e;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 14px/1.5 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+  .micro {
+    font-size: 10.5px; font-weight: 600; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--faint);
+  }
+
+  /* ---- header ------------------------------------------------------------ */
+  header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 0 20px; height: 52px; border-bottom: 1px solid var(--line);
+    flex: none;
+  }
+  .wordmark { font-size: 14px; font-weight: 650; letter-spacing: .02em; }
+  .wordmark span { color: var(--faint); font-weight: 400; }
+  #pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 3px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    letter-spacing: .06em; text-transform: uppercase;
+    border: 1px solid var(--line); color: var(--muted); transition: all .25s;
+  }
+  #pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%;
+                  background: currentColor; }
+  #pill.rollout  { color: var(--green);  border-color: color-mix(in srgb, var(--green) 40%, transparent); }
+  #pill.vlm_check, #pill.intervening, #pill.awaiting_human,
+  #pill.intervene_menu, #pill.manual_adjust
+                 { color: var(--amber);  border-color: color-mix(in srgb, var(--amber) 40%, transparent); }
+  #pill.takeover, #pill.recover_policy
+                 { color: var(--violet); border-color: color-mix(in srgb, var(--violet) 40%, transparent); }
+  #pill.moving, #pill.starting { color: var(--muted); }
+  #pill.rollout::before, #pill.vlm_check::before, #pill.awaiting_human::before,
+  #pill.takeover::before, #pill.recover_policy::before,
+  #pill.intervene_menu::before, #pill.manual_adjust::before {
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse { 50% { opacity: .35; } }
+  #session-dir { margin-left: auto; font-size: 12px; color: var(--faint);
+                 white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #conn { font-size: 12px; color: var(--faint); }
+  #conn.live { color: var(--green); }
+
+  /* ---- layout ------------------------------------------------------------ */
+  main { flex: 1; display: flex; min-height: 0; }
+
+  /* ---- left: dialog -------------------------------------------------------- */
+  .dialog {
+    width: 370px; flex: none; border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; min-height: 0; background: var(--panel);
+  }
+  .dialog .micro { padding: 14px 18px 8px; }
+  #log { flex: 1; overflow-y: auto; padding: 0 14px 16px; scrollbar-width: thin; }
+  .entry {
+    margin-top: 8px; padding: 8px 12px; border-radius: 8px;
+    background: var(--card); border-left: 2px solid var(--line);
+    font-size: 13px; color: var(--muted); word-wrap: break-word;
+  }
+  .entry b { color: var(--text); font-weight: 600; }
+  .entry .tag {
+    display: inline-block; font-size: 10px; font-weight: 700;
+    letter-spacing: .1em; padding: 1px 7px; border-radius: 4px; margin-bottom: 4px;
+  }
+  .entry.vlm-continue  { border-left-color: var(--faint); }
+  .entry.vlm-continue .tag { background: #22252c; color: var(--muted); }
+  .entry.vlm-intervene { border-left-color: var(--amber); color: var(--text); }
+  .entry.vlm-intervene .tag { background: color-mix(in srgb, var(--amber) 18%, transparent); color: var(--amber); }
+  .entry.vlm-finished  { border-left-color: var(--green); color: var(--text); }
+  .entry.vlm-finished .tag { background: color-mix(in srgb, var(--green) 18%, transparent); color: var(--green); }
+  .entry.vlm-requirement { border-left-color: var(--violet); color: var(--text); }
+  .entry.vlm-requirement .tag { background: color-mix(in srgb, var(--violet) 18%, transparent); color: var(--violet); }
+  .entry.alert { border-left-color: var(--amber); color: var(--text); }
+  .entry.error { border-left-color: var(--red); color: #ffb4b2; }
+  .entry.save-success { border-left-color: var(--green); color: var(--text); }
+  .entry.save-recover { border-left-color: var(--violet); color: var(--text); }
+  .entry.save-success .tag { background: color-mix(in srgb, var(--green) 18%, transparent); color: var(--green); }
+  .entry.save-recover .tag { background: color-mix(in srgb, var(--violet) 18%, transparent); color: var(--violet); }
+  .entry.save-expand { border-left-color: var(--amber); color: var(--text); }
+  .entry.save-expand .tag { background: color-mix(in srgb, var(--amber) 18%, transparent); color: var(--amber); }
+
+  /* ---- center: cameras ----------------------------------------------------- */
+  .view {
+    flex: 1; min-width: 0; display: flex; flex-direction: column;
+    gap: 10px; padding: 16px; position: relative;
+  }
+  .cam { position: relative; border-radius: 10px; overflow: hidden;
+         background: #000; border: 1px solid var(--line); }
+  .cam img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .cam .chip {
+    position: absolute; top: 8px; left: 8px; padding: 2px 8px;
+    font-size: 10px; font-weight: 700; letter-spacing: .12em;
+    color: var(--muted); background: rgba(10,11,13,.72); border-radius: 4px;
+  }
+  #cam-top { flex: 1.9; min-height: 0; }
+  .wrists { flex: 1; min-height: 0; display: flex; gap: 10px; }
+  .wrists .cam { flex: 1; }
+  #banner {
+    position: absolute; left: 28px; right: 28px; top: 28px; z-index: 5;
+    padding: 14px 18px; border-radius: 10px; display: none;
+    background: rgba(17,19,24,.92); backdrop-filter: blur(4px);
+    border: 1px solid var(--amber);
+  }
+  #banner.show { display: block; }
+  #banner.takeover { border-color: var(--violet); }
+  #banner .micro { color: var(--amber); margin-bottom: 3px; }
+  #banner.takeover .micro { color: var(--violet); }
+  #banner p { font-size: 14px; color: var(--text); }
+  #banner-recovery { color: var(--green); margin-top: 4px; }
+  #banner-recovery:empty { display: none; }
+
+  /* ---- right: control ------------------------------------------------------ */
+  .panel {
+    width: 300px; flex: none; border-left: 1px solid var(--line);
+    background: var(--panel); padding: 16px 18px; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 18px; scrollbar-width: thin;
+  }
+  .panel section { display: flex; flex-direction: column; gap: 8px; }
+  textarea {
+    width: 100%; height: 60px; resize: vertical;
+    background: var(--card); color: var(--text);
+    border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px;
+    font: inherit; outline: none;
+  }
+  textarea:focus { border-color: var(--faint); }
+  input[type="number"] {
+    width: 72px; background: var(--card); color: var(--text);
+    border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px;
+    font: inherit; outline: none; text-align: right;
+  }
+  input[type="number"]:focus { border-color: var(--faint); }
+  select {
+    background: var(--card); color: var(--text);
+    border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px;
+    font: inherit; outline: none;
+  }
+  select:focus { border-color: var(--faint); }
+  button {
+    width: 100%; padding: 9px 12px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--card); color: var(--text);
+    font: inherit; font-weight: 550; cursor: pointer; transition: background .15s;
+  }
+  button:hover:not(:disabled) { background: #1d2027; }
+  button:disabled { opacity: .32; cursor: default; }
+  button.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+  button.primary:hover:not(:disabled) { background: #fff; }
+  button.warn:hover:not(:disabled) { border-color: var(--red); color: var(--red); background: var(--card); }
+  .row { display: flex; gap: 8px; } .row button { flex: 1; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tile {
+    flex: 1; background: var(--card); border: 1px solid var(--line);
+    border-radius: 8px; padding: 10px 12px;
+  }
+  .tile .num { font-size: 24px; font-weight: 650; line-height: 1.2; }
+  .tile.success .num { color: var(--green); }
+  .tile.recover .num { color: var(--violet); }
+  .tile.expand .num { color: var(--amber); }
+  .tile.policyrec .num { color: #5ab3ff; }
+  .kv { display: flex; justify-content: space-between; gap: 10px;
+        font-size: 12.5px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+  .kv:last-child { border-bottom: none; }
+  .kv span:first-child { color: var(--faint); }
+  .kv span:last-child { color: var(--text); text-align: right; overflow: hidden;
+                        text-overflow: ellipsis; white-space: nowrap; }
+  .toggle { display: flex; align-items: center; justify-content: space-between;
+            gap: 10px; padding: 9px 12px; border-radius: 8px; cursor: pointer;
+            background: var(--card); border: 1px solid var(--line);
+            font-size: 13px; color: var(--muted); user-select: none; }
+  .toggle:hover:not(.unavailable) { background: #1d2027; }
+  .toggle.unavailable { opacity: .4; cursor: default; }
+  .toggle.on { color: var(--text); }
+  .switch { flex: none; width: 34px; height: 19px; border-radius: 999px;
+            background: var(--line); position: relative; transition: background .2s; }
+  .switch::after { content: ""; position: absolute; top: 2px; left: 2px;
+                   width: 15px; height: 15px; border-radius: 50%;
+                   background: var(--faint); transition: transform .2s, background .2s; }
+  .toggle.on .switch { background: color-mix(in srgb, var(--green) 35%, transparent); }
+  .toggle.on .switch::after { transform: translateX(15px); background: var(--green); }
+  #bar { height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; }
+  #bar div { height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  #vlm-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+             background: var(--faint); margin-right: 6px; }
+  #vlm-dot.busy { background: var(--amber); animation: pulse 1s infinite; }
+
+  /* ---- full-screen intervention alert (--intervention-alert / Display) ---- */
+  #alert {
+    position: fixed; inset: 0; z-index: 100; display: none;
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 2vh; padding: 2vh 2vw; text-align: center; color: #fff;
+    cursor: default; user-select: none; overflow: hidden;
+  }
+  #alert.show { display: flex; }
+  /* Traffic-light hues far apart in hue AND brightness (a bright green vs a
+     deep, pulsing red still reads under red-green colour blindness); dark
+     text on green, white on red. */
+  #alert.green   { background: #00e64d; color: #06261a; }
+  #alert.yellow  { background: #ffd21a; color: #2a2100; }
+  #alert.red     { background: #ff1a1a; color: #fff;
+                   animation: alert-red 1.2s ease-in-out infinite; }
+  #alert.offline { background: #2a2d34; color: #fff; }
+  @keyframes alert-red { 50% { background: #b30000; } }
+  /* fitAlertText() sets the exact px so the state word fills the screen width;
+     the 14vw here is only the pre-JS fallback. nowrap keeps it one line so the
+     measurement is the true single-line width. */
+  #alert-title { font-size: 14vw; font-weight: 800; letter-spacing: .01em;
+                 line-height: .92; white-space: nowrap; }
+  #alert-detail { font-size: clamp(20px, 4vw, 56px); max-width: 94vw;
+                  opacity: .92; word-wrap: break-word; }
+  #alert-hint { position: absolute; bottom: 28px; left: 0; right: 0; font-size: 13px;
+                font-weight: 600; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+  .hint { font-size: 12px; color: var(--faint); line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wordmark">YAM <span>/</span> Fail-Recover</div>
+  <div id="pill">standby</div>
+  <div id="session-dir"></div>
+  <div id="conn">connecting</div>
+</header>
+
+<main>
+  <aside class="dialog">
+    <div class="micro">Agent dialog</div>
+    <div id="log"></div>
+  </aside>
+
+  <div class="view">
+    <div id="banner">
+      <div class="micro" id="banner-label">Intervention needed</div>
+      <p id="banner-text"></p>
+      <p id="banner-recovery"></p>
+    </div>
+    <div class="cam" id="cam-top"><img id="img-top" alt=""><div class="chip">TOP</div></div>
+    <div class="wrists">
+      <div class="cam"><img id="img-left" alt=""><div class="chip">LEFT WRIST</div></div>
+      <div class="cam"><img id="img-right" alt=""><div class="chip">RIGHT WRIST</div></div>
+      <div class="cam"><img id="img-bottom" alt=""><div class="chip">BOTTOM</div></div>
+    </div>
+  </div>
+
+  <aside class="panel">
+    <section>
+      <div class="micro">Task name</div>
+      <textarea id="taskname" style="height:34px" placeholder="e.g. mahjong_draw — a known name loads its meta file (instruction/requirement/notes)"></textarea>
+      <div class="micro">Task instruction (new tasks)</div>
+      <textarea id="task" placeholder="e.g. Draw one tile from the tile wall."></textarea>
+      <div class="micro">Completion requirement</div>
+      <textarea id="requirement" placeholder="Final scene state, e.g. all bowls in one stack at the table center. Leave empty and the VLM writes it from the initial scene."></textarea>
+      <div class="micro">Policy behavior notes</div>
+      <textarea id="notes" placeholder="Optional, for the intervention check: how the policy stages the task, e.g. it first lays the tile flat, then stands it up, then inserts it."></textarea>
+      <button class="primary" id="btn-start">Start rollout</button>
+      <button class="warn" id="btn-stop">Stop rollout</button>
+    </section>
+
+    <section>
+      <div class="micro">Round</div>
+      <div class="row">
+        <button id="btn-intervene">Intervene</button>
+      </div>
+      <div id="iv-menu" style="display:none">
+        <div class="micro" style="margin-top:8px">manual intervention</div>
+        <div class="row">
+          <button id="iv-adjust">Adjust scene</button>
+          <button id="iv-expand">Expand demo</button>
+        </div>
+        <div class="row" style="margin-top:6px">
+          <input id="iv-annotation" list="iv-skills" type="text"
+                 placeholder="recover annotation (pick or type)"
+                 style="flex:2;min-width:0">
+          <datalist id="iv-skills"></datalist>
+          <button id="iv-recover" style="flex:1">Recover demo</button>
+        </div>
+      </div>
+      <div class="kv" id="label-row" style="display:none">
+        <span>pending label</span>
+        <span><b id="s-label"></b> <button id="btn-flip"
+          style="width:auto;padding:2px 10px;margin-left:8px">flip</button></span>
+      </div>
+      <div id="bar"><div></div></div>
+    </section>
+
+    <section>
+      <div class="micro">VLM monitor</div>
+      <div class="toggle" id="vlm-toggle">
+        <span id="vlm-label">—</span>
+        <div class="switch"></div>
+      </div>
+      <div class="kv"><span>completion every</span>
+        <span><input id="comp-every" type="number" min="10" step="10"> steps</span></div>
+      <div class="kv"><span>intervention every</span>
+        <span><input id="int-every" type="number" min="10" step="10"> steps</span></div>
+      <div class="kv"><span>history window</span>
+        <span><input id="hist-secs" type="number" min="0.5" step="0.5"> s</span></div>
+      <div class="kv"><span>history frames</span>
+        <span><input id="hist-frames" type="number" min="2" max="8" step="1"></span></div>
+      <div class="toggle" id="hold-comp">
+        <span>hold on completion check</span>
+        <div class="switch"></div>
+      </div>
+      <div class="toggle" id="hold-int">
+        <span>hold on intervention check</span>
+        <div class="switch"></div>
+      </div>
+      <div class="toggle" id="hold-rest">
+        <span>hold on restoration check</span>
+        <div class="switch"></div>
+      </div>
+      <div class="kv"><span>request layout</span>
+        <span><select id="vlm-layout">
+          <option>interleaved</option>
+          <option>interleaved-labeled</option>
+          <option>camera-major</option>
+          <option>composite</option>
+        </select></span></div>
+      <div class="kv"><span>recover timebox</span>
+        <span><input id="recover-steps" type="number" min="30" max="18000" step="50"> steps</span></div>
+    </section>
+
+    <section>
+      <div class="micro">Arms</div>
+      <div class="row">
+        <button id="btn-ready">Ready pose</button>
+        <button id="btn-home">Home</button>
+      </div>
+    </section>
+
+    <section>
+      <div class="micro">Display</div>
+      <div class="toggle" id="alert-toggle">
+        <span>intervention alert screen</span>
+        <div class="switch"></div>
+      </div>
+      <div class="hint">Green while the policy runs or idles, red when a human
+        must act. Enter on red opens this console for that intervention; Esc
+        leaves the mode. Turning it on here also goes browser-full-screen
+        (on the alert screen: click or F).</div>
+    </section>
+
+    <section>
+      <div class="micro">Recorded</div>
+      <div class="tiles">
+        <div class="tile success"><div class="num" id="n-success">0</div><div class="micro">success</div></div>
+        <div class="tile recover"><div class="num" id="n-recover">0</div><div class="micro">recover</div></div>
+        <div class="tile expand"><div class="num" id="n-expand">0</div><div class="micro">expand</div></div>
+        <div class="tile policyrec"><div class="num" id="n-policyrec">0</div><div class="micro">policy-rec</div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="micro">Status</div>
+      <div>
+        <div class="kv"><span>step</span><span class="num" id="s-step">—</span></div>
+        <div class="kv"><span>VLM check</span><span class="num"><i id="vlm-dot"></i><span id="s-vlm">—</span></span></div>
+        <div class="kv"><span>verdicts</span><span class="num" id="s-checks">—</span></div>
+        <div class="kv"><span>requirement</span><span id="s-req">—</span></div>
+        <div class="kv"><span>task</span><span id="s-task">—</span></div>
+        <div class="kv"><span>consec. interventions</span><span class="num" id="s-consec">—</span></div>
+
+        <div class="kv"><span>policy latency</span><span class="num" id="s-latency">—</span></div>
+        <div class="kv"><span>takeover</span><span id="s-ist">—</span></div>
+        <div class="kv"><span>instruction</span><span id="s-instr">—</span></div>
+      </div>
+    </section>
+  </aside>
+</main>
+
+<div id="alert">
+  <div id="alert-title"></div>
+  <div id="alert-detail"></div>
+  <div id="alert-hint"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let lastSeq = 0, prefilled = false, vlm = {available: false, enabled: false};
+
+function api(cmd, body) {
+  return fetch("/api/" + cmd, {method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(body || {})});
+}
+$("vlm-toggle").onclick = () => {
+  if (!vlm.available) return;
+  // Flip locally first: the control thread can be busy for seconds, and
+  // without this a second click would re-send the same value from stale state.
+  vlm.enabled = !vlm.enabled;
+  api("vlm", {enabled: vlm.enabled});
+};
+for (const [id, key] of [["comp-every", "completion"],
+                         ["int-every", "intervention"]]) {
+  $(id).addEventListener("change", () => {
+    const n = parseInt($(id).value, 10);
+    if (Number.isInteger(n) && n >= 10) api("check_every", {[key]: n});
+  });
+}
+let holdChecks = {};
+for (const [id, key] of [["hold-comp", "completion"],
+                         ["hold-int", "intervention"],
+                         ["hold-rest", "restoration"]]) {
+  $(id).onclick = () => api("pause_checks", {[key]: !holdChecks[key]});
+}
+$("hist-secs").addEventListener("change", () => {
+  const x = parseFloat($("hist-secs").value);
+  if (x >= 0.5) api("history", {window_secs: x});
+});
+$("hist-frames").addEventListener("change", () => {
+  const n = parseInt($("hist-frames").value, 10);
+  if (Number.isInteger(n) && n >= 2) api("history", {frames: n});
+});
+$("recover-steps").addEventListener("change", () => {
+  const n = parseInt($("recover-steps").value, 10);
+  if (Number.isInteger(n) && n >= 30) api("recover_max_steps", {steps: n});
+});
+$("vlm-layout").addEventListener("change",
+    () => api("vlm_layout", {layout: $("vlm-layout").value}));
+async function loadTaskMeta() {
+  // A known task name shows its saved meta text in the boxes (Start loads
+  // exactly these values and ignores edits — this makes that visible).
+  const name = $("taskname").value.trim();
+  if (!name) return;
+  try {
+    const m = await (await fetch("/api/task_meta?name="
+                                 + encodeURIComponent(name))).json();
+    if (!m.exists) return;
+    $("task").value = m.task || "";
+    $("requirement").value = m.completion_requirement || "";
+    $("notes").value = m.policy_behavior_notes || "";
+  } catch (e) { /* box stays as typed */ }
+}
+$("taskname").addEventListener("change", loadTaskMeta);
+$("btn-start").onclick  = () => api("start", {task_name: $("taskname").value.trim(),
+                                              instruction: $("task").value,
+                                              requirement: $("requirement").value,
+                                              notes: $("notes").value});
+$("btn-intervene").onclick = () => api("intervene");
+$("iv-adjust").onclick = () => api("intervene_choice", {mode: "adjust"});
+$("iv-expand").onclick = () => api("intervene_choice", {mode: "expand"});
+$("iv-recover").onclick = () => {
+  const a = $("iv-annotation").value.trim();
+  if (a) api("intervene_choice", {mode: "recover", annotation: a});
+};
+let skillsFor = "";   // task name the datalist was last filled for
+async function loadSkills() {
+  const name = $("taskname").value.trim();
+  if (!name || skillsFor === name) return;
+  try {
+    const r = await fetch("/api/task_meta?name=" + encodeURIComponent(name));
+    const m = await r.json();
+    $("iv-skills").innerHTML = (m.all_recover_skills || [])
+        .map(s => `<option value="${s.replaceAll('"', "&quot;")}">`).join("");
+    skillsFor = name;
+  } catch (e) { /* offline blip — retried on the next stream tick */ }
+}
+$("btn-flip").onclick   = () => api("flip_label");
+$("btn-stop").onclick   = () => api("stop");
+$("btn-ready").onclick  = () => api("ready");
+$("btn-home").onclick   = () => api("home");
+$("task").addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("btn-start").click(); }
+});
+
+const TAGS = {"vlm-continue": "VLM · continue", "vlm-intervene": "VLM · intervene",
+              "vlm-finished": "VLM · complete", "vlm-requirement": "VLM · requirement",
+              "save-success": "saved · success",
+              "save-recover": "saved · recover",
+              "save-expand": "saved · expand",
+              "alert": "notice", "error": "error"};
+function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+function addEntry(ev) {
+  const div = document.createElement("div");
+  div.className = "entry " + (ev.kind || "info");
+  const tag = TAGS[ev.kind];
+  div.innerHTML = (tag ? `<span class="tag">${tag}</span><br>` : "") + esc(ev.text);
+  const log = $("log");
+  log.appendChild(div);
+  while (log.children.length > 200) log.removeChild(log.firstChild);
+  log.scrollTop = log.scrollHeight;
+}
+
+function apply(s) {
+  if (!prefilled) {
+    prefilled = true;
+    if (s.instruction_prefill && !$("task").value) $("task").value = s.instruction_prefill;
+    if (s.task_prefill && !$("taskname").value) {
+      $("taskname").value = s.task_prefill;
+      loadTaskMeta();
+    }
+  }
+  $("pill").textContent = s.state;
+  $("pill").className = s.state;
+  $("session-dir").textContent = s.session_dir || "";
+  if (s.state === "recover_policy") {
+    // the main rollout is over — the step row tracks the recover attempt
+    $("s-step").textContent = "recover " + (s.recover_steps ?? 0)
+        + (s.recover_max_steps ? " / " + s.recover_max_steps : "");
+    $("bar").firstElementChild.style.width =
+        (100 * Math.min(1, (s.recover_steps || 0)
+                           / (s.recover_max_steps || 1))) + "%";
+  } else {
+    $("s-step").textContent = s.step + (s.max_steps ? " / " + s.max_steps : "");
+    $("bar").firstElementChild.style.width =
+        (100 * Math.min(1, s.step / (s.max_steps || 1))) + "%";
+  }
+  const v = s.vlm || {};
+  vlm = {available: !!v.available, enabled: !!v.enabled};
+  $("vlm-toggle").className = "toggle" + (v.enabled ? " on" : "")
+      + (v.available ? "" : " unavailable");
+  $("vlm-label").textContent = !v.available ? "unavailable — no API key"
+      : v.enabled ? "on" : "off";
+  $("vlm-dot").className = v.in_flight ? "busy" : "";
+  if (document.activeElement !== $("comp-every"))
+    $("comp-every").value = v.completion_every ?? "";
+  if (document.activeElement !== $("int-every"))
+    $("int-every").value = v.intervention_every ?? "";
+  if (document.activeElement !== $("hist-secs"))
+    $("hist-secs").value = v.history_window_secs ?? "";
+  if (document.activeElement !== $("hist-frames"))
+    $("hist-frames").value = v.history_frames ?? "";
+  holdChecks = v.hold_checks || {};
+  $("hold-comp").className = "toggle" + (holdChecks.completion ? " on" : "");
+  $("hold-int").className = "toggle" + (holdChecks.intervention ? " on" : "");
+  $("hold-rest").className = "toggle" + (holdChecks.restoration ? " on" : "");
+  if (document.activeElement !== $("vlm-layout") && v.layout)
+    $("vlm-layout").value = v.layout;
+  if (document.activeElement !== $("recover-steps"))
+    $("recover-steps").value = s.recover_max_steps ?? "";
+  $("s-vlm").textContent = !v.enabled ? "off"
+      : v.in_flight ? "checking…"
+      : v.next_check_in != null ? "in " + v.next_check_in + " steps" : "—";
+  $("s-checks").textContent = v.checks ?? "—";
+  $("s-req").textContent = {user: "operator", auto: "VLM-written",
+                            meta: "task meta"}[v.requirement_source] || "—";
+  $("s-req").title = v.requirement || "";
+  $("s-task").textContent = s.task_name ? s.task_name +
+      (s.round_kind === "demo" ? " (demo round)" : "") : "—";
+  $("s-consec").textContent = (s.consec ?? "—") + " / " + (s.consec_limit ?? "—");
+  $("label-row").style.display = s.pending_label ? "flex" : "none";
+  $("s-label").textContent = (s.pending_label || "").toUpperCase();
+  $("s-latency").textContent = s.policy_latency_ms ? s.policy_latency_ms + " ms" : "—";
+  $("s-ist").textContent = {policy_control: "—", reverse_sync: "syncing leaders…",
+                            leader_control: "HUMAN"}[s.intervention_state] || "—";
+  $("s-instr").textContent = s.instruction || "—";
+  $("n-success").textContent = s.counts ? s.counts.success : 0;
+  $("n-recover").textContent = s.counts ? s.counts.recover : 0;
+  $("n-expand").textContent = s.counts ? (s.counts.expand || 0) : 0;
+  $("n-policyrec").textContent = s.policy_recovered || 0;
+
+  const busy = !["standby", "idle"].includes(s.state);
+  $("btn-start").disabled  = busy || s.continuous;
+  $("btn-start").textContent = s.continuous ? "Rollout looping\u2026"
+      : s.auto_start_in != null ? `Start rollout \u00b7 auto in ${s.auto_start_in} s`
+      : "Start rollout";
+  const menuish = ["intervene_menu", "manual_adjust"].includes(s.state);
+  $("btn-intervene").disabled = !(s.state === "rollout" || menuish);
+  $("btn-intervene").textContent = menuish ? "Resume rollout" : "Intervene";
+  $("iv-menu").style.display = menuish ? "" : "none";
+  if (menuish) loadSkills();
+  const leaders = s.leader_arms_enabled !== false;
+  $("iv-expand").disabled = !leaders;
+  $("iv-recover").disabled = !leaders;
+  $("iv-annotation").disabled = !leaders;
+  $("iv-expand").title = leaders ? "" : "Requires leader arms";
+  $("iv-recover").title = leaders ? "" : "Requires leader arms";
+  $("btn-flip").disabled   = !["awaiting_human", "takeover"].includes(s.state);
+  $("btn-stop").disabled   = !s.continuous
+                             && s.auto_start_in == null   // Stop cancels the timer
+                             && !["starting", "rollout", "vlm_check",
+                                  "intervening", "recover_policy",
+                                  "awaiting_human", "takeover",
+                                  "intervene_menu",
+                                  "manual_adjust"].includes(s.state);
+  $("btn-ready").disabled  = busy;
+  $("btn-home").disabled   = busy;
+
+  const banner = $("banner");
+  $("banner-recovery").textContent = s.recovery ? "Recovery: " + s.recovery : "";
+  if (s.state === "awaiting_human") {
+    banner.className = "show";
+    $("banner-label").textContent = "Waiting for human — pending label: "
+        + (s.pending_label || "").toUpperCase();
+    $("banner-text").textContent = (s.pending_label === "recover"
+        ? "Perform ONLY the recovery. " : "Demonstrate the task. ")
+        + "Hold the sync button 2 s + release to take over.";
+  } else if (s.state === "recover_policy") {
+    banner.className = "show takeover";
+    $("banner-label").textContent = "Recover policy attempting";
+    $("banner-text").textContent = "Watching for restoration — Stop to abort.";
+  } else if (s.state === "vlm_check") {
+    banner.className = "show";
+    $("banner-label").textContent = "VLM check — robot holding";
+    $("banner-text").textContent = "Completion + intervention checks in flight.";
+  } else if (s.state === "takeover") {
+    banner.className = "show takeover";
+    $("banner-label").textContent =
+        s.intervention_state === "leader_control"
+        ? "Human control — recording recovery" : "Reverse sync";
+    $("banner-text").textContent =
+        s.intervention_state === "leader_control"
+        ? "Hold the sync button 2 s and release to finish the recovery."
+        : "Leader arms are moving to the robot pose.";
+  } else {
+    banner.className = "";
+  }
+
+  for (const ev of s.events || []) {
+    if (ev.seq > lastSeq) { lastSeq = ev.seq; addEntry(ev); }
+  }
+}
+
+// ---- full-screen intervention alert ----------------------------------------
+// Solid green while the policy runs or the harness idles, solid red when a
+// human must act. Enter on red drops to the console for the rest of THAT
+// intervention (green again once it is over), Esc leaves the mode. Purely
+// client-side: the server only seeds the initial on/off (ui.intervention_alert
+// in the stream, from --intervention-alert); the Display toggle re-enters.
+const ALERT_HUMAN = new Set(["awaiting_human", "intervene_menu", "manual_adjust",
+                             "takeover"]);
+// Once acknowledged, the console stays up across these too: an operator-chosen
+// expand/recover demo passes through `intervening` (homing) on its way to
+// awaiting_human, and a recover-policy attempt may sit in between.
+const ALERT_ONGOING = new Set([...ALERT_HUMAN, "intervening", "recover_policy"]);
+const alertMode = {on: false, phase: "green", offline: false,
+                   fs: false};   // fs: we put the browser into full screen
+let lastStatus = null, uiInit = false;
+
+// Whole-monitor colour: the Fullscreen API needs a user gesture, so the page
+// enters it on the Display toggle click, or on a click / F on the alert
+// screen (the CLI seed alone cannot; --open-browser launches the browser
+// full screen instead). Browser-level full screen (F11, --start-fullscreen,
+// --kiosk) is invisible to the API, hence the window-size heuristic.
+function isFullscreen() {
+  return !!document.fullscreenElement
+      || (window.innerWidth === screen.width
+          && window.innerHeight === screen.height);
+}
+function enterFullscreen() {
+  const root = document.documentElement;
+  if (document.fullscreenElement || !root.requestFullscreen) return;
+  root.requestFullscreen().then(() => { alertMode.fs = true; })
+      .catch(() => {});   // no gesture / denied: stay windowed
+}
+function leaveFullscreen() {
+  alertMode.fs = false;
+  if (document.fullscreenElement && document.exitFullscreen)
+    document.exitFullscreen().catch(() => {});
+}
+document.addEventListener("fullscreenchange", () => {
+  // Browsers leave full screen on Esc themselves, often without handing the
+  // key to the page — treat that exactly like our Esc.
+  if (!document.fullscreenElement && alertMode.fs) {
+    alertMode.fs = false;
+    if (alertMode.on) setAlertMode(false);
+  }
+  updateAlert(lastStatus);
+  fitAlertText(true);   // viewport just changed size
+});
+
+function alertPhaseFor(s) {
+  const human = ALERT_HUMAN.has(s ? s.state : "");
+  const tc = s && s.tile_count;
+  if (tc && tc.task) return tc.done ? "green" : (human ? "red" : "yellow");
+  return human ? "red" : "green";   // every other task: the plain two colours
+}
+function alertText(s) {
+  const [title, detail] = baseAlertText(s);
+  const tc = s && s.tile_count;
+  if (tc && tc.task) {
+    const prog = (tc.drawn == null ? "?" : tc.drawn) + " / " + tc.goal + " tiles";
+    if (tc.done) return ["ROUND COMPLETE", prog + " drawn"];
+    return [title, detail ? detail + " \u00b7 " + prog : prog];
+  }
+  return [title, detail];
+}
+function baseAlertText(s) {
+  const state = s ? s.state : "";
+  const label = ((s && s.pending_label) || "").toUpperCase();
+  const rec = s && s.recovery ? ` — recovery: “${s.recovery}”` : "";
+  switch (state) {
+    case "awaiting_human":
+      return ["INTERVENTION NEEDED",
+              (label === "RECOVER" ? "Perform ONLY the recovery"
+                                   : "Demonstrate the task")
+              + (label ? ` (label ${label})` : "") + rec];
+    case "intervene_menu":
+      return ["INTERVENTION NEEDED",
+              "Manual intervention — choose adjust / expand / recover in the console"];
+    case "manual_adjust":
+      return ["SCENE ADJUSTMENT",
+              "Fix the scene by hand, then resume the rollout from the console"];
+    case "takeover":
+      // state "takeover" spans the reverse sync (leaders servoing to the
+      // robot pose, nothing recorded yet; a gesture now ABORTS) and the
+      // recorded leader-control segment — same split as the console banner
+      return s.intervention_state === "leader_control"
+          ? ["HUMAN CONTROL",
+             "Recording" + (label ? ` (${label})` : "")
+             + " — hold the sync button 2 s and release to finish"]
+          : ["REVERSE SYNC",
+             "Leader arms are moving to the robot pose — wait for control"];
+    case "rollout":
+      return ["POLICY RUNNING",
+              (s.task_name ? s.task_name + " · " : "")
+              + `step ${s.step} / ${s.max_steps}`];
+    case "recover_policy":
+      return ["RECOVER POLICY RUNNING",
+              `step ${s.recover_steps ?? 0} / ${s.recover_max_steps ?? "?"}${rec}`];
+    case "vlm_check":   return ["POLICY HOLDING", "VLM check in flight"];
+    case "intervening": return ["ROBOT HOMING", "failed attempt discarded"];
+    case "starting":    return ["STARTING", s.task_name || ""];
+    case "":            return ["—", "waiting for the harness"];
+    default: {          // standby / idle / moving
+      // a control-loop error aborts the round to idle with only a log line
+      // — surface it here rather than leave a bare all-clear IDLE
+      const last = (s.events || [])[(s.events || []).length - 1];
+      return [state.toUpperCase(),
+              s.auto_start_in != null ? `rollout auto-starts in ${s.auto_start_in} s`
+              : last && last.kind === "error" ? last.text : (s.task_name || "")];
+    }
+  }
+}
+
+let _alertFitKey = "";
+function fitAlertText(force) {
+  const title = $("alert-title");
+  if (!$("alert").className.includes("show")) { _alertFitKey = ""; return; }
+  const key = title.textContent + "|" + window.innerWidth + "x" + window.innerHeight;
+  if (!force && key === _alertFitKey) return;   // same text + size: nothing to do
+  _alertFitKey = key;
+  // Measure at a fixed base, then scale linearly so the word fills 96% of the
+  // width and at most 72% of the height (leaving room for the detail line).
+  const BASE = 200;
+  title.style.fontSize = BASE + "px";
+  const w = title.scrollWidth || 1, h = title.scrollHeight || 1;
+  const scale = Math.min(window.innerWidth * 0.96 / w,
+                         window.innerHeight * 0.72 / h);
+  title.style.fontSize = Math.max(28, Math.round(BASE * scale)) + "px";
+}
+window.addEventListener("resize", () => fitAlertText(true));
+
+function updateAlert(s) {
+  const el = $("alert");
+  $("alert-toggle").className = "toggle" + (alertMode.on ? " on" : "");
+  const state = s ? s.state : "";
+  if (alertMode.on) {
+    if (alertMode.phase === "console") {
+      if (!ALERT_ONGOING.has(state)) alertMode.phase = alertPhaseFor(s);  // intervention over
+    } else {
+      alertMode.phase = alertPhaseFor(s);
+    }
+  }
+  const covered = alertMode.on && alertMode.phase !== "console";
+  // The console behind the overlay leaves the tab order and ignores keys and
+  // clicks (inert) — otherwise Tab + Space could still press Start/Home
+  // behind a green screen. The blur below is the fallback for old browsers.
+  for (const sel of ["header", "main"]) {
+    const node = document.querySelector(sel);
+    if (node && node.inert !== covered) node.inert = covered;
+  }
+  if (!covered) { el.className = ""; return; }
+  const [title, detail] = alertMode.offline
+      ? ["DISCONNECTED", "reconnecting to the harness…"] : alertText(s);
+  el.className = "show " + (alertMode.offline ? "offline" : alertMode.phase);
+  $("alert-title").textContent = title;
+  $("alert-detail").textContent = detail;
+  $("alert-hint").textContent =
+      (isFullscreen() ? "" : "Click or F: full screen · ")
+      + (alertMode.phase === "red" ? "Enter: open the console · " : "")
+      + "Esc: exit the alert screen";
+  fitAlertText();   // size the state word to fill the screen
+  // keystrokes must not land in a control hidden behind the overlay
+  if (document.activeElement && document.activeElement !== document.body)
+    document.activeElement.blur();
+}
+
+function setAlertMode(on) {
+  alertMode.on = on;
+  alertMode.phase = "green";   // updateAlert turns it red if a human is needed now
+  updateAlert(lastStatus);
+}
+$("alert-toggle").onclick = () => {
+  const on = !alertMode.on;
+  setAlertMode(on);
+  if (on) enterFullscreen(); else leaveFullscreen();
+};
+$("alert").onclick = enterFullscreen;
+document.addEventListener("keydown", e => {
+  if (!alertMode.on) return;
+  if (e.key === "Escape") {
+    e.preventDefault();
+    setAlertMode(false);
+    leaveFullscreen();
+  } else if ((e.key === "f" || e.key === "F") && alertMode.phase !== "console") {
+    e.preventDefault();
+    enterFullscreen();
+  } else if ((e.key === "Enter" || e.key === "Tab")
+             && alertMode.phase !== "console") {
+    // Overlay is up (capture phase, so this runs before the Start-on-Enter
+    // textarea handler): Enter acknowledges a red screen, and is swallowed
+    // on green so it can never reach a control hidden behind the overlay;
+    // Tab must not walk focus into that hidden console either.
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.key === "Enter" && alertMode.phase === "red") {
+      alertMode.phase = "console";
+      updateAlert(lastStatus);
+    }
+  }
+}, true);
+
+const es = new EventSource("/stream");
+es.onopen = () => { $("conn").textContent = "live"; $("conn").className = "live"; };
+es.onerror = () => {
+  $("conn").textContent = "reconnecting"; $("conn").className = "";
+  // a stale green screen would claim all is well while the harness is gone
+  alertMode.offline = true;
+  updateAlert(lastStatus);
+};
+es.onmessage = e => {
+  const m = JSON.parse(e.data);
+  alertMode.offline = false;
+  if (m.frames) for (const cam of ["top", "bottom", "left", "right"]) {
+    if (m.frames[cam]) $("img-" + cam).src = "data:image/jpeg;base64," + m.frames[cam];
+  }
+  if (m.frames_error) {
+    $("conn").textContent = "camera error: " + m.frames_error;
+    $("conn").className = "";
+  } else if (es.readyState === EventSource.OPEN) {
+    $("conn").textContent = "live"; $("conn").className = "live";
+  }
+  if (m.status) {
+    lastStatus = m.status;
+    try { apply(m.status); } catch (err) { console.error(err); }
+  }
+  if (m.ui && !uiInit) {   // server-seeded default, once (Esc/toggle own it after)
+    uiInit = true;
+    if (m.ui.intervention_alert) setAlertMode(true);
+  }
+  // separate from apply(): a rendering error there must not leave the alert
+  // colour stale
+  try { updateAlert(lastStatus); } catch (err) { console.error(err); }
+};
+</script>
+</body>
+</html>

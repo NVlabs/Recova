@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+digital-twin/scenes/mahjong_discard/assets/base_visual_gate.stl filter=lfs diff=lfs merge=lfs -text
+digital-twin/scenes/mahjong_draw/assets/base_visual_gate.stl filter=lfs diff=lfs merge=lfs -text
+digital-twin/tasks/mahjong/station/assets/base_visual_gate.stl filter=lfs diff=lfs merge=lfs -text

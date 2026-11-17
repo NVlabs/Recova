@@ -1,0 +1,91 @@
+# Third-party dependencies
+
+Recova's NVIDIA-authored source is licensed under Apache-2.0. The dependencies
+below are installed separately by the user and retain their own licenses.
+Their library source, executable binaries, and model weights are not included
+in this repository. Bundled robot meshes and other assets have separate notices
+in [third_party_asset.LICENSE](third_party_asset.LICENSE).
+
+The two Python projects declare their dependencies in
+[digital-twin/pyproject.toml](digital-twin/pyproject.toml) and
+[harness/pyproject.toml](harness/pyproject.toml). The digital-twin lock file records
+resolved versions; harness dependencies are version ranges. License links below
+identify upstream license metadata or license texts.
+
+## Runtime dependencies
+
+| Component | Declared version | License | Source |
+| --- | --- | --- | --- |
+| MuJoCo | 3.13.0 | [Apache-2.0](https://pypi.org/project/mujoco/3.13.0/) | https://github.com/google-deepmind/mujoco |
+| NumPy | digital-twin: 2.2.6; harness: >=1.26,<2.3 | [BSD-3-Clause](https://github.com/numpy/numpy/blob/v2.2.6/LICENSE.txt) | https://github.com/numpy/numpy |
+| Pydantic | >=2.7,<3 | [MIT](https://pypi.org/project/pydantic/2.14.1/) | https://github.com/pydantic/pydantic |
+| FastAPI | >=0.115,<1 | [MIT](https://pypi.org/project/fastapi/0.150.0/) | https://github.com/fastapi/fastapi |
+| Uvicorn | >=0.30,<1 | [BSD-3-Clause](https://pypi.org/project/uvicorn/0.54.0/) | https://github.com/Kludex/uvicorn |
+| HTTPX | >=0.27,<1 | [BSD-3-Clause](https://pypi.org/project/httpx/0.28.1/) | https://github.com/encode/httpx |
+| Pillow | >=10,<13 | [MIT-CMU](https://pypi.org/project/pillow/12.3.0/) | https://github.com/python-pillow/Pillow |
+| ImageIO | >=2.35,<3 | [BSD-2-Clause](https://pypi.org/project/imageio/2.38.1/) | https://github.com/imageio/imageio |
+| imageio-ffmpeg | >=0.5,<1 | [BSD-2-Clause for the Python wrapper](https://github.com/imageio/imageio-ffmpeg/blob/v0.6.0/LICENSE); FFmpeg has separate terms below | https://github.com/imageio/imageio-ffmpeg |
+| opencv-python | >=4.8 | [MIT packaging scripts; Apache-2.0 OpenCV; additional wheel licenses](https://pypi.org/project/opencv-python/#licensing) | https://github.com/opencv/opencv-python |
+| Requests | >=2.31 | [Apache-2.0](https://pypi.org/project/requests/2.34.2/) | https://github.com/psf/requests |
+
+## Optional, build, and test dependencies
+
+| Component | Declared version | Use | License | Source |
+| --- | --- | --- | --- | --- |
+| Claude Agent SDK | >=0.2.170,<1 | Optional `autobuild` | [MIT SDK source](https://github.com/anthropics/claude-agent-sdk-python/blob/v0.2.174/LICENSE); separate service/CLI terms below | https://github.com/anthropics/claude-agent-sdk-python |
+| CoACD | 1.0.14 | Optional collision asset generation | [MIT](https://pypi.org/project/coacd/1.0.14/) | https://github.com/SarahWeiii/CoACD |
+| trimesh | 5.1.0 | Optional collision asset generation | [MIT](https://pypi.org/project/trimesh/5.1.0/) | https://github.com/mikedh/trimesh |
+| PyTorch | >=2.5,<2.11 | Optional `grounding` | [BSD-3-Clause](https://pypi.org/project/torch/2.10.0/) | https://github.com/pytorch/pytorch |
+| torchvision | >=0.20,<0.26 | Optional `grounding` | [BSD-3-Clause](https://github.com/pytorch/vision/blob/v0.25.0/LICENSE) | https://github.com/pytorch/vision |
+| Transformers | >=4.57 | Optional `grounding` | [Apache-2.0](https://pypi.org/project/transformers/5.22.1/) | https://github.com/huggingface/transformers |
+| huggingface_hub | >=0.30 | Optional `grounding` | [Apache-2.0](https://pypi.org/project/huggingface-hub/2.4.0/) | https://github.com/huggingface/huggingface_hub |
+| pytest | digital-twin: >=8,<10; harness: >=8 | Tests | [MIT](https://pypi.org/project/pytest/9.1.1/) | https://github.com/pytest-dev/pytest |
+| setuptools | >=68 | Build backend | [MIT](https://pypi.org/project/setuptools/84.2.1/) | https://github.com/pypa/setuptools |
+| uv | Not pinned | Environment setup CLI | [MIT OR Apache-2.0](https://pypi.org/project/uv/0.13.8/) | https://github.com/astral-sh/uv |
+
+## Video and image dependencies
+
+Recova uses the separately installed FFmpeg executable through ImageIO and
+imageio-ffmpeg for video decoding and H.264 encoding with `libx264`. The harness
+uses OpenCV to read video, encode MPEG-4 Part 2 video (`mp4v`), and encode JPEG
+frames. Pillow and ImageIO handle still images, including PNG.
+
+FFmpeg is licensed under LGPL-2.1-or-later, with GPL terms applying when GPL
+components are enabled. In particular, `libx264` is a GPL component; the license
+of an installed FFmpeg build depends on its configuration. See the
+[FFmpeg license information](https://ffmpeg.org/legal.html) and the license
+provided with the installed executable. Recova invokes FFmpeg as a separate
+process and does not redistribute it.
+
+The [opencv-python licensing notes](https://pypi.org/project/opencv-python/#licensing)
+identify FFmpeg under LGPL-2.1 in its wheels and Qt 5 under LGPL-3.0 in non-headless
+Linux wheels. Other libraries included by package distributors retain the notices
+in their distributions; see
+[OpenCV wheel third-party notices](https://github.com/opencv/opencv-python/blob/master/LICENSE-3RD-PARTY.txt).
+
+## Optional models and hosted services
+
+No model weights are distributed by this repository. The optional grounding
+backend downloads the following models separately when invoked:
+
+| Model | License / upstream source |
+| --- | --- |
+| SAM 2.1 Hiera Large | [Apache-2.0 — facebook/sam2.1-hiera-large](https://huggingface.co/facebook/sam2.1-hiera-large) |
+| Grounding DINO Base | [Apache-2.0 — IDEA-Research/grounding-dino-base](https://huggingface.co/IDEA-Research/grounding-dino-base) |
+
+Optional agent and monitoring features connect to services chosen and configured
+by the user. These services, their access credentials, and their models are not
+distributed under Recova's Apache license:
+
+- Claude Agent SDK source has the MIT license linked above. Its separately
+  installed package includes Claude Code. Anthropic's SDK documentation also
+  identifies [Anthropic Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms)
+  for service use, with individual components retaining their stated licenses.
+- The refinement client supports an OpenAI-compatible API. Use of the OpenAI API
+  is governed by the applicable [OpenAI Services Agreement](https://openai.com/policies/services-agreement/).
+- The monitor supports an OpenAI-compatible endpoint and defaults to the Gemini
+  API endpoint. Gemini API use is subject to the
+  [Google APIs Terms of Service](https://developers.google.com/terms) and
+  [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms).
+
+Users obtain these optional services and downloads directly from their providers.

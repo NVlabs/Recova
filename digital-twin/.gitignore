@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Replays, evaluations and their videos
+runs/
+
+# Source recordings: downloaded separately (see data/README.md)
+data/recordings/
+
+# Built by the mahjong builder from the recordings
+tasks/mahjong/*/base/
+tasks/mahjong/*/scene/
+
+# Compiled MuJoCo caches (tied to one MuJoCo version)
+*.mjb
+
+# Agent build sessions: transcripts, inspection frames and previews (see README.md)
+tasks/**/build/work/
+
+# MuJoCo warning log written next to the process
+MUJOCO_LOG.TXT
+
+# Alignment images of agent builds (scorecards and the curve are kept; see README.md)
+tasks/**/build/alignment/*/divergence/
+tasks/**/build/alignment/*/windows/*.png

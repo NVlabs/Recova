@@ -1,0 +1,21 @@
+{
+  "task_name": "mahjong_draw",
+  "task": "Draw a tile from the wall.",
+  "completion_requirement": "Compared to the initial scene, exactly one more tile stands upright in the front hand-tile area, placed at the end of the existing hand tiles (counting from the left of the camera view). If there were no hand tiles at the start, a single standing tile in the front area satisfies this \u2014 it is the row's first member. Every hand tile faces FORWARD, printed face toward the bottom camera \u2014 a tile turned sideways or back-to-camera is not correctly placed (an upside-down face is fine, and roughly aligned is fine). No fallen tiles anywhere on the table; the tile wall is otherwise unchanged.",
+  "policy_behavior_notes": "It first grasps a tile from the tile wall and lays it flat on the table, then stands it up, then inserts it at the end of the hand-tile row.",
+  "learned_recover_skills": [
+    "Stand the fallen tile upright and insert it to the row.",
+    "Place the drawn tile back onto the tile wall",
+    "Align the displaced hand tile back into the row."
+  ],
+  "sessions": [
+    {
+      "session_path": "2026-11-05-06-10-00",
+      "total_traj": 1,
+      "success_traj": 0,
+      "recover_traj": 0,
+      "expand_traj": 1,
+      "recover_skills": []
+    }
+  ]
+}

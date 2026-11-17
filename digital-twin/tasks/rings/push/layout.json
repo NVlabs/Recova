@@ -1,0 +1,63 @@
+{
+  "target_body": "orange_ring",
+  "objects": {
+    "purple_ring": {
+      "position": [
+        0.35,
+        0.05764,
+        0.7719
+      ]
+    },
+    "blue_ring": {
+      "position": [
+        0.35,
+        0.05764,
+        0.7871
+      ]
+    },
+    "green_ring": {
+      "position": [
+        0.35,
+        0.05764,
+        0.8023
+      ]
+    },
+    "peg_stand": {
+      "position": [
+        0.35,
+        0.05764,
+        0.7552
+      ],
+      "quaternion": [
+        0.9944925627484974,
+        0,
+        0,
+        0.10480716882888248
+      ]
+    },
+    "orange_ring": {
+      "position": [
+        0.34546108702633765,
+        0.057635471078672625,
+        0.9322947316541432
+      ],
+      "quaternion": [
+        0.9247298759238606,
+        0.0002788869032864732,
+        -0.3806239331869277,
+        -1.6770484056970715e-05
+      ]
+    }
+  },
+  "evidence": "Initial top and bottom RGB show purple, blue and green stacked, with orange tilted and perched on the peg tip. Initial peg XY is estimated from those silhouettes with the inherited camera prior. The orange pose is a contact-supported equilibrium from a short gravity-only pose probe of unchanged geometry; its small offset and tilt are estimates, not measured 3D poses. All five object bodies remain free; no weld, scripted push or delayed release is used.",
+  "base_registration": {
+    "left": {
+      "translation": [
+        -0.0021002555180965796,
+        0.05205126199441932,
+        -0.032
+      ],
+      "evidence": "Shared left-base registration for these two left-arm episodes: translation [-0.0021002555180965796, 0.05205126199441932, -0.032] m relative to the approved, previously idle left arm. XY fits the reused D405 housing against five source top frames; -32mm vertical correction follows the recorded finger height at contact. Estimated registration, not surveyed calibration. Cameras, right base, CAD, materials, servo gains and contact properties remain unchanged."
+    }
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "task": "Assemble the apple pen \u2014 YAM Ultra workstation",
+  "execution_mode": "local_replay",
+  "initial_rounds": 1,
+  "refinement": {
+    "max_trials": 0
+  },
+  "output_dir": "../../../runs",
+  "agent": {
+    "model": "gpt-6-astra",
+    "reasoning_effort": "max",
+    "api_key_env": "TWIN_API_KEY",
+    "max_output_tokens": 64000,
+    "max_output_tokens_limit": 128000,
+    "timeout_s": 3600,
+    "retries": 1,
+    "pricing": {
+      "model": "gpt-6-astra",
+      "input_per_million": 10.0,
+      "cached_input_per_million": 1.0,
+      "cache_write_per_million": 12.5,
+      "output_per_million": 50.0,
+      "long_context_threshold": 272000,
+      "long_input_multiplier": 2.0,
+      "long_output_multiplier": 1.5,
+      "as_of": "2026-09-17",
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-astra"
+    }
+  },
+  "replay": {
+    "format": "yam",
+    "path": "../../../data/recordings/assemble_pen/20260919T225734798480-da43d0cd",
+    "timing": "timestamps",
+    "last_hold_s": 0.033330440521240234,
+    "interpolation": "hold",
+    "initial_state": "recorded",
+    "channels": [
+      {
+        "actuator": "left_joint1",
+        "column": 0,
+        "semantics": "position",
+        "unit": "radian",
+        "mapping_evidence": "Episode metadata: absolute six-joint targets in radians."
+      },
+      {
+        "actuator": "left_joint2",
+        "column": 1,
+        "semantics": "position",
+        "unit": "radian",
+        "mapping_evidence": "Episode metadata: absolute six-joint targets in radians."
+      },
+      {
+        "actuator": "left_joint3",
+        "column": 2,
+        "semantics": "position",
+        "unit": "radian",
+        "mapping_evidence": "Episode metadata: absolute six-joint targets in radians."
+      },
+      {
+        "actuator": "left_joint4",
+        "column": 3,
+        "semantics": "position",
+        "unit": "radian",
+        "mapping_evidence": "Episode metadata: absolute six-joint targets in radians."
+      },
+      {
+        "actuator": "left_joint5",
+        "column": 4,
+        "semantics": "position",
+        "unit": "radian",
+        "mapping_evidence": "Episode metadata: absolute six-joint targets in radians."
+      },
+      {
+        "actuator": "left_joint6",
+        "column": 5,
+        "semantics": "position",
+        "unit": "radian",
+        "mapping_evidence": "Episode metadata: absolute six-joint targets in radians."
+      },
+      {
+        "actuator": "left_gripper",
+        "column": 6,
+        "semantics": "position",
+        "unit": "normalized",
+        "scale": 0.0475,
+        "mapping_evidence": "Recorded normalized Linear 4310 opening, 1=open; official finger travel 47.5 mm."
+      },
+      {
+        "actuator": "right_joint1",
+        "column": 7,
+        "semantics": "position",
+        "unit": "radian",
+        "mapping_evidence": "Episode metadata: absolute six-joint targets in radians."
+      },
+      {
+        "actuator": "right_joint2",
+        "column": 8,
+        "semantics": "position",
+        "unit": "radian",
+        "mapping_evidence": "Episode metadata: absolute six-joint targets in radians."
+      },
+      {
+        "actuator": "right_joint3",
+        "column": 9,
+        "semantics": "position",
+        "unit": "radian",
+        "mapping_evidence": "Episode metadata: absolute six-joint targets in radians."
+      },
+      {
+        "actuator": "right_joint4",
+        "column": 10,
+        "semantics": "position",
+        "unit": "radian",
+        "mapping_evidence": "Episode metadata: absolute six-joint targets in radians."
+      },
+      {
+        "actuator": "right_joint5",
+        "column": 11,
+        "semantics": "position",
+        "unit": "radian",
+        "mapping_evidence": "Episode metadata: absolute six-joint targets in radians."
+      },
+      {
+        "actuator": "right_joint6",
+        "column": 12,
+        "semantics": "position",
+        "unit": "radian",
+        "mapping_evidence": "Episode metadata: absolute six-joint targets in radians."
+      },
+      {
+        "actuator": "right_gripper",
+        "column": 13,
+        "semantics": "position",
+        "unit": "normalized",
+        "scale": 0.0475,
+        "mapping_evidence": "Recorded normalized Linear 4310 opening, 1=open; official finger travel 47.5 mm."
+      }
+    ]
+  },
+  "scene": {
+    "model": "station.xml",
+    "robot_profile": "yam_ultra_linear_4310",
+    "objects": [],
+    "parameters": [],
+    "timestep_s": 0.001,
+    "tracked_bodies": [
+      "apple_pencil",
+      "pencil_sleeve",
+      "pencil_tray"
+    ],
+    "diagnostic_bodies": [
+      "apple_pencil",
+      "pencil_sleeve",
+      "pencil_tray",
+      "pencil_tab_attachment",
+      "pencil_tab_foot",
+      "pencil_pull_tab"
+    ],
+    "camera_calibration": {
+      "top_camera": {
+        "pos": [
+          0.005363885465070495,
+          -0.023515797286178197,
+          1.6927742025559165
+        ],
+        "quat": [
+          0.6934696854080176,
+          0.13396873429716538,
+          -0.15562913296833117,
+          -0.6906024519377602
+        ],
+        "resolution": [
+          640,
+          480
+        ],
+        "sensorsize": [
+          640.0,
+          480.0
+        ],
+        "focalpixel": [
+          606.8338623046875,
+          606.5675048828125
+        ],
+        "principalpixel": [
+          -3.118865966796875,
+          -16.071441650390625
+        ],
+        "evidence": "Intrinsics from episode metadata. Extrinsic provenance and fitting limits are saved in scene_evidence.json."
+      },
+      "bottom_camera": {
+        "pos": [
+          0.6599746766565466,
+          -0.08635761174194519,
+          1.0566030356696188
+        ],
+        "quat": [
+          0.6622254516662326,
+          0.32944327474273105,
+          0.2854951013322844,
+          0.6094400109998591
+        ],
+        "resolution": [
+          640,
+          480
+        ],
+        "sensorsize": [
+          640.0,
+          480.0
+        ],
+        "focalpixel": [
+          604.95947265625,
+          604.8590087890625
+        ],
+        "principalpixel": [
+          3.17889404296875,
+          -6.3004608154296875
+        ],
+        "evidence": "Intrinsics from episode metadata. Extrinsic provenance and fitting limits are saved in scene_evidence.json."
+      },
+      "left_camera": {
+        "resolution": [
+          640,
+          480
+        ],
+        "sensorsize": [
+          640.0,
+          480.0
+        ],
+        "focalpixel": [
+          391.46337890625,
+          391.043701171875
+        ],
+        "principalpixel": [
+          -3.15460205078125,
+          4.010772705078125
+        ],
+        "evidence": "Intrinsics from episode metadata. Extrinsic provenance and fitting limits are saved in scene_evidence.json."
+      },
+      "right_camera": {
+        "resolution": [
+          640,
+          480
+        ],
+        "sensorsize": [
+          640.0,
+          480.0
+        ],
+        "focalpixel": [
+          389.51708984375,
+          389.0915222167969
+        ],
+        "principalpixel": [
+          4.806915283203125,
+          -2.8468170166015625
+        ],
+        "evidence": "Intrinsics from episode metadata. Extrinsic provenance and fitting limits are saved in scene_evidence.json."
+      }
+    },
+    "gripper_physics": {
+      "stiffness_N_per_m": 700,
+      "damping_Ns_per_m": 10,
+      "force_limit_N": 4,
+      "friction": [
+        0.8,
+        0.005,
+        0.0001
+      ],
+      "collision_mode": "decomposed",
+      "evidence": "Episode config.gripper.pd_force_n=2 N; symmetric generalized coordinate uses twice the per-jaw force. Effective servo remains an approximation to torque-mode control; motor stiction compensation is not added as net squeeze force."
+    },
+    "gripper_appearance": {
+      "rgba": [
+        0.17,
+        0.185,
+        0.205,
+        1
+      ],
+      "specular": 0.65,
+      "shininess": 0.5,
+      "metallic": 0.65,
+      "roughness": 0.32,
+      "evidence": "Review: match the gripper to the YAM arm's charcoal metal color and highlights."
+    },
+    "solver": {
+      "integrator": "implicitfast",
+      "cone": "elliptic",
+      "iterations": 100,
+      "tolerance": 1e-09,
+      "evidence": "Stable rigid contact solver; no hidden settling or action changes."
+    }
+  },
+  "render": {
+    "width": 640,
+    "height": 480,
+    "fps": 12,
+    "camera": "top_camera",
+    "azimuth": 35,
+    "elevation": -30,
+    "distance": 1.8,
+    "lookat": [
+      0.3,
+      0,
+      0.92
+    ],
+    "keyframe_fractions": [
+      0.0,
+      1.0
+    ]
+  },
+  "video": {
+    "path": "../../../data/recordings/assemble_pen/20260919T225734798480-da43d0cd/top_camera-images-rgb.mp4",
+    "source": "real",
+    "timing": "action_samples",
+    "alignment_evidence": "One video frame per action sample at 30 fps. Original timestamps drive physics; video correspondence uses sample indices."
+  },
+  "views": {
+    "bottom": {
+      "camera": "bottom_camera",
+      "video": {
+        "path": "../../../data/recordings/assemble_pen/20260919T225734798480-da43d0cd/bottom_camera-images-rgb.mp4",
+        "source": "real",
+        "timing": "action_samples",
+        "alignment_evidence": "One video frame per action sample at 30 fps. Original timestamps drive physics; video correspondence uses sample indices."
+      },
+      "evidence": "Recorded bottom view. Extrinsics are reconstructed estimates; source calibration is retained."
+    },
+    "left": {
+      "camera": "left_camera",
+      "video": {
+        "path": "../../../data/recordings/assemble_pen/20260919T225734798480-da43d0cd/left_camera-images-rgb.mp4",
+        "source": "real",
+        "timing": "action_samples",
+        "alignment_evidence": "One video frame per action sample at 30 fps. Original timestamps drive physics; video correspondence uses sample indices."
+      },
+      "evidence": "Recorded left view; saved-state comparisons with exact sample correspondence. Wrist poses estimated."
+    },
+    "right": {
+      "camera": "right_camera",
+      "video": {
+        "path": "../../../data/recordings/assemble_pen/20260919T225734798480-da43d0cd/right_camera-images-rgb.mp4",
+        "source": "real",
+        "timing": "action_samples",
+        "alignment_evidence": "One video frame per action sample at 30 fps. Original timestamps drive physics; video correspondence uses sample indices."
+      },
+      "evidence": "Recorded right view; saved-state comparisons with exact sample correspondence. Wrist poses estimated."
+    }
+  },
+  "assumptions": [
+    "All 1,883 source actions are replayed once with their original timestamps; no smoothing, clipping or retiming.",
+    "Same task and hardware as the accepted assemble_pen twin, but a different recording whose pencil and sleeve start in different places: the pencil lies further from the right arm, rotated with its tip towards the lower right of the top image, and the sleeve/tray lies almost square to the table edge.",
+    "The accepted cameras, robot base registration, YAM/D405 meshes, table, visual materials, solver and controllers are retained. The passive paper fold and sleeve/table contact have the explicit reconstruction revision described below.",
+    "Pencil, sleeve and tray are independent free bodies. The inherited paper joints are passive. No grasp attachment, object trajectory or prescribed drawer motion is added.",
+    "Packaging properties, camera extrinsics and wrist mounts retain the documented reconstruction estimates. Lens distortion and exposure are not simulated.",
+    "Normalized gripper commands retain the accepted 47.5mm travel mapping and bounded effective servo; session motor endpoints are saved as provenance.",
+    "One local replay, zero API calls, then wait for human review.",
+    "Initial poses estimated from the first frame of this recording's top camera (not surveyed): pixel positions were read from the 40 px grid and converted to the table plane z=0.746 m with the calibrated top camera (`locate`, 0.5 px reprojection RMS). Pencil: flat end at pixel (182,227), tip at (259,282), i.e. world (0.469,0.189) to (0.371,0.054); centre (0.420,0.122), yaw -126.2 deg with local +x towards the tip (accepted convention); length 166 mm matches the Apple Pencil Pro specification. Sleeve/tray: outline centre pixel (365,233) -> world (0.464,-0.127); long edge tilted about 2 deg (right end higher) -> yaw -88 deg, same orientation convention as the accepted layout (open end with the tray step at image left). The tray keeps the accepted 2 mm offset along the sleeve axis and the accepted z values. Packaging dimensions, masses, contact settings, cameras and robot base registration are inherited unchanged from the accepted assemble_pen twin and are estimates from one recording.",
+    "Paper-fold height is 30 mm, retaining width, thickness, mass per area and the existing passive attachment joints. The sleeve/worktop pair uses sliding friction 0.65, torsion .002 and rolling .00005; other friction coefficients are retained. Review feedback on the first replay (runs/20261029T233012.59943_828f3a): the left gripper closed at 16 s with its grasp site 10 mm short of the pull tab in world x and at the foot height of the 14 mm fold (site z 0.7473 m, fold base 0.7487 m), pinching only the lowest millimetres of the paper; the tab was never held and the tray never slid out. Raising the fold to 30 mm (the upper limit of the revision range, as used by the accepted reinsert_pen twin) lets the same fingertips meet more paper; width, mass per height and position are otherwise unchanged and the fold stays a single rigid plate. The sleeve/table sliding friction is set to 0.65, the friction the inherited contact already used (maximum of worktop 0.65 and sleeve bottom 0.22), so only the fold height is intended to change; the explicit sleeve/table contact pair also carries the revision's solref/solimp, a small side effect. The 30 mm height is a test hypothesis chosen to compensate an arm-reach discrepancy, not a measured paper height; the real fold height is not known from the videos."
+  ]
+}

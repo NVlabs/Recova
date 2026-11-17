@@ -1,0 +1,17 @@
+{
+  "iterations": 6,
+  "replays": 3,
+  "last": {
+    "iteration": 6,
+    "kind": "replay",
+    "static_position_mm": 1.0557027458066868,
+    "phase_displacement_mm": 56.92055080700944,
+    "ee_rms_mm": 9.939474380394628
+  },
+  "best_replay": {
+    "iteration": 6,
+    "run_directory": "runs/20261101T202256.13558_e96b15",
+    "phase_displacement_mm": 56.92055080700944
+  },
+  "history": "tasks/assemble_pen/20260919T225734798480-da43d0cd-aligned/build/alignment/history.jsonl"
+}

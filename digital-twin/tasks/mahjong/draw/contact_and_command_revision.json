@@ -1,0 +1,20 @@
+{
+  "impratio": 20,
+  "rigid_timeconst_s": 0.006,
+  "gripper_timeconst_s": 0.008,
+  "source": "https://mujoco.readthedocs.io/en/latest/modeling.html",
+  "command_bounds": [
+    {
+      "actuator": "left_joint2",
+      "before": [
+        0.0,
+        3.66519
+      ],
+      "after": [
+        -0.0001907377737087046,
+        3.66519
+      ],
+      "physical_joint_range_unchanged": true
+    }
+  ]
+}

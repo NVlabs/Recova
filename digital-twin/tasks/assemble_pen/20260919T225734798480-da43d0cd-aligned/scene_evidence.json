@@ -1,0 +1,242 @@
+{
+  "recording": "../../../data/recordings/assemble_pen/20260919T225734798480-da43d0cd",
+  "template": "../../pencil_box/assemble_pen",
+  "template_station_sha256": "45a450816a423f7164764f60d39b48677d87f7ebe0cae7c9d99227e8d64caf8f",
+  "template_config_sha256": "0e2b6a33c0fb7b8917b2817c64ab713176e98e7ca98d927cf1b97818460cb33c",
+  "inherited_file_hashes": {
+    "assets/link1.stl": "2283bab1300cfdd1a04aaf09503093d7d6d19bf2144abf3429d563b596920903",
+    "assets/d405.stl": "8a9a84dd9c9a67687e5ad0b37a7ed334dbfea6b0f995fef28524cc8da5f21ed2",
+    "assets/link5.stl": "b32ece2e963cd028d68290a904223826070be52ce8f0988e3ad36bf75be3582f",
+    "assets/ultra_base.stl": "11d1916a48aba000a0e1046e70e19381400a09a2973ebd45894526e99b49bbe5",
+    "assets/table_wood.png": "24275d9c8a69aa85db1ae61ad010afa65e821f2f9a5665dba362d7d3b49eed2e",
+    "assets/link4.stl": "f6e980b8064a1396b17e87065de50286abf616f94b55e1ccff92e889218de220",
+    "assets/link3.stl": "5b51658509771514738d0f2271df5f271cd8ae0b6a4bf3787d8463d5ab582593",
+    "assets/link2.stl": "4fd4df2916be71391c6c6ea6ffbdb3c270ce67c71c2bb7d42d44736c0be2af98",
+    "calibration/cam3_cam_extrinsics_L.json.meta.json": "d2622f45d414030742f6bdc44a222298dc355840ed5f3723c7e8fe51f0f08174",
+    "calibration/cam3_cam_extrinsics_R.json.meta.json": "10c5715b8bca541c32e0c33fde43cebbf04f0b22263a80bb1b632bcd59da4b41",
+    "calibration/cam3_cam_extrinsics_R.json": "98c4b237bb1d652c6999cd1f67b9aec0a3bd032c3c56e4aab6f5d8c36692b9ff",
+    "calibration/front_cam_extrinsics_L.json.meta.json": "101945de22d31f1059d1f8bb2567234391914d67283b787c4dd04bbccbe28cf3",
+    "calibration/cam3_intrinsics.json": "df3b1c7ff68bf66e8ba801ee358d39650324de91caaf5e795264f2edd37b313f",
+    "calibration/front_cam_intrinsics.json": "df3b1c7ff68bf66e8ba801ee358d39650324de91caaf5e795264f2edd37b313f",
+    "calibration/front_cam_extrinsics_R.json": "32f9920ad62a666a0f283fc6cd55118b0616052f382606514dfe5a85288ae784",
+    "calibration/front_cam_extrinsics_R.json.meta.json": "613554d150c4dbbdca584f55218bc9d7b7989a21c45b79a81af81f19610645a8",
+    "calibration/cam3_cam_extrinsics_L.json": "ad96d692949064974ed13444319a34714f96e36c47d350026a60db465eb86b27",
+    "calibration/cam2_intrinsics.json": "df3b1c7ff68bf66e8ba801ee358d39650324de91caaf5e795264f2edd37b313f",
+    "calibration/front_cam_extrinsics_L.json": "0a361f28a5214d8ec081113eeab17686bfb5aea2fd0ca2cce0a671d20124232a",
+    "calibration/cam0_intrinsics.json": "df3b1c7ff68bf66e8ba801ee358d39650324de91caaf5e795264f2edd37b313f"
+  },
+  "sample_count": 1883,
+  "duration_s": 62.76655149459839,
+  "gripper_motor_endpoint_changes": {
+    "left": {
+      "before": [
+        6.42462043183032,
+        1.0713740749217973
+      ],
+      "after": [
+        6.42462043183032,
+        1.0713740749217973
+      ]
+    },
+    "right": {
+      "before": [
+        6.598191805905241,
+        1.2243457694361783
+      ],
+      "after": [
+        6.598191805905241,
+        1.2243457694361783
+      ]
+    }
+  },
+  "packaging_revision": null,
+  "arm_servo": {
+    "joint_friction_nm": {
+      "left": [
+        1.5,
+        3.0,
+        3.0,
+        0.4,
+        0.19,
+        0.04
+      ],
+      "right": [
+        1.5,
+        1.5,
+        2.5,
+        0.3,
+        0.4,
+        0.04
+      ]
+    },
+    "evidence": "Estimated from the recording's own joint observations, not measured. (1) The real YAM joints stick. Left joint 3 reads exactly 94.50 deg for 92 samples (9.6-12.6 s) while its command wanders between 94.30 and 95.58 deg; left joint 2 reads exactly 147.00 deg for 79 samples (40.8-43.4 s) with the command up to 2.3 deg away (build/work/stick_runs.py). At the recorded servo gains (kp 80/80/80/40/10/10 Nm/rad; the model uses the same) the largest error each joint holds while its observation does not change is a lower bound of its static friction (build/work/stick_bounds.py, this recording / assemble_pen/20260919T230634188063-068ea0e8): left joint 1 1.5/2.3 Nm, joint 2 3.4/3.6, joint 3 3.3/3.9; right joint 1 1.8/1.0, joint 2 1.5/2.3, joint 3 2.1/3.5; joints 4-6 never stick. (2) Arm-only physics (table contact on, task objects off, commands applied exactly as recorded) compared with forward kinematics of the observed joints: during the intervals where the commanded gripper is closed (plus 0.5 s) the left grasp site is 12.7 mm RMS off without friction on both recordings and 7.0 mm at the least-squares optimum (left [1.25, 2.5, 2.5, 0.5, 0.115, 0.0] Nm, build/work/arm_fit_contact.py); the right arm improves from 17.5 to 14.8 mm (8.7 mm on this recording alone; the other recording's right arm has a 2-6 deg joint-5 offset that no friction removes). The objective is flat between 2.5 and 3.4 Nm on left joints 2-3 (within 0.3 mm RMS), so the stick bounds and the video decide inside that range: with 3.0 Nm on left joints 2 and 3 a 0-25 s physics window of replay 1 pinches the paper tab (grasp-site height 748.4 mm at 17 s, fold foot at 748.2 mm), pulls the tray 169 mm (the video shows about 140-150 mm) and touches the pencil at 21 s as the video does; 2.5 Nm leaves the site 1 mm lower (747.4 mm) and the fingertips close at the tab's foot without holding it. The outcome is a knife edge in fingertip height (about 1 mm), not a robust margin. (3) Values (joints 1-6): left from the stick bounds and the fit, right [1.5, 1.5, 2.5, 0.3, 0.4, 0.04] from its stick bounds and the fit. Gravity compensation is left at the model's exact value: the recording metadata gives the real controller's factor 1.1 on joints 2-3 (robot_info.<side>.gravity_comp_factor), but with friction in the model the closed-interval fit prefers 1.0 (left 7.0 mm RMS against 8.2 mm at 1.05); replay 2 of this build used friction 1.5/2.0/2.5/0.4/0.19/0.04 on both arms with factor 1.05. Not modelled: the 0.1 s command smoothing (ema_tau_s in the recording metadata) and the servo-loop latency; the observed joints lag the commands by 0.13-0.2 s, about 0.05 s more than the simulated arm."
+  },
+  "layout": {
+    "objects": {
+      "apple_pencil": {
+        "position": [
+          0.4168,
+          0.11816,
+          0.74985
+        ],
+        "quaternion": [
+          0.462881,
+          0.0,
+          0.0,
+          -0.88642
+        ]
+      },
+      "pencil_sleeve": {
+        "position": [
+          0.45814,
+          -0.12565,
+          0.7461
+        ],
+        "quaternion": [
+          0.713911,
+          0.0,
+          0.0,
+          -0.700237
+        ]
+      },
+      "pencil_tray": {
+        "position": [
+          0.4581,
+          -0.12365,
+          0.74765
+        ],
+        "quaternion": [
+          0.713911,
+          0.0,
+          0.0,
+          -0.700237
+        ]
+      }
+    },
+    "keyframe_times_s": [
+      0.0,
+      4.4,
+      5.4,
+      6.4,
+      11.0,
+      12.0,
+      13.0,
+      16.0,
+      20.8,
+      21.8,
+      22.8,
+      24.0,
+      28.0,
+      30.9,
+      31.9,
+      32.9,
+      36.0,
+      41.3,
+      42.3,
+      43.3,
+      45.0,
+      45.9,
+      46.3,
+      50.0,
+      54.9,
+      56.5,
+      57.5,
+      58.0,
+      59.0,
+      62.7
+    ],
+    "task_evidence": "Same task and hardware as the accepted assemble_pen twin (tasks/pencil_box/assemble_pen), but a different recording whose pencil and sleeve start in different places: the pencil lies further from the right arm with its tip towards the lower right of the top image, and the sleeve/tray lies almost square to the table edge. The recording shows: right arm holds the sleeve from 5.4 s to 24.0 s; the left arm pinches the paper pull tab at the left end of the sleeve (close 12.0 s) and draws the tray out (open 21.8 s); the left arm then picks the pencil from the table (close 31.9 s) and sets it into the tray recess (open 42.3 s); both arms then close the box (right close 45.9 s, left close 46.3 s, releases at 57.5 s and 58.0 s).",
+    "evidence": "Prior for the initial poses: the first-frame estimates of the earlier build of this recording (tasks/assemble_pen/20260919T225734798480-da43d0cd, read from the 40 px grid of the top camera and converted to the table plane z=0.746 m with the calibrated top camera; pencil length 166 mm matches the Apple Pencil Pro specification). They are refined numerically against the real first-frame masks (fit-layout) before use. Packaging dimensions, masses, contact settings, cameras and robot base registration are inherited unchanged from the accepted assemble_pen twin and are estimates from one recording. Initial poses fitted numerically to the real first frame on 2026-11-01 (fit-layout, views main): apple_pencil -3.2/-3.8 mm, +1.3 deg; pencil_sleeve -5.9/+1.3 mm, -0.9 deg; pencil_tray -5.9/+1.3 mm, -0.9 deg.",
+    "fit": {
+      "created_at": "2026-11-01T19:23:32.199762+00:00",
+      "groups": [
+        {
+          "members": [
+            "apple_pencil"
+          ],
+          "leader": "apple_pencil",
+          "before": {
+            "iou": 0.4989247311827957,
+            "centroid_error_px": 2.7827351487139564,
+            "position_error_mm": 4.99911630228722,
+            "yaw_error_deg": 0.6536519402134218
+          },
+          "after": {
+            "iou": 0.5043010752688172,
+            "centroid_error_px": 0.21110939977935786,
+            "position_error_mm": 0.37002956133916726,
+            "yaw_error_deg": 2.0262346186621585
+          },
+          "delta_xy_mm": [
+            -3.201365478615714,
+            -3.839586289709013
+          ],
+          "delta_yaw_deg": 1.3463480597865782,
+          "views": [
+            "top_camera"
+          ]
+        },
+        {
+          "members": [
+            "pencil_sleeve",
+            "pencil_tray"
+          ],
+          "leader": "pencil_sleeve",
+          "before": {
+            "iou": 0.7701536518627657,
+            "centroid_error_px": 3.100637782876645,
+            "position_error_mm": 6.0100688087351894,
+            "yaw_error_deg": -1.1080233871938674
+          },
+          "after": {
+            "iou": 0.8249027237354085,
+            "centroid_error_px": 0.06798293982451867,
+            "position_error_mm": 0.12065794951956829,
+            "yaw_error_deg": -2.2222535792986946
+          },
+          "delta_xy_mm": [
+            -5.856879584862085,
+            1.34829099758077
+          ],
+          "delta_yaw_deg": -0.8919766128061327,
+          "views": [
+            "top_camera"
+          ]
+        }
+      ],
+      "masks": "tasks/assemble_pen/20260919T225734798480-da43d0cd-aligned/build/work/grounding"
+    },
+    "arm_servo": {
+      "joint_friction_nm": {
+        "left": [
+          1.5,
+          3.0,
+          3.0,
+          0.4,
+          0.19,
+          0.04
+        ],
+        "right": [
+          1.5,
+          1.5,
+          2.5,
+          0.3,
+          0.4,
+          0.04
+        ]
+      },
+      "evidence": "Estimated from the recording's own joint observations, not measured. (1) The real YAM joints stick. Left joint 3 reads exactly 94.50 deg for 92 samples (9.6-12.6 s) while its command wanders between 94.30 and 95.58 deg; left joint 2 reads exactly 147.00 deg for 79 samples (40.8-43.4 s) with the command up to 2.3 deg away (build/work/stick_runs.py). At the recorded servo gains (kp 80/80/80/40/10/10 Nm/rad; the model uses the same) the largest error each joint holds while its observation does not change is a lower bound of its static friction (build/work/stick_bounds.py, this recording / assemble_pen/20260919T230634188063-068ea0e8): left joint 1 1.5/2.3 Nm, joint 2 3.4/3.6, joint 3 3.3/3.9; right joint 1 1.8/1.0, joint 2 1.5/2.3, joint 3 2.1/3.5; joints 4-6 never stick. (2) Arm-only physics (table contact on, task objects off, commands applied exactly as recorded) compared with forward kinematics of the observed joints: during the intervals where the commanded gripper is closed (plus 0.5 s) the left grasp site is 12.7 mm RMS off without friction on both recordings and 7.0 mm at the least-squares optimum (left [1.25, 2.5, 2.5, 0.5, 0.115, 0.0] Nm, build/work/arm_fit_contact.py); the right arm improves from 17.5 to 14.8 mm (8.7 mm on this recording alone; the other recording's right arm has a 2-6 deg joint-5 offset that no friction removes). The objective is flat between 2.5 and 3.4 Nm on left joints 2-3 (within 0.3 mm RMS), so the stick bounds and the video decide inside that range: with 3.0 Nm on left joints 2 and 3 a 0-25 s physics window of replay 1 pinches the paper tab (grasp-site height 748.4 mm at 17 s, fold foot at 748.2 mm), pulls the tray 169 mm (the video shows about 140-150 mm) and touches the pencil at 21 s as the video does; 2.5 Nm leaves the site 1 mm lower (747.4 mm) and the fingertips close at the tab's foot without holding it. The outcome is a knife edge in fingertip height (about 1 mm), not a robust margin. (3) Values (joints 1-6): left from the stick bounds and the fit, right [1.5, 1.5, 2.5, 0.3, 0.4, 0.04] from its stick bounds and the fit. Gravity compensation is left at the model's exact value: the recording metadata gives the real controller's factor 1.1 on joints 2-3 (robot_info.<side>.gravity_comp_factor), but with friction in the model the closed-interval fit prefers 1.0 (left 7.0 mm RMS against 8.2 mm at 1.05); replay 2 of this build used friction 1.5/2.0/2.5/0.4/0.19/0.04 on both arms with factor 1.05. Not modelled: the 0.1 s command smoothing (ema_tau_s in the recording metadata) and the servo-loop latency; the observed joints lag the commands by 0.13-0.2 s, about 0.05 s more than the simulated arm."
+    }
+  },
+  "assumptions": [
+    "All 1,883 source actions are replayed once with their original timestamps; no smoothing, clipping or retiming.",
+    "Same task and hardware as the accepted assemble_pen twin (tasks/pencil_box/assemble_pen), but a different recording whose pencil and sleeve start in different places: the pencil lies further from the right arm with its tip towards the lower right of the top image, and the sleeve/tray lies almost square to the table edge. The recording shows: right arm holds the sleeve from 5.4 s to 24.0 s; the left arm pinches the paper pull tab at the left end of the sleeve (close 12.0 s) and draws the tray out (open 21.8 s); the left arm then picks the pencil from the table (close 31.9 s) and sets it into the tray recess (open 42.3 s); both arms then close the box (right close 45.9 s, left close 46.3 s, releases at 57.5 s and 58.0 s).",
+    "Geometry, cameras, robot base registration, D405 meshes, table, materials, solver, controllers and contact properties are copied from the accepted assemble_pen twin.",
+    "Pencil, sleeve and tray are independent free bodies. The inherited paper joints are passive. No grasp attachment, object trajectory or prescribed drawer motion is added.",
+    "Packaging properties, camera extrinsics and wrist mounts retain the documented reconstruction estimates. Lens distortion and exposure are not simulated.",
+    "Normalized gripper commands retain the accepted 47.5mm travel mapping and bounded effective servo; session motor endpoints are saved as provenance.",
+    "One local replay, zero API calls, then wait for human review.",
+    "Prior for the initial poses: the first-frame estimates of the earlier build of this recording (tasks/assemble_pen/20260919T225734798480-da43d0cd, read from the 40 px grid of the top camera and converted to the table plane z=0.746 m with the calibrated top camera; pencil length 166 mm matches the Apple Pencil Pro specification). They are refined numerically against the real first-frame masks (fit-layout) before use. Packaging dimensions, masses, contact settings, cameras and robot base registration are inherited unchanged from the accepted assemble_pen twin and are estimates from one recording. Initial poses fitted numerically to the real first frame on 2026-11-01 (fit-layout, views main): apple_pencil -3.2/-3.8 mm, +1.3 deg; pencil_sleeve -5.9/+1.3 mm, -0.9 deg; pencil_tray -5.9/+1.3 mm, -0.9 deg.",
+    "Arm joint friction (dry, joints 1-6): left 1.5, 3, 3, 0.4, 0.19, 0.04; right 1.5, 1.5, 2.5, 0.3, 0.4, 0.04 Nm as MuJoCo frictionloss. Servo gains (kp/kd), actuator limits and the recorded commands are unchanged. Estimated from the recording's own joint observations, not measured. (1) The real YAM joints stick. Left joint 3 reads exactly 94.50 deg for 92 samples (9.6-12.6 s) while its command wanders between 94.30 and 95.58 deg; left joint 2 reads exactly 147.00 deg for 79 samples (40.8-43.4 s) with the command up to 2.3 deg away (build/work/stick_runs.py). At the recorded servo gains (kp 80/80/80/40/10/10 Nm/rad; the model uses the same) the largest error each joint holds while its observation does not change is a lower bound of its static friction (build/work/stick_bounds.py, this recording / assemble_pen/20260919T230634188063-068ea0e8): left joint 1 1.5/2.3 Nm, joint 2 3.4/3.6, joint 3 3.3/3.9; right joint 1 1.8/1.0, joint 2 1.5/2.3, joint 3 2.1/3.5; joints 4-6 never stick. (2) Arm-only physics (table contact on, task objects off, commands applied exactly as recorded) compared with forward kinematics of the observed joints: during the intervals where the commanded gripper is closed (plus 0.5 s) the left grasp site is 12.7 mm RMS off without friction on both recordings and 7.0 mm at the least-squares optimum (left [1.25, 2.5, 2.5, 0.5, 0.115, 0.0] Nm, build/work/arm_fit_contact.py); the right arm improves from 17.5 to 14.8 mm (8.7 mm on this recording alone; the other recording's right arm has a 2-6 deg joint-5 offset that no friction removes). The objective is flat between 2.5 and 3.4 Nm on left joints 2-3 (within 0.3 mm RMS), so the stick bounds and the video decide inside that range: with 3.0 Nm on left joints 2 and 3 a 0-25 s physics window of replay 1 pinches the paper tab (grasp-site height 748.4 mm at 17 s, fold foot at 748.2 mm), pulls the tray 169 mm (the video shows about 140-150 mm) and touches the pencil at 21 s as the video does; 2.5 Nm leaves the site 1 mm lower (747.4 mm) and the fingertips close at the tab's foot without holding it. The outcome is a knife edge in fingertip height (about 1 mm), not a robust margin. (3) Values (joints 1-6): left from the stick bounds and the fit, right [1.5, 1.5, 2.5, 0.3, 0.4, 0.04] from its stick bounds and the fit. Gravity compensation is left at the model's exact value: the recording metadata gives the real controller's factor 1.1 on joints 2-3 (robot_info.<side>.gravity_comp_factor), but with friction in the model the closed-interval fit prefers 1.0 (left 7.0 mm RMS against 8.2 mm at 1.05); replay 2 of this build used friction 1.5/2.0/2.5/0.4/0.19/0.04 on both arms with factor 1.05. Not modelled: the 0.1 s command smoothing (ema_tau_s in the recording metadata) and the servo-loop latency; the observed joints lag the commands by 0.13-0.2 s, about 0.05 s more than the simulated arm."
+  ]
+}

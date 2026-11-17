@@ -1,0 +1,54 @@
+{
+  "objects": {
+    "apple_pencil": {
+      "position": [
+        0.299,
+        0.199,
+        0.74985
+      ],
+      "quaternion": [
+        0.9136690650826087,
+        0.0,
+        0.0,
+        -0.4064589026101801
+      ]
+    },
+    "pencil_sleeve": {
+      "position": [
+        0.29496047,
+        -0.11624842,
+        0.7461
+      ],
+      "quaternion": [
+        0.7779617308605192,
+        0.0,
+        0.0,
+        -0.628311662566043
+      ]
+    },
+    "pencil_tray": {
+      "position": [
+        0.29453957,
+        -0.11429321,
+        0.74765
+      ],
+      "quaternion": [
+        0.7779617308605192,
+        0.0,
+        0.0,
+        -0.628311662566043
+      ]
+    }
+  },
+  "base_registration": {
+    "left": {
+      "position": [
+        -0.0021002555181,
+        0.232051261994,
+        0.75
+      ],
+      "evidence": "Restore the left base to the original workstation mounting height 0.750m. The -32mm height estimate used for the earlier horizontal circle grasp puts the pen-recording downward fingertips 29mm below the retained tabletop. Recorded pencil pickup plus top-view arm silhouettes support restoration to the tabletop mounting height. The prior XY registration is retained; this remains an estimated registration, not a surveyed calibration."
+    }
+  },
+  "evidence": "Initial positions and orientations estimated from the new top RGB stream using the approved camera prior and retained 0.746m tabletop. Pencil dimensions use manufacturer specifications; sleeve 210x50x20mm, tray 207x47x14mm, material properties and folded tab are reconstructed estimates from the top and wrist recordings. The folded pull tab is estimated 5mm off-centre across the tray width (revised from 8mm after saved contacts showed early corner slip); its attachment, foot and outer fold can bend or twist passively under contact. The horizontal paper foot is not rigidly fused to the tray. The rounded recess entrances use matching sloped end blocks, eliminating the previous overlap that filled their upper bevels. This is a collision-model correction, not a change in outside package dimensions."
+}

@@ -1,0 +1,711 @@
+{
+  "task": "Shared settings of the legacy YAM mahjong station; the mahjong builder adds the task, tiles and recording.",
+  "scene": {
+    "model": "station.xml",
+    "robot_profile": "yam_linear_4310",
+    "gripper_physics": {
+      "stiffness_N_per_m": 300.0,
+      "damping_Ns_per_m": 10.0,
+      "force_limit_N": 100.0,
+      "friction": [
+        1.0,
+        0.005,
+        0.0001
+      ],
+      "condim": 4,
+      "collision_mode": "decomposed",
+      "evidence": "On this human recording, K=300 N/m and D=10 N s/m yielded the lowest opening RMSE among five tested settings (0.006596 normalized, 18 pre-contact samples from 9.45\u201310.05 s). No simulated finger contacts occur in that fit window; task outcome was excluded from the fitting objective. Linear 4310 CAD and black finish match the new recording; force cap and friction remain unmeasured hardware priors."
+    },
+    "gripper_appearance": {
+      "rgba": [
+        0.035,
+        0.035,
+        0.04,
+        1.0
+      ],
+      "specular": 0.25,
+      "shininess": 0.35,
+      "evidence": "Black surfaces visible in the initial wrist-camera image of human episode 20260908T231011486625; specular finish is uncalibrated."
+    },
+    "solver": {
+      "integrator": "implicitfast",
+      "cone": "elliptic",
+      "iterations": 100,
+      "tolerance": 1e-09,
+      "evidence": "Implicit velocity damping and elliptic friction are chosen for stable coupled-finger grasp contacts; assess timestep sensitivity and actual force traces."
+    },
+    "diagnostic_bodies": [],
+    "joint_limits": {
+      "left_joint4": {
+        "range": [
+          -1.69297,
+          1.5708
+        ],
+        "actuator": "left_joint4",
+        "ctrlrange": [
+          -1.69297,
+          1.5708
+        ],
+        "unit": "radian",
+        "evidence": "Official i2rt YAM joint4 range is [-1.69297, 1.5708] rad at pinned commit 5b72c47239bd056d0fa6c1a39edeb0537c89443c; this human recording commands -1.688983 rad and observes -1.686313 rad. Replaces the legacy +/-1.5708 range so commands remain unmodified. https://github.com/i2rt-robotics/i2rt/blob/5b72c47239bd056d0fa6c1a39edeb0537c89443c/i2rt/robot_models/arm/yam/v1/yam.xml#L31"
+      },
+      "right_joint4": {
+        "range": [
+          -1.69297,
+          1.5708
+        ],
+        "actuator": "right_joint4",
+        "ctrlrange": [
+          -1.69297,
+          1.5708
+        ],
+        "unit": "radian",
+        "evidence": "Official i2rt YAM joint4 range is [-1.69297, 1.5708] rad at pinned commit 5b72c47239bd056d0fa6c1a39edeb0537c89443c; this human recording commands -1.688983 rad and observes -1.686313 rad. Replaces the legacy +/-1.5708 range so commands remain unmodified. https://github.com/i2rt-robotics/i2rt/blob/5b72c47239bd056d0fa6c1a39edeb0537c89443c/i2rt/robot_models/arm/yam/v1/yam.xml#L31"
+      }
+    },
+    "surfaces": {
+      "floor": {
+        "geoms": [
+          "floor"
+        ],
+        "textures": [
+          {
+            "label": "Original blue checker",
+            "file": null,
+            "builtin": "checker",
+            "rgb1": [
+              0.2,
+              0.3,
+              0.4
+            ],
+            "rgb2": [
+              0.1,
+              0.2,
+              0.3
+            ],
+            "mark": "edge",
+            "markrgb": [
+              0.8,
+              0.8,
+              0.8
+            ],
+            "random": 0.12,
+            "evidence": "Procedural visual approximation informed by recording; not a recovered physical material or calibrated texture."
+          },
+          {
+            "label": "Neutral gray fine surface",
+            "file": null,
+            "builtin": "flat",
+            "rgb1": [
+              0.54,
+              0.55,
+              0.54
+            ],
+            "rgb2": [
+              0.54,
+              0.55,
+              0.54
+            ],
+            "mark": "random",
+            "markrgb": [
+              0.56,
+              0.57,
+              0.56
+            ],
+            "random": 0.12,
+            "evidence": "Procedural visual approximation informed by recording; not a recovered physical material or calibrated texture."
+          },
+          {
+            "label": "Warm light workstation surface",
+            "file": null,
+            "builtin": "flat",
+            "rgb1": [
+              0.79,
+              0.76,
+              0.66
+            ],
+            "rgb2": [
+              0.79,
+              0.76,
+              0.66
+            ],
+            "mark": "random",
+            "markrgb": [
+              0.81,
+              0.78,
+              0.69
+            ],
+            "random": 0.12,
+            "evidence": "Procedural visual approximation informed by recording; not a recovered physical material or calibrated texture."
+          }
+        ],
+        "texture_index": 0,
+        "rgba": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "texrepeat": [
+          5.0,
+          5.0
+        ],
+        "specular": 0.05,
+        "shininess": 0.1,
+        "reflectance": 0.2,
+        "evidence": "Replace visible blue checker with a neutral/light surface estimate when comparing the actual recording."
+      },
+      "mat": {
+        "geoms": [
+          "green_mat_collision"
+        ],
+        "textures": [
+          {
+            "label": "Original uniform green",
+            "file": null,
+            "builtin": "flat",
+            "rgb1": [
+              0.025,
+              0.31,
+              0.21
+            ],
+            "rgb2": [
+              0.025,
+              0.31,
+              0.21
+            ],
+            "mark": "none",
+            "markrgb": [
+              0.025,
+              0.31,
+              0.21
+            ],
+            "random": 0.12,
+            "evidence": "Procedural visual approximation informed by recording; not a recovered physical material or calibrated texture."
+          },
+          {
+            "label": "Green felt approximation",
+            "file": null,
+            "builtin": "flat",
+            "rgb1": [
+              0.04,
+              0.32,
+              0.24
+            ],
+            "rgb2": [
+              0.04,
+              0.32,
+              0.24
+            ],
+            "mark": "random",
+            "markrgb": [
+              0.052,
+              0.34,
+              0.258
+            ],
+            "random": 0.12,
+            "evidence": "Procedural visual approximation informed by recording; not a recovered physical material or calibrated texture."
+          }
+        ],
+        "texture_index": 0,
+        "rgba": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "texrepeat": [
+          4.0,
+          4.0
+        ],
+        "specular": 0.05,
+        "shininess": 0.1,
+        "reflectance": 0,
+        "evidence": "Top recording shows green fabric with fine variation. Noise is an approximation; folds/reflectance remain uncertain."
+      },
+      "backdrop": {
+        "geoms": [
+          "backdrop_collision"
+        ],
+        "textures": [
+          {
+            "label": "Original gray",
+            "file": null,
+            "builtin": "flat",
+            "rgb1": [
+              0.75,
+              0.76,
+              0.74
+            ],
+            "rgb2": [
+              0.75,
+              0.76,
+              0.74
+            ],
+            "mark": "none",
+            "markrgb": [
+              0.75,
+              0.76,
+              0.74
+            ],
+            "random": 0.12,
+            "evidence": "Procedural visual approximation informed by recording; not a recovered physical material or calibrated texture."
+          },
+          {
+            "label": "Neutral gray panel",
+            "file": null,
+            "builtin": "flat",
+            "rgb1": [
+              0.57,
+              0.59,
+              0.58
+            ],
+            "rgb2": [
+              0.57,
+              0.59,
+              0.58
+            ],
+            "mark": "none",
+            "markrgb": [
+              0.57,
+              0.59,
+              0.58
+            ],
+            "random": 0.12,
+            "evidence": "Procedural visual approximation informed by recording; not a recovered physical material or calibrated texture."
+          }
+        ],
+        "texture_index": 0,
+        "rgba": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "texrepeat": [
+          1,
+          1
+        ],
+        "specular": 0.05,
+        "shininess": 0.1,
+        "reflectance": 0,
+        "evidence": "Neutral rear panels in real frames; geometry and illumination remain estimated."
+      }
+    },
+    "row_diagnostics": null,
+    "objects": [
+      {
+        "name": "green_mat",
+        "shape": "box",
+        "size": [
+          0.245,
+          0.27,
+          0.0005
+        ],
+        "position": [
+          0.568,
+          0.0,
+          0.7505
+        ],
+        "quaternion": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "mass": 0.2,
+        "friction": [
+          0.6,
+          0.005,
+          0.0001
+        ],
+        "rgba": [
+          0.025,
+          0.31,
+          0.21,
+          1.0
+        ],
+        "free": false,
+        "visual_mesh": null,
+        "visual_texture": null,
+        "visual_half_size": null,
+        "evidence": "Green rectangular mat visible in all camera streams; estimated footprint and thickness."
+      },
+      {
+        "name": "backdrop",
+        "shape": "box",
+        "size": [
+          0.01,
+          0.42,
+          0.33
+        ],
+        "position": [
+          0.94,
+          0.0,
+          1.06
+        ],
+        "quaternion": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "mass": 1.0,
+        "friction": [
+          0.6,
+          0.005,
+          0.0001
+        ],
+        "rgba": [
+          0.75,
+          0.76,
+          0.74,
+          1.0
+        ],
+        "free": false,
+        "visual_mesh": null,
+        "visual_texture": null,
+        "visual_half_size": null,
+        "evidence": "Neutral rear panels visible in recording; simplified backdrop geometry."
+      }
+    ],
+    "parameters": [
+      {
+        "name": "right_arm_base",
+        "element": "body",
+        "target": "right_arm",
+        "attribute": "pos",
+        "initial": [
+          0.2525,
+          -0.3,
+          0.75
+        ],
+        "lower": [
+          0.2525,
+          -0.3,
+          0.75
+        ],
+        "upper": [
+          0.2525,
+          -0.3,
+          0.75
+        ],
+        "units": "m",
+        "evidence": "Recording metadata: right base offset [0,-0.61,0] relative to left base [.2525,.31,.75]; station had -0.62 m."
+      },
+      {
+        "name": "bottom_camera_position",
+        "element": "body",
+        "target": "bottom_camera_d405",
+        "attribute": "pos",
+        "initial": [
+          0.255,
+          0.0,
+          0.807
+        ],
+        "lower": [
+          0.235,
+          -0.015,
+          0.777
+        ],
+        "upper": [
+          0.275,
+          0.015,
+          0.807
+        ],
+        "units": "m",
+        "evidence": "Transferred station-camera prior; the new recording has no camera calibration and projected registration remains unvalidated."
+      }
+    ],
+    "tracked_bodies": [
+      "green_mat",
+      "backdrop"
+    ],
+    "timestep_s": 0.002,
+    "camera_calibration": {
+      "top_camera_d405": {
+        "resolution": [
+          640,
+          480
+        ],
+        "sensorsize": [
+          0.003148,
+          0.002364
+        ],
+        "focal": [
+          0.00193,
+          0.00193
+        ],
+        "evidence": "Existing sim backend D405 approximation; recording calibration fields are null."
+      },
+      "left_camera_d405": {
+        "resolution": [
+          640,
+          480
+        ],
+        "sensorsize": [
+          0.003148,
+          0.002364
+        ],
+        "focal": [
+          0.00193,
+          0.00193
+        ],
+        "evidence": "Existing sim backend D405 approximation; recording calibration fields are null."
+      },
+      "right_camera_d405": {
+        "resolution": [
+          640,
+          480
+        ],
+        "sensorsize": [
+          0.003148,
+          0.002364
+        ],
+        "focal": [
+          0.00193,
+          0.00193
+        ],
+        "evidence": "Existing sim backend D405 approximation; recording calibration fields are null."
+      },
+      "bottom_camera_d405": {
+        "resolution": [
+          640,
+          480
+        ],
+        "sensorsize": [
+          0.003148,
+          0.002364
+        ],
+        "focal": [
+          0.00193,
+          0.00193
+        ],
+        "evidence": "Existing sim backend D405 approximation; recording calibration fields are null."
+      }
+    }
+  },
+  "replay": {
+    "format": "yam",
+    "path": "../../../data/recordings/mahjong_draw/20260831T004152106739",
+    "timing": "timestamps",
+    "timestamp_unit": "s",
+    "sample_period_s": null,
+    "last_hold_s": 0.03343963623046875,
+    "interpolation": "hold",
+    "channels": [
+      {
+        "actuator": "left_joint1",
+        "column": 0,
+        "semantics": "position",
+        "unit": "radian",
+        "scale": 1.0,
+        "offset": 0.0,
+        "mapping_evidence": "Raw YAM action array contains absolute joint targets in radians."
+      },
+      {
+        "actuator": "left_joint2",
+        "column": 1,
+        "semantics": "position",
+        "unit": "radian",
+        "scale": 1.0,
+        "offset": 0.0,
+        "mapping_evidence": "Raw YAM action array contains absolute joint targets in radians."
+      },
+      {
+        "actuator": "left_joint3",
+        "column": 2,
+        "semantics": "position",
+        "unit": "radian",
+        "scale": 1.0,
+        "offset": 0.0,
+        "mapping_evidence": "Raw YAM action array contains absolute joint targets in radians."
+      },
+      {
+        "actuator": "left_joint4",
+        "column": 3,
+        "semantics": "position",
+        "unit": "radian",
+        "scale": 1.0,
+        "offset": 0.0,
+        "mapping_evidence": "Raw YAM action array contains absolute joint targets in radians."
+      },
+      {
+        "actuator": "left_joint5",
+        "column": 4,
+        "semantics": "position",
+        "unit": "radian",
+        "scale": 1.0,
+        "offset": 0.0,
+        "mapping_evidence": "Raw YAM action array contains absolute joint targets in radians."
+      },
+      {
+        "actuator": "left_joint6",
+        "column": 5,
+        "semantics": "position",
+        "unit": "radian",
+        "scale": 1.0,
+        "offset": 0.0,
+        "mapping_evidence": "Raw YAM action array contains absolute joint targets in radians."
+      },
+      {
+        "actuator": "left_gripper",
+        "column": 6,
+        "semantics": "position",
+        "unit": "normalized",
+        "scale": 0.041,
+        "offset": 0.0,
+        "mapping_evidence": "Existing YAM backend maps normalized opening to position-servo control with scale 0.041."
+      },
+      {
+        "actuator": "right_joint1",
+        "column": 7,
+        "semantics": "position",
+        "unit": "radian",
+        "scale": 1.0,
+        "offset": 0.0,
+        "mapping_evidence": "Raw YAM action array contains absolute joint targets in radians."
+      },
+      {
+        "actuator": "right_joint2",
+        "column": 8,
+        "semantics": "position",
+        "unit": "radian",
+        "scale": 1.0,
+        "offset": 0.0,
+        "mapping_evidence": "Raw YAM action array contains absolute joint targets in radians."
+      },
+      {
+        "actuator": "right_joint3",
+        "column": 9,
+        "semantics": "position",
+        "unit": "radian",
+        "scale": 1.0,
+        "offset": 0.0,
+        "mapping_evidence": "Raw YAM action array contains absolute joint targets in radians."
+      },
+      {
+        "actuator": "right_joint4",
+        "column": 10,
+        "semantics": "position",
+        "unit": "radian",
+        "scale": 1.0,
+        "offset": 0.0,
+        "mapping_evidence": "Raw YAM action array contains absolute joint targets in radians."
+      },
+      {
+        "actuator": "right_joint5",
+        "column": 11,
+        "semantics": "position",
+        "unit": "radian",
+        "scale": 1.0,
+        "offset": 0.0,
+        "mapping_evidence": "Raw YAM action array contains absolute joint targets in radians."
+      },
+      {
+        "actuator": "right_joint6",
+        "column": 12,
+        "semantics": "position",
+        "unit": "radian",
+        "scale": 1.0,
+        "offset": 0.0,
+        "mapping_evidence": "Raw YAM action array contains absolute joint targets in radians."
+      },
+      {
+        "actuator": "right_gripper",
+        "column": 13,
+        "semantics": "position",
+        "unit": "normalized",
+        "scale": 0.041,
+        "offset": 0.0,
+        "mapping_evidence": "Existing YAM backend maps normalized opening to position-servo control with scale 0.041."
+      }
+    ],
+    "initial_state": "recorded",
+    "initial_qpos": {},
+    "max_duration_s": 300
+  },
+  "agent": {
+    "protocol": "responses",
+    "base_url": "https://api.openai.com/v1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "max",
+    "api_key_env": "TWIN_API_KEY",
+    "require_api_key": true,
+    "vision": true,
+    "timeout_s": 3600.0,
+    "max_output_tokens": 64000,
+    "max_output_tokens_limit": 128000,
+    "retries": 1,
+    "pricing": {
+      "model": "gpt-6-astra",
+      "input_per_million": 10.0,
+      "output_per_million": 50.0,
+      "cached_input_per_million": 1.0,
+      "cache_write_per_million": 12.5,
+      "long_context_threshold": 272000,
+      "long_input_multiplier": 2.0,
+      "long_output_multiplier": 1.5,
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+      "as_of": "2026-09-17"
+    }
+  },
+  "render": {
+    "width": 640,
+    "height": 480,
+    "fps": 12,
+    "camera": "bottom_camera_d405",
+    "azimuth": 125,
+    "elevation": -28,
+    "distance": 1.1,
+    "lookat": [
+      0.55,
+      0.0,
+      0.8
+    ],
+    "keyframe_fractions": [
+      0.0,
+      0.19556706447745723,
+      0.22564883747219833,
+      0.412428913880663,
+      0.4925273120417411,
+      0.6156319138429163,
+      0.755121775320021,
+      1.0
+    ]
+  },
+  "metadata": null,
+  "observations": null,
+  "video": {
+    "path": "../../../data/recordings/mahjong_draw/20260831T004152106739/bottom_camera-images-rgb.mp4",
+    "source": "real",
+    "time_offset_s": null,
+    "time_scale": 1,
+    "timing": "action_samples",
+    "alignment_evidence": "One video frame per action sample; the builder records the exact counts for each recording."
+  },
+  "views": {
+    "top": {
+      "video": {
+        "path": "../../../data/recordings/mahjong_draw/20260831T004152106739/top_camera-images-rgb.mp4",
+        "source": "real",
+        "time_offset_s": null,
+        "time_scale": 1,
+        "timing": "action_samples",
+        "alignment_evidence": "One video frame per action sample; the builder records the exact counts for each recording."
+      },
+      "camera": "top_camera_d405",
+      "evidence": "Recorded top camera aligned by action sample index. Estimated simulation camera; compare initial layout and final row without claiming calibrated pose errors."
+    }
+  },
+  "refinement": {
+    "max_trials": 2
+  },
+  "assumptions": [
+    "Legacy YAM station with Linear 4310 grippers and D405 cameras; tile dimensions, wall poses and camera intrinsics are estimates.",
+    "Final command held for one median observed sampling interval; this duration is explicit.",
+    "World is the station MJCF frame; the recording's left-arm frame is translated by [.2525,.31,.75] m."
+  ],
+  "output_dir": "../../../runs",
+  "initial_rounds": 3
+}

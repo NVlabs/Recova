@@ -1,0 +1,70 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recova-digital-twin"
+version = "0.1.0"
+description = "Agent-built MuJoCo digital twins of real YAM recordings, and the recovery skills developed in them"
+readme = "README.md"
+requires-python = ">=3.10"
+# mujoco and numpy are pinned exactly: the frozen skill evaluations are
+# reproduced bit for bit only with the versions that produced them.
+dependencies = [
+    "mujoco==3.13.0",
+    "numpy==2.2.6",
+    "pydantic>=2.7,<3",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.30,<1",
+    "httpx>=0.27,<1",
+    "pillow>=10,<13",
+    "imageio>=2.35,<3",
+    "imageio-ffmpeg>=0.5,<1",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+# Automated twin builds driven by a Claude Code session (build_digital_twin.sh)
+autobuild = ["claude-agent-sdk>=0.2.170,<1"]
+collision-assets = ["coacd==1.0.14", "trimesh==5.1.0"]
+# Text- or box-promptable segmentation and video mask tracking (SAM 2.1, Grounding
+# DINO, SAM 3) through Hugging Face transformers.  torch is capped below 2.11: from
+# 2.11 the PyPI wheels bundle CUDA 13, which needs an NVIDIA driver >= 580, while
+# 2.8-2.10 bundle CUDA 12.8 and run on any driver >= 525 (tested on 575.51.03).
+# For a newer torch, install from https://download.pytorch.org/whl/cu128 instead.
+grounding = [
+    "torch>=2.5,<2.11",
+    "torchvision>=0.20,<0.26",
+    "transformers>=4.57",
+    "huggingface_hub>=0.30",
+]
+
+[project.scripts]
+digital-twin = "digital_twin.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["digital_twin*"]
+
+[tool.setuptools.package-data]
+digital_twin = [
+    "scene/assets/*/*",
+    "scene/assets/*/assets/*",
+    "monitor/static/*",
+    "skills/*.json",
+    "autobuild/*.md",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+# Evidence, assumption and error strings are kept on one line.
+ignore = ["E501"]

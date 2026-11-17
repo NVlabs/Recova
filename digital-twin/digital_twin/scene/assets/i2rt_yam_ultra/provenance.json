@@ -1,0 +1,18 @@
+{
+  "repository": "https://github.com/i2rt-robotics/i2rt",
+  "commit": "a9892e62f36285a35fed160d3e81742cc9b141ac",
+  "source_path": "i2rt/robot_models/arm/yam_ultra",
+  "license": "MIT; see LICENSE",
+  "note": "The commit matches the i2rt revision recorded in the YAM Ultra episode metadata.",
+  "files_sha256": {
+    "yam_ultra.xml": "6ade8bbcc2081f69b317a559764cc99260dfd8d3d03e5079026b741874601d6c",
+    "LICENSE": "7cd0a0224a287ebd6c45703eb6623d264c7810f8958d65de8f99e87ccd9f4891",
+    "linear_4310_mount.yml": "93c0b80ccb4dc535e0cfe47b634a4023e82dc57aa388bd32ab36264799dc2257",
+    "assets/link1.stl": "2283bab1300cfdd1a04aaf09503093d7d6d19bf2144abf3429d563b596920903",
+    "assets/link5.stl": "b32ece2e963cd028d68290a904223826070be52ce8f0988e3ad36bf75be3582f",
+    "assets/ultra_base.stl": "11d1916a48aba000a0e1046e70e19381400a09a2973ebd45894526e99b49bbe5",
+    "assets/link4.stl": "f6e980b8064a1396b17e87065de50286abf616f94b55e1ccff92e889218de220",
+    "assets/link3.stl": "5b51658509771514738d0f2271df5f271cd8ae0b6a4bf3787d8463d5ab582593",
+    "assets/link2.stl": "4fd4df2916be71391c6c6ea6ffbdb3c270ce67c71c2bb7d42d44736c0be2af98"
+  }
+}

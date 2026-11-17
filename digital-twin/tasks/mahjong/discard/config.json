@@ -1,0 +1,423 @@
+{
+  "task": "Discard the third tile and close the gap in the hand",
+  "scene": {
+    "model": "scene/model.xml",
+    "robot_profile": "as_supplied",
+    "gripper_physics": null,
+    "gripper_appearance": null,
+    "solver": {
+      "integrator": "implicitfast",
+      "cone": "elliptic",
+      "iterations": 100,
+      "tolerance": 1e-09,
+      "evidence": "Implicit velocity damping and elliptic friction are chosen for stable coupled-finger grasp contacts; assess timestep sensitivity and actual force traces."
+    },
+    "diagnostic_bodies": [
+      "target_tile",
+      "hand_0",
+      "hand_1",
+      "target_tile",
+      "hand_3",
+      "hand_4",
+      "hand_5",
+      "hand_6",
+      "hand_7"
+    ],
+    "joint_limits": {},
+    "surfaces": {},
+    "row_diagnostics": {
+      "bodies": [
+        "hand_0",
+        "hand_1",
+        "target_tile",
+        "hand_3",
+        "hand_4",
+        "hand_5",
+        "hand_6",
+        "hand_7"
+      ],
+      "initial_members": [
+        "hand_0",
+        "hand_1",
+        "target_tile",
+        "hand_3",
+        "hand_4",
+        "hand_5",
+        "hand_6",
+        "hand_7"
+      ],
+      "direction_xy": [
+        0.0,
+        -1.0
+      ],
+      "evidence": "Source bottom video identifies hand order; final hand must remain upright and compact."
+    },
+    "objects": [],
+    "parameters": [],
+    "tracked_bodies": [
+      "hand_0",
+      "hand_1",
+      "target_tile",
+      "hand_3",
+      "hand_4",
+      "hand_5",
+      "hand_6",
+      "hand_7",
+      "near_0_0",
+      "near_1_0",
+      "near_1_1",
+      "near_2_0",
+      "near_2_1",
+      "near_3_0",
+      "near_3_1",
+      "near_4_0",
+      "near_4_1",
+      "near_5_0",
+      "near_5_1",
+      "near_6_0",
+      "near_6_1",
+      "far_0_0",
+      "far_0_1",
+      "far_1_0",
+      "far_1_1",
+      "far_2_0",
+      "far_2_1",
+      "far_3_0",
+      "far_3_1",
+      "far_4_0",
+      "far_4_1",
+      "far_5_0",
+      "far_5_1",
+      "far_6_0",
+      "far_6_1",
+      "left_0_0",
+      "left_0_1",
+      "left_1_0",
+      "left_1_1",
+      "left_2_0",
+      "left_2_1",
+      "left_3_0",
+      "left_3_1",
+      "left_4_0",
+      "left_4_1",
+      "left_5_0",
+      "left_5_1",
+      "left_6_0",
+      "left_6_1",
+      "right_0_0",
+      "right_0_1",
+      "right_1_0",
+      "right_1_1",
+      "right_2_0",
+      "right_2_1",
+      "right_3_0",
+      "right_3_1",
+      "right_4_0",
+      "right_4_1",
+      "right_5_0",
+      "right_5_1",
+      "right_6_0",
+      "right_6_1",
+      "opponent_left_0",
+      "opponent_left_1",
+      "opponent_left_2",
+      "opponent_left_3",
+      "opponent_left_4",
+      "opponent_left_5",
+      "opponent_left_6",
+      "opponent_right_0",
+      "opponent_right_1",
+      "opponent_right_2",
+      "opponent_right_3",
+      "opponent_right_4",
+      "opponent_right_5",
+      "opponent_right_6",
+      "opponent_far_0",
+      "opponent_far_1",
+      "opponent_far_2",
+      "opponent_far_3",
+      "opponent_far_4",
+      "opponent_far_5",
+      "opponent_far_6"
+    ],
+    "timestep_s": 0.001,
+    "camera_calibration": {}
+  },
+  "replay": {
+    "format": "yam",
+    "path": "../../../data/recordings/mahjong_discard/20260911T001515216149",
+    "timing": "timestamps",
+    "timestamp_unit": "s",
+    "sample_period_s": null,
+    "last_hold_s": 0.033467769622802734,
+    "interpolation": "hold",
+    "channels": [
+      {
+        "actuator": "left_joint1",
+        "column": 0,
+        "semantics": "position",
+        "unit": "radian",
+        "scale": 1.0,
+        "offset": 0.0,
+        "mapping_evidence": "Raw YAM action array contains absolute joint targets in radians."
+      },
+      {
+        "actuator": "left_joint2",
+        "column": 1,
+        "semantics": "position",
+        "unit": "radian",
+        "scale": 1.0,
+        "offset": 0.0,
+        "mapping_evidence": "Raw YAM action array contains absolute joint targets in radians."
+      },
+      {
+        "actuator": "left_joint3",
+        "column": 2,
+        "semantics": "position",
+        "unit": "radian",
+        "scale": 1.0,
+        "offset": 0.0,
+        "mapping_evidence": "Raw YAM action array contains absolute joint targets in radians."
+      },
+      {
+        "actuator": "left_joint4",
+        "column": 3,
+        "semantics": "position",
+        "unit": "radian",
+        "scale": 1.0,
+        "offset": 0.0,
+        "mapping_evidence": "Raw YAM action array contains absolute joint targets in radians."
+      },
+      {
+        "actuator": "left_joint5",
+        "column": 4,
+        "semantics": "position",
+        "unit": "radian",
+        "scale": 1.0,
+        "offset": 0.0,
+        "mapping_evidence": "Raw YAM action array contains absolute joint targets in radians."
+      },
+      {
+        "actuator": "left_joint6",
+        "column": 5,
+        "semantics": "position",
+        "unit": "radian",
+        "scale": 1.0,
+        "offset": 0.0,
+        "mapping_evidence": "Raw YAM action array contains absolute joint targets in radians."
+      },
+      {
+        "actuator": "left_gripper",
+        "column": 6,
+        "semantics": "position",
+        "unit": "normalized",
+        "scale": 0.041,
+        "offset": 0.0,
+        "mapping_evidence": "Existing YAM backend maps normalized opening to position-servo control with scale 0.041."
+      },
+      {
+        "actuator": "right_joint1",
+        "column": 7,
+        "semantics": "position",
+        "unit": "radian",
+        "scale": 1.0,
+        "offset": 0.0,
+        "mapping_evidence": "Raw YAM action array contains absolute joint targets in radians."
+      },
+      {
+        "actuator": "right_joint2",
+        "column": 8,
+        "semantics": "position",
+        "unit": "radian",
+        "scale": 1.0,
+        "offset": 0.0,
+        "mapping_evidence": "Raw YAM action array contains absolute joint targets in radians."
+      },
+      {
+        "actuator": "right_joint3",
+        "column": 9,
+        "semantics": "position",
+        "unit": "radian",
+        "scale": 1.0,
+        "offset": 0.0,
+        "mapping_evidence": "Raw YAM action array contains absolute joint targets in radians."
+      },
+      {
+        "actuator": "right_joint4",
+        "column": 10,
+        "semantics": "position",
+        "unit": "radian",
+        "scale": 1.0,
+        "offset": 0.0,
+        "mapping_evidence": "Raw YAM action array contains absolute joint targets in radians."
+      },
+      {
+        "actuator": "right_joint5",
+        "column": 11,
+        "semantics": "position",
+        "unit": "radian",
+        "scale": 1.0,
+        "offset": 0.0,
+        "mapping_evidence": "Raw YAM action array contains absolute joint targets in radians."
+      },
+      {
+        "actuator": "right_joint6",
+        "column": 12,
+        "semantics": "position",
+        "unit": "radian",
+        "scale": 1.0,
+        "offset": 0.0,
+        "mapping_evidence": "Raw YAM action array contains absolute joint targets in radians."
+      },
+      {
+        "actuator": "right_gripper",
+        "column": 13,
+        "semantics": "position",
+        "unit": "normalized",
+        "scale": 0.041,
+        "offset": 0.0,
+        "mapping_evidence": "Existing YAM backend maps normalized opening to position-servo control with scale 0.041."
+      }
+    ],
+    "initial_state": "provided",
+    "initial_qpos": {
+      "left_joint1": [
+        -0.09441519528627396
+      ],
+      "left_joint2": [
+        0.015449759550392628
+      ],
+      "left_joint3": [
+        0.00667582219466567
+      ],
+      "left_joint4": [
+        -0.08144503086805344
+      ],
+      "left_joint5": [
+        0.014686808921396732
+      ],
+      "left_joint6": [
+        -0.01506828423589468
+      ],
+      "left_left_finger": [
+        0.04730843961238861
+      ],
+      "left_right_finger": [
+        -0.04730843961238861
+      ],
+      "right_joint1": [
+        -0.06046387553215027
+      ],
+      "right_joint2": [
+        0.007438773289322853
+      ],
+      "right_joint3": [
+        0.010109102353453636
+      ],
+      "right_joint4": [
+        -0.05703059583902359
+      ],
+      "right_joint5": [
+        -0.06046387553215027
+      ],
+      "right_joint6": [
+        0.051689937710762024
+      ],
+      "right_left_finger": [
+        0.04735415533185005
+      ],
+      "right_right_finger": [
+        -0.04735415533185005
+      ]
+    },
+    "max_duration_s": 300.0
+  },
+  "agent": {
+    "protocol": "responses",
+    "base_url": "https://api.openai.com/v1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "max",
+    "api_key_env": "TWIN_API_KEY",
+    "require_api_key": true,
+    "vision": true,
+    "timeout_s": 3600.0,
+    "max_output_tokens": 64000,
+    "max_output_tokens_limit": 128000,
+    "retries": 1,
+    "pricing": {
+      "model": "gpt-6-astra",
+      "input_per_million": 10.0,
+      "output_per_million": 50.0,
+      "cached_input_per_million": 1.0,
+      "cache_write_per_million": 12.5,
+      "long_context_threshold": 272000,
+      "long_input_multiplier": 2.0,
+      "long_output_multiplier": 1.5,
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+      "as_of": "2026-09-17"
+    }
+  },
+  "render": {
+    "width": 1280,
+    "height": 720,
+    "fps": 20,
+    "camera": null,
+    "azimuth": 15,
+    "elevation": -48,
+    "distance": 0.9,
+    "lookat": [
+      0.55,
+      0,
+      0.77
+    ],
+    "keyframe_fractions": [
+      0,
+      0.15,
+      0.3,
+      0.45,
+      0.6,
+      0.75,
+      0.9,
+      1
+    ]
+  },
+  "metadata": null,
+  "observations": null,
+  "video": {
+    "path": "../../../data/recordings/mahjong_discard/20260911T001515216149/bottom_camera-images-rgb.mp4",
+    "source": "real",
+    "time_offset_s": null,
+    "time_scale": 1.0,
+    "timing": "action_samples",
+    "alignment_evidence": "All 1491 video frames correspond by index to 1491 action samples; frame capture latency is unavailable. Replay preserves the 49.902107 s timestamp span; the video has 49.700000 s duration at 30 fps."
+  },
+  "views": {
+    "top": {
+      "video": {
+        "path": "../../../data/recordings/mahjong_discard/20260911T001515216149/top_camera-images-rgb.mp4",
+        "source": "real",
+        "time_offset_s": null,
+        "time_scale": 1.0,
+        "timing": "action_samples",
+        "alignment_evidence": "All 1491 video frames correspond by index to 1491 action samples; frame capture latency is unavailable. Replay preserves the 49.902107 s timestamp span; the video has 49.700000 s duration at 30 fps."
+      },
+      "camera": "top_camera_d405",
+      "evidence": "Recorded top camera aligned by action sample index. Estimated simulation camera; compare initial layout and final row without claiming calibrated pose errors."
+    }
+  },
+  "refinement": {
+    "max_trials": 0
+  },
+  "assumptions": [
+    "Both source recordings label every action as human; no model API is used.",
+    "Task-specific hand identities, wall counts and opponent rows follow initial/final RGB evidence. Object XY positions and physical dimensions are estimates.",
+    "Legacy YAM station, Linear 4310 CAD, D405 models and gripper dynamics are inherited from the existing Mahjong twin; calibration fields in these recordings are null.",
+    "The full reference replay uses unmodified source commands and timestamps; autonomous policies are separate and do not load human trajectories.",
+    "All tiles are free physical bodies. Motion is generated by robot actuator controls and contacts; no object welding, scripted forces or post-reset pose writes.",
+    "Contact revision uses elliptic impratio 20, rigid contact time constant 6 ms and gripper 8 ms with unchanged masses/friction/actuation; these are numerical/material priors, not calibrated properties.",
+    "Native 16:9 rendering preserves vertical FOV and camera poses, with widened horizontal view and no padded borders."
+  ],
+  "output_dir": "../../../runs",
+  "initial_rounds": 1,
+  "execution_mode": "local_replay"
+}

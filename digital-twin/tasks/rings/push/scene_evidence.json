@@ -1,0 +1,128 @@
+{
+  "recording": "../../../data/recordings/push_circle/20260919T053152690821-5dcc2290",
+  "template": "../insert_green",
+  "template_config_sha256": "be93745318e458c8f9ff602406fbc9d493d75881d5d6f609138349b2cb9203aa",
+  "template_station_sha256": "6f68d7193b41478a313a096ca8bd347a4a303591c5b40a3aa885fafa11966981",
+  "inherited_evidence": "template_scene_evidence.json",
+  "inherited_file_hashes": {
+    "assets/link1.stl": "2283bab1300cfdd1a04aaf09503093d7d6d19bf2144abf3429d563b596920903",
+    "assets/d405.stl": "8a9a84dd9c9a67687e5ad0b37a7ed334dbfea6b0f995fef28524cc8da5f21ed2",
+    "assets/link5.stl": "b32ece2e963cd028d68290a904223826070be52ce8f0988e3ad36bf75be3582f",
+    "assets/ultra_base.stl": "11d1916a48aba000a0e1046e70e19381400a09a2973ebd45894526e99b49bbe5",
+    "assets/table_wood.png": "24275d9c8a69aa85db1ae61ad010afa65e821f2f9a5665dba362d7d3b49eed2e",
+    "assets/link4.stl": "f6e980b8064a1396b17e87065de50286abf616f94b55e1ccff92e889218de220",
+    "assets/link3.stl": "5b51658509771514738d0f2271df5f271cd8ae0b6a4bf3787d8463d5ab582593",
+    "assets/link2.stl": "4fd4df2916be71391c6c6ea6ffbdb3c270ce67c71c2bb7d42d44736c0be2af98",
+    "calibration/cam3_cam_extrinsics_L.json.meta.json": "d2622f45d414030742f6bdc44a222298dc355840ed5f3723c7e8fe51f0f08174",
+    "calibration/cam3_cam_extrinsics_R.json.meta.json": "10c5715b8bca541c32e0c33fde43cebbf04f0b22263a80bb1b632bcd59da4b41",
+    "calibration/cam3_cam_extrinsics_R.json": "98c4b237bb1d652c6999cd1f67b9aec0a3bd032c3c56e4aab6f5d8c36692b9ff",
+    "calibration/front_cam_extrinsics_L.json.meta.json": "101945de22d31f1059d1f8bb2567234391914d67283b787c4dd04bbccbe28cf3",
+    "calibration/cam3_intrinsics.json": "df3b1c7ff68bf66e8ba801ee358d39650324de91caaf5e795264f2edd37b313f",
+    "calibration/front_cam_intrinsics.json": "df3b1c7ff68bf66e8ba801ee358d39650324de91caaf5e795264f2edd37b313f",
+    "calibration/front_cam_extrinsics_R.json": "32f9920ad62a666a0f283fc6cd55118b0616052f382606514dfe5a85288ae784",
+    "calibration/front_cam_extrinsics_R.json.meta.json": "613554d150c4dbbdca584f55218bc9d7b7989a21c45b79a81af81f19610645a8",
+    "calibration/cam3_cam_extrinsics_L.json": "ad96d692949064974ed13444319a34714f96e36c47d350026a60db465eb86b27",
+    "calibration/cam2_intrinsics.json": "df3b1c7ff68bf66e8ba801ee358d39650324de91caaf5e795264f2edd37b313f",
+    "calibration/front_cam_extrinsics_L.json": "0a361f28a5214d8ec081113eeab17686bfb5aea2fd0ca2cce0a671d20124232a",
+    "calibration/cam0_intrinsics.json": "df3b1c7ff68bf66e8ba801ee358d39650324de91caaf5e795264f2edd37b313f"
+  },
+  "layout": {
+    "target_body": "orange_ring",
+    "objects": {
+      "purple_ring": {
+        "position": [
+          0.35,
+          0.05764,
+          0.7719
+        ]
+      },
+      "blue_ring": {
+        "position": [
+          0.35,
+          0.05764,
+          0.7871
+        ]
+      },
+      "green_ring": {
+        "position": [
+          0.35,
+          0.05764,
+          0.8023
+        ]
+      },
+      "peg_stand": {
+        "position": [
+          0.35,
+          0.05764,
+          0.7552
+        ],
+        "quaternion": [
+          0.9944925627484974,
+          0,
+          0,
+          0.10480716882888248
+        ]
+      },
+      "orange_ring": {
+        "position": [
+          0.34546108702633765,
+          0.057635471078672625,
+          0.9322947316541432
+        ],
+        "quaternion": [
+          0.9247298759238606,
+          0.0002788869032864732,
+          -0.3806239331869277,
+          -1.6770484056970715e-05
+        ]
+      }
+    },
+    "evidence": "Initial top and bottom RGB show purple, blue and green stacked, with orange tilted and perched on the peg tip. Initial peg XY is estimated from those silhouettes with the inherited camera prior. The orange pose is a contact-supported equilibrium from a short gravity-only pose probe of unchanged geometry; its small offset and tilt are estimates, not measured 3D poses. All five object bodies remain free; no weld, scripted push or delayed release is used.",
+    "base_registration": {
+      "left": {
+        "translation": [
+          -0.0021002555180965796,
+          0.05205126199441932,
+          -0.032
+        ],
+        "evidence": "Shared left-base registration for these two left-arm episodes: translation [-0.0021002555180965796, 0.05205126199441932, -0.032] m relative to the approved, previously idle left arm. XY fits the reused D405 housing against five source top frames; -32mm vertical correction follows the recorded finger height at contact. Estimated registration, not surveyed calibration. Cameras, right base, CAD, materials, servo gains and contact properties remain unchanged."
+      }
+    }
+  },
+  "gripper_motor_endpoint_changes": {
+    "left": {
+      "before": [
+        6.414702067597467,
+        1.1125734340428775
+      ],
+      "after": [
+        6.41279468986038,
+        1.1125734340428775
+      ]
+    },
+    "right": {
+      "before": [
+        6.586366063935301,
+        1.2266346227206828
+      ],
+      "after": [
+        6.590562294956893,
+        1.219386587319752
+      ]
+    }
+  },
+  "sample_count": 375,
+  "assumptions": [
+    "The entire 375-sample episode is replayed once. No actions are smoothed, clipped or retimed.",
+    "Arm CAD and flange mounting use the episode's exact i2rt revision. Wrist cameras reuse the previous Mahjong D405 CAD and mount, transformed into the native Ultra frame; this is not a measured new wrist calibration.",
+    "Episode intrinsics supersede older cached intrinsics. Stored July extrinsics are priors and their camera mapping/current poses need verification against this September recording.",
+    "Ring and peg dimensions, masses, friction and tabletop height are RGB-derived estimates. Ring collisions consist of 48 convex sectors with a genuinely open hole.",
+    "Objects move only through MuJoCo contacts and gravity. No scripted insertion, weld or object teleport is used. Reconstruction revisions and their evidence are recorded alongside the scene.",
+    "Arm PD gains come from metadata with model gravity compensation. Torque-mode hardware gripper is approximated by a bounded effective position servo; compliance and force response are uncalibrated.",
+    "The tabletop texture, cameras, geometry, materials and contact settings are copied from the approved green insertion workstation. Any explicit robot-base registration is documented in layout.json; this is not a measured calibration.",
+    "Wrist lens distortion and exposure differences are not simulated. Local replay has no API assessment; human review determines the next correction.",
+    "Initial top and bottom RGB show purple, blue and green stacked, with orange tilted and perched on the peg tip. Initial peg XY is estimated from those silhouettes with the inherited camera prior. The orange pose is a contact-supported equilibrium from a short gravity-only pose probe of unchanged geometry; its small offset and tilt are estimates, not measured 3D poses. All five object bodies remain free; no weld, scripted push or delayed release is used.",
+    "Shared left-base registration for these two left-arm episodes: translation [-0.0021002555180965796, 0.05205126199441932, -0.032] m relative to the approved, previously idle left arm. XY fits the reused D405 housing against five source top frames; -32mm vertical correction follows the recorded finger height at contact. Estimated registration, not surveyed calibration. Cameras, right base, CAD, materials, servo gains and contact properties remain unchanged.",
+    "Per-session gripper motor endpoints differ slightly. Recorded normalized opening remains the control input, with the inherited 47.5mm finger travel mapping."
+  ]
+}

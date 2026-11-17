@@ -1,0 +1,15 @@
+<mujoco model="synthetic_cartesian_pusher">
+  <compiler angle="radian"/>
+  <option timestep="0.002"/>
+  <visual><global offwidth="640" offheight="480"/></visual>
+  <worldbody>
+    <light pos="0 -0.4 1.5"/>
+    <geom name="table" type="box" size="0.45 0.3 0.025" pos="0 0 -0.025" rgba="0.12 0.27 0.3 1" friction="0.4 0.005 0.0001"/>
+    <body name="pusher" pos="-0.15 0 0.028">
+      <joint name="slide_x" type="slide" axis="1 0 0" range="0 0.4" damping="3"/>
+      <geom name="pusher_pad" type="box" size="0.01 0.045 0.027" mass="0.4" rgba="0.3 0.55 0.85 1"/>
+    </body>
+    <geom name="rail" type="box" size="0.22 0.01 0.01" pos="0 -0.1 0.02" rgba="0.5 0.6 0.7 1"/>
+  </worldbody>
+  <actuator><position name="pusher_x" joint="slide_x" kp="800" kv="45" ctrlrange="0 0.4" forcerange="-30 30"/></actuator>
+</mujoco>

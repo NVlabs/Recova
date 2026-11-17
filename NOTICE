@@ -1,0 +1,6 @@
+Recova: Agent-Guided Failure Recovery for Autonomous Robotic Manipulation
+Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+Recova includes third-party robot and scene assets. Their original notices
+and licenses are retained. See third_party_dependency.LICENSE,
+third_party_asset.LICENSE, and digital-twin/ASSETS.md.

@@ -1,0 +1,7 @@
+{
+  "impratio": 20,
+  "rigid_timeconst_s": 0.006,
+  "gripper_timeconst_s": 0.008,
+  "source": "https://mujoco.readthedocs.io/en/latest/modeling.html",
+  "command_bounds": []
+}

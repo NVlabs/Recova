@@ -1,0 +1,34 @@
+{
+  "arm": "L",
+  "arm_hint": "L",
+  "method": "park",
+  "n_poses": 35,
+  "variant": "eye_to_hand",
+  "residual_mm": 5.24,
+  "residual_deg": 1.055,
+  "reproj_rms_px": 7.04,
+  "camera_pos_world": [
+    0.6066,
+    0.012,
+    0.6051
+  ],
+  "per_arm": {
+    "L": {
+      "res_mm": 5.24,
+      "rms_px": 7.04
+    },
+    "R": {
+      "res_mm": 91.71,
+      "rms_px": 92.88
+    }
+  },
+  "board": {
+    "squares_x": 5,
+    "squares_y": 7,
+    "square_len": 0.0338,
+    "marker_len": 0.02625,
+    "dict": "4x4_50"
+  },
+  "intrinsics_path": "front_cam_intrinsics.json",
+  "saved_at": 1783984397
+}

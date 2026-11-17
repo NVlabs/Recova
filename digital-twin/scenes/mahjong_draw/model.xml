@@ -1,0 +1,966 @@
+<mujoco model="onshape">
+  <compiler angle="radian" strippath="false" />
+  <size nkey="2" />
+  <visual>
+    <global azimuth="120" elevation="-20" offwidth="1280" offheight="720" />
+    <headlight ambient="0.3 0.3 0.3" diffuse="0.6 0.6 0.6" specular="0 0 0" />
+    <scale forcewidth="0.05" contactwidth="0.075" contactheight="0.025" com="0.05" framelength="0.2" framewidth="0.01" />
+    <rgba haze="0.15 0.25 0.35 1" />
+  </visual>
+  <default>
+    <default class="camera_visual">
+      <geom type="mesh" contype="0" conaffinity="0" group="2" />
+    </default>
+    <default class="camera_collision">
+      <geom type="mesh" condim="6" group="3" friction="1 0.005 0.0005" solref="0.01" />
+    </default>
+    <default class="yam">
+      <joint frictionloss="0.1" />
+      <general biastype="affine" biasprm="0 -1" />
+      <default class="dm4340">
+        <joint armature="0.032" />
+        <general forcerange="-28 28" gainprm="40" biasprm="0 -40 -2.5" />
+      </default>
+      <default class="dm4310">
+        <joint armature="0.0018" />
+        <general forcerange="-10 10" gainprm="10" biasprm="0 -10 -1" />
+      </default>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" density="0" material="black" />
+      </default>
+      <default class="collision">
+        <geom type="capsule" group="3" />
+        <default class="sphere_collision">
+          <geom size="0.0006 0 0" type="sphere" rgba="1 0 0 1" />
+        </default>
+      </default>
+      <default class="finger">
+        <joint type="slide" armature="0.1" />
+        <general ctrlrange="0 0.041" gainprm="100" biasprm="0 -100 -10" />
+      </default>
+    </default>
+  </default>
+  <asset>
+    <texture type="skybox" colorspace="auto" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072" />
+    <texture type="2d" colorspace="auto" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300" />
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2" />
+    <material name="black" rgba="0.25 0.25 0.25 1" />
+    <material name="white" rgba="0.9 0.9 0.9 1" />
+    <mesh name="base_visual_gate" file="assets/base_visual_gate.stl" />
+    <mesh name="camera_d405" file="assets/d405.stl" />
+    <mesh name="model2" file="assets/model2.stl" />
+    <mesh name="model2__2" file="assets/model2__2.stl" />
+    <mesh name="model2__3" file="assets/model2__3.stl" />
+    <mesh name="model2__4" file="assets/model2__4.stl" />
+    <mesh name="model2__5" file="assets/model2__5.stl" />
+    <mesh name="model2__6" file="assets/model2__6.stl" />
+    <mesh name="model2__7" file="assets/model2__7.stl" />
+    <mesh name="model2__8" file="assets/model2__8.stl" />
+    <mesh name="model2__9" file="assets/model2__9.stl" />
+    <mesh name="model2__10" file="assets/model2__10.stl" />
+    <mesh name="model2__11" file="assets/model2__11.stl" />
+    <mesh name="model2__12" file="assets/model2__12.stl" />
+    <mesh name="model2__13" file="assets/model2__13.stl" />
+    <mesh name="model2__14" file="assets/model2__14.stl" />
+    <mesh name="model2__15" file="assets/model2__15.stl" />
+    <mesh name="model2__16" file="assets/model2__16.stl" />
+    <mesh name="model2__17" file="assets/model2__17.stl" />
+    <mesh name="linear4310_gripper" file="assets/gripper.stl" />
+    <mesh name="linear4310_tip_left" file="assets/tip_left.stl" />
+    <mesh name="linear4310_tip_right" file="assets/tip_right.stl" />
+    <material name="recorded_gripper_finish" rgba="0.035 0.035 0.04 1.0" specular="0.25" shininess="0.35" />
+    <mesh name="linear4310_collision_tip_left_000" file="assets/tip_left_000.obj" />
+    <mesh name="linear4310_collision_tip_left_001" file="assets/tip_left_001.obj" />
+    <mesh name="linear4310_collision_tip_left_002" file="assets/tip_left_002.obj" />
+    <mesh name="linear4310_collision_tip_left_003" file="assets/tip_left_003.obj" />
+    <mesh name="linear4310_collision_tip_left_004" file="assets/tip_left_004.obj" />
+    <mesh name="linear4310_collision_tip_left_005" file="assets/tip_left_005.obj" />
+    <mesh name="linear4310_collision_tip_left_006" file="assets/tip_left_006.obj" />
+    <mesh name="linear4310_collision_tip_left_007" file="assets/tip_left_007.obj" />
+    <mesh name="linear4310_collision_tip_left_008" file="assets/tip_left_008.obj" />
+    <mesh name="linear4310_collision_tip_left_009" file="assets/tip_left_009.obj" />
+    <mesh name="linear4310_collision_tip_left_010" file="assets/tip_left_010.obj" />
+    <mesh name="linear4310_collision_tip_left_011" file="assets/tip_left_011.obj" />
+    <mesh name="linear4310_collision_tip_left_012" file="assets/tip_left_012.obj" />
+    <mesh name="linear4310_collision_tip_left_013" file="assets/tip_left_013.obj" />
+    <mesh name="linear4310_collision_tip_left_014" file="assets/tip_left_014.obj" />
+    <mesh name="linear4310_collision_tip_left_015" file="assets/tip_left_015.obj" />
+    <mesh name="linear4310_collision_tip_left_016" file="assets/tip_left_016.obj" />
+    <mesh name="linear4310_collision_tip_left_017" file="assets/tip_left_017.obj" />
+    <mesh name="linear4310_collision_tip_left_018" file="assets/tip_left_018.obj" />
+    <mesh name="linear4310_collision_tip_left_019" file="assets/tip_left_019.obj" />
+    <mesh name="linear4310_collision_tip_left_020" file="assets/tip_left_020.obj" />
+    <mesh name="linear4310_collision_tip_left_021" file="assets/tip_left_021.obj" />
+    <mesh name="linear4310_collision_tip_left_022" file="assets/tip_left_022.obj" />
+    <mesh name="linear4310_collision_tip_left_023" file="assets/tip_left_023.obj" />
+    <mesh name="linear4310_collision_tip_left_024" file="assets/tip_left_024.obj" />
+    <mesh name="linear4310_collision_tip_left_025" file="assets/tip_left_025.obj" />
+    <mesh name="linear4310_collision_tip_left_026" file="assets/tip_left_026.obj" />
+    <mesh name="linear4310_collision_tip_left_027" file="assets/tip_left_027.obj" />
+    <mesh name="linear4310_collision_tip_left_028" file="assets/tip_left_028.obj" />
+    <mesh name="linear4310_collision_tip_left_029" file="assets/tip_left_029.obj" />
+    <mesh name="linear4310_collision_tip_left_030" file="assets/tip_left_030.obj" />
+    <mesh name="linear4310_collision_tip_left_031" file="assets/tip_left_031.obj" />
+    <mesh name="linear4310_collision_tip_right_000" file="assets/tip_right_000.obj" />
+    <mesh name="linear4310_collision_tip_right_001" file="assets/tip_right_001.obj" />
+    <mesh name="linear4310_collision_tip_right_002" file="assets/tip_right_002.obj" />
+    <mesh name="linear4310_collision_tip_right_003" file="assets/tip_right_003.obj" />
+    <mesh name="linear4310_collision_tip_right_004" file="assets/tip_right_004.obj" />
+    <mesh name="linear4310_collision_tip_right_005" file="assets/tip_right_005.obj" />
+    <mesh name="linear4310_collision_tip_right_006" file="assets/tip_right_006.obj" />
+    <mesh name="linear4310_collision_tip_right_007" file="assets/tip_right_007.obj" />
+    <mesh name="linear4310_collision_tip_right_008" file="assets/tip_right_008.obj" />
+    <mesh name="linear4310_collision_tip_right_009" file="assets/tip_right_009.obj" />
+    <mesh name="linear4310_collision_tip_right_010" file="assets/tip_right_010.obj" />
+    <mesh name="linear4310_collision_tip_right_011" file="assets/tip_right_011.obj" />
+    <mesh name="linear4310_collision_tip_right_012" file="assets/tip_right_012.obj" />
+    <mesh name="linear4310_collision_tip_right_013" file="assets/tip_right_013.obj" />
+    <mesh name="linear4310_collision_tip_right_014" file="assets/tip_right_014.obj" />
+    <mesh name="linear4310_collision_tip_right_015" file="assets/tip_right_015.obj" />
+    <mesh name="linear4310_collision_tip_right_016" file="assets/tip_right_016.obj" />
+    <mesh name="linear4310_collision_tip_right_017" file="assets/tip_right_017.obj" />
+    <mesh name="linear4310_collision_tip_right_018" file="assets/tip_right_018.obj" />
+    <mesh name="linear4310_collision_tip_right_019" file="assets/tip_right_019.obj" />
+    <mesh name="linear4310_collision_tip_right_020" file="assets/tip_right_020.obj" />
+    <mesh name="linear4310_collision_tip_right_021" file="assets/tip_right_021.obj" />
+    <mesh name="linear4310_collision_tip_right_022" file="assets/tip_right_022.obj" />
+    <mesh name="linear4310_collision_tip_right_023" file="assets/tip_right_023.obj" />
+    <mesh name="linear4310_collision_tip_right_024" file="assets/tip_right_024.obj" />
+    <mesh name="linear4310_collision_tip_right_025" file="assets/tip_right_025.obj" />
+    <mesh name="linear4310_collision_tip_right_026" file="assets/tip_right_026.obj" />
+    <mesh name="linear4310_collision_tip_right_027" file="assets/tip_right_027.obj" />
+    <mesh name="linear4310_collision_tip_right_028" file="assets/tip_right_028.obj" />
+    <mesh name="linear4310_collision_tip_right_029" file="assets/tip_right_029.obj" />
+    <mesh name="linear4310_collision_tip_right_030" file="assets/tip_right_030.obj" />
+    <mesh name="linear4310_collision_tip_right_031" file="assets/tip_right_031.obj" />
+    <mesh name="hand_0_mesh" file="assets/Sou7.obj" scale="1 1 1" />
+    <texture name="hand_0_texture" type="2d" file="assets/Sou7.png" />
+    <material name="hand_0_material" texture="hand_0_texture" specular="0.05" />
+    <mesh name="hand_1_mesh" file="assets/Pin8.obj" scale="1 1 1" />
+    <texture name="hand_1_texture" type="2d" file="assets/Pin8.png" />
+    <material name="hand_1_material" texture="hand_1_texture" specular="0.05" />
+    <mesh name="hand_2_mesh" file="assets/Pei.obj" scale="1 1 1" />
+    <texture name="hand_2_texture" type="2d" file="assets/Pei.png" />
+    <material name="hand_2_material" texture="hand_2_texture" specular="0.05" />
+    <mesh name="hand_3_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="hand_3_texture" type="2d" file="assets/Haku.png" />
+    <material name="hand_3_material" texture="hand_3_texture" specular="0.05" />
+    <mesh name="hand_4_mesh" file="assets/Sou5.obj" scale="1 1 1" />
+    <texture name="hand_4_texture" type="2d" file="assets/Sou5.png" />
+    <material name="hand_4_material" texture="hand_4_texture" specular="0.05" />
+    <mesh name="near_0_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="near_0_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="near_0_0_material" texture="near_0_0_texture" specular="0.05" />
+    <mesh name="near_1_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="near_1_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="near_1_0_material" texture="near_1_0_texture" specular="0.05" />
+    <mesh name="target_tile_mesh" file="assets/Man2.obj" scale="1 1 1" />
+    <texture name="target_tile_texture" type="2d" file="assets/Man2.png" />
+    <material name="target_tile_material" texture="target_tile_texture" specular="0.05" />
+    <mesh name="near_2_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="near_2_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="near_2_0_material" texture="near_2_0_texture" specular="0.05" />
+    <mesh name="near_2_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="near_2_1_texture" type="2d" file="assets/Haku.png" />
+    <material name="near_2_1_material" texture="near_2_1_texture" specular="0.05" />
+    <mesh name="near_3_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="near_3_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="near_3_0_material" texture="near_3_0_texture" specular="0.05" />
+    <mesh name="near_3_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="near_3_1_texture" type="2d" file="assets/Haku.png" />
+    <material name="near_3_1_material" texture="near_3_1_texture" specular="0.05" />
+    <mesh name="near_4_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="near_4_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="near_4_0_material" texture="near_4_0_texture" specular="0.05" />
+    <mesh name="near_4_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="near_4_1_texture" type="2d" file="assets/Haku.png" />
+    <material name="near_4_1_material" texture="near_4_1_texture" specular="0.05" />
+    <mesh name="far_0_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="far_0_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="far_0_0_material" texture="far_0_0_texture" specular="0.05" />
+    <mesh name="far_0_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="far_0_1_texture" type="2d" file="assets/Haku.png" />
+    <material name="far_0_1_material" texture="far_0_1_texture" specular="0.05" />
+    <mesh name="far_1_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="far_1_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="far_1_0_material" texture="far_1_0_texture" specular="0.05" />
+    <mesh name="far_1_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="far_1_1_texture" type="2d" file="assets/Haku.png" />
+    <material name="far_1_1_material" texture="far_1_1_texture" specular="0.05" />
+    <mesh name="far_2_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="far_2_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="far_2_0_material" texture="far_2_0_texture" specular="0.05" />
+    <mesh name="far_2_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="far_2_1_texture" type="2d" file="assets/Haku.png" />
+    <material name="far_2_1_material" texture="far_2_1_texture" specular="0.05" />
+    <mesh name="far_3_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="far_3_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="far_3_0_material" texture="far_3_0_texture" specular="0.05" />
+    <mesh name="far_3_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="far_3_1_texture" type="2d" file="assets/Haku.png" />
+    <material name="far_3_1_material" texture="far_3_1_texture" specular="0.05" />
+    <mesh name="far_4_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="far_4_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="far_4_0_material" texture="far_4_0_texture" specular="0.05" />
+    <mesh name="far_4_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="far_4_1_texture" type="2d" file="assets/Haku.png" />
+    <material name="far_4_1_material" texture="far_4_1_texture" specular="0.05" />
+    <mesh name="far_5_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="far_5_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="far_5_0_material" texture="far_5_0_texture" specular="0.05" />
+    <mesh name="far_5_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="far_5_1_texture" type="2d" file="assets/Haku.png" />
+    <material name="far_5_1_material" texture="far_5_1_texture" specular="0.05" />
+    <mesh name="far_6_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="far_6_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="far_6_0_material" texture="far_6_0_texture" specular="0.05" />
+    <mesh name="far_6_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="far_6_1_texture" type="2d" file="assets/Haku.png" />
+    <material name="far_6_1_material" texture="far_6_1_texture" specular="0.05" />
+    <mesh name="far_7_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="far_7_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="far_7_0_material" texture="far_7_0_texture" specular="0.05" />
+    <mesh name="far_7_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="far_7_1_texture" type="2d" file="assets/Haku.png" />
+    <material name="far_7_1_material" texture="far_7_1_texture" specular="0.05" />
+    <mesh name="left_0_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="left_0_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="left_0_0_material" texture="left_0_0_texture" specular="0.05" />
+    <mesh name="left_0_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="left_0_1_texture" type="2d" file="assets/Haku.png" />
+    <material name="left_0_1_material" texture="left_0_1_texture" specular="0.05" />
+    <mesh name="left_1_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="left_1_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="left_1_0_material" texture="left_1_0_texture" specular="0.05" />
+    <mesh name="left_1_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="left_1_1_texture" type="2d" file="assets/Haku.png" />
+    <material name="left_1_1_material" texture="left_1_1_texture" specular="0.05" />
+    <mesh name="left_2_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="left_2_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="left_2_0_material" texture="left_2_0_texture" specular="0.05" />
+    <mesh name="left_2_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="left_2_1_texture" type="2d" file="assets/Haku.png" />
+    <material name="left_2_1_material" texture="left_2_1_texture" specular="0.05" />
+    <mesh name="left_3_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="left_3_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="left_3_0_material" texture="left_3_0_texture" specular="0.05" />
+    <mesh name="left_3_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="left_3_1_texture" type="2d" file="assets/Haku.png" />
+    <material name="left_3_1_material" texture="left_3_1_texture" specular="0.05" />
+    <mesh name="left_4_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="left_4_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="left_4_0_material" texture="left_4_0_texture" specular="0.05" />
+    <mesh name="left_4_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="left_4_1_texture" type="2d" file="assets/Haku.png" />
+    <material name="left_4_1_material" texture="left_4_1_texture" specular="0.05" />
+    <mesh name="left_5_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="left_5_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="left_5_0_material" texture="left_5_0_texture" specular="0.05" />
+    <mesh name="left_5_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="left_5_1_texture" type="2d" file="assets/Haku.png" />
+    <material name="left_5_1_material" texture="left_5_1_texture" specular="0.05" />
+    <mesh name="left_6_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="left_6_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="left_6_0_material" texture="left_6_0_texture" specular="0.05" />
+    <mesh name="left_6_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="left_6_1_texture" type="2d" file="assets/Haku.png" />
+    <material name="left_6_1_material" texture="left_6_1_texture" specular="0.05" />
+    <mesh name="left_7_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="left_7_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="left_7_0_material" texture="left_7_0_texture" specular="0.05" />
+    <mesh name="left_7_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="left_7_1_texture" type="2d" file="assets/Haku.png" />
+    <material name="left_7_1_material" texture="left_7_1_texture" specular="0.05" />
+    <mesh name="right_0_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="right_0_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="right_0_0_material" texture="right_0_0_texture" specular="0.05" />
+    <mesh name="right_0_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="right_0_1_texture" type="2d" file="assets/Haku.png" />
+    <material name="right_0_1_material" texture="right_0_1_texture" specular="0.05" />
+    <mesh name="right_1_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="right_1_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="right_1_0_material" texture="right_1_0_texture" specular="0.05" />
+    <mesh name="right_1_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="right_1_1_texture" type="2d" file="assets/Haku.png" />
+    <material name="right_1_1_material" texture="right_1_1_texture" specular="0.05" />
+    <mesh name="right_2_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="right_2_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="right_2_0_material" texture="right_2_0_texture" specular="0.05" />
+    <mesh name="right_2_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="right_2_1_texture" type="2d" file="assets/Haku.png" />
+    <material name="right_2_1_material" texture="right_2_1_texture" specular="0.05" />
+    <mesh name="right_3_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="right_3_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="right_3_0_material" texture="right_3_0_texture" specular="0.05" />
+    <mesh name="right_3_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="right_3_1_texture" type="2d" file="assets/Haku.png" />
+    <material name="right_3_1_material" texture="right_3_1_texture" specular="0.05" />
+    <mesh name="right_4_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="right_4_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="right_4_0_material" texture="right_4_0_texture" specular="0.05" />
+    <mesh name="right_4_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="right_4_1_texture" type="2d" file="assets/Haku.png" />
+    <material name="right_4_1_material" texture="right_4_1_texture" specular="0.05" />
+    <mesh name="right_5_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="right_5_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="right_5_0_material" texture="right_5_0_texture" specular="0.05" />
+    <mesh name="right_5_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="right_5_1_texture" type="2d" file="assets/Haku.png" />
+    <material name="right_5_1_material" texture="right_5_1_texture" specular="0.05" />
+    <mesh name="right_6_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="right_6_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="right_6_0_material" texture="right_6_0_texture" specular="0.05" />
+    <mesh name="right_6_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="right_6_1_texture" type="2d" file="assets/Haku.png" />
+    <material name="right_6_1_material" texture="right_6_1_texture" specular="0.05" />
+    <mesh name="right_7_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="right_7_0_texture" type="2d" file="assets/Haku.png" />
+    <material name="right_7_0_material" texture="right_7_0_texture" specular="0.05" />
+    <mesh name="right_7_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
+    <texture name="right_7_1_texture" type="2d" file="assets/Haku.png" />
+    <material name="right_7_1_material" texture="right_7_1_texture" specular="0.05" />
+    <texture name="twin_surface_floor_texture" type="2d" builtin="flat" width="256" height="256" mark="random" random="0.12" rgb1="0.54 0.55 0.54" rgb2="0.54 0.55 0.54" markrgb="0.56 0.57 0.56" />
+    <material name="twin_surface_floor_material" texture="twin_surface_floor_texture" texuniform="false" rgba="1.0 1.0 1.0 1.0" texrepeat="5.0 5.0" specular="0.05" shininess="0.1" reflectance="0.0" />
+    <texture name="twin_surface_mat_texture" type="2d" builtin="flat" width="256" height="256" mark="random" random="0.12" rgb1="0.04 0.32 0.24" rgb2="0.04 0.32 0.24" markrgb="0.052 0.34 0.258" />
+    <material name="twin_surface_mat_material" texture="twin_surface_mat_texture" texuniform="false" rgba="1.0 1.0 1.0 1.0" texrepeat="4.0 4.0" specular="0.05" shininess="0.1" reflectance="0.0" />
+    <texture name="twin_surface_backdrop_texture" type="2d" builtin="flat" width="256" height="256" mark="none" random="0.12" rgb1="0.57 0.59 0.58" rgb2="0.57 0.59 0.58" markrgb="0.57 0.59 0.58" />
+    <material name="twin_surface_backdrop_material" texture="twin_surface_backdrop_texture" texuniform="false" rgba="1.0 1.0 1.0 1.0" texrepeat="1.0 1.0" specular="0.05" shininess="0.1" reflectance="0.0" />
+  </asset>
+  <worldbody>
+    <geom name="floor" size="0 0 0.05" type="plane" material="twin_surface_floor_material" rgba="1 1 1 1" solref="0.006 1" solimp="0.95 0.99 0.001" />
+    <light pos="0 0 1.5" dir="0 0 -1" type="directional" />
+    <geom type="mesh" contype="0" conaffinity="0" group="2" density="0" rgba="0.792157 0.819608 0.933333 1" mesh="base_visual_gate" />
+    <geom size="0.2975 0.65 0.375" pos="0 0 0.375" type="box" group="3" rgba="1 0 0 0.1" />
+    <body name="gate_collision" pos="0 0 0.75">
+      <geom size="0.015 0.015 0.45" pos="0 0.575 0.45" type="box" group="3" rgba="1 0 0 0.1" />
+      <geom size="0.015 0.015 0.45" pos="0 -0.575 0.45" type="box" group="3" rgba="1 0 0 0.1" />
+      <geom size="0.015 0.015 0.59" pos="0 0 0.915" quat="0.707107 0.707107 0 0" type="box" group="3" rgba="1 0 0 0.1" />
+      <body name="top_bar_center" pos="0 0 0.915">
+        <body name="top_camera_d405" pos="0.08600512 -0.009 0.03932053" quat="0.183012 0.683013 0.683013 0.183012">
+          <geom class="camera_visual" mass="0" rgba="0.792157 0.819608 0.933333 1" mesh="camera_d405" />
+          <geom class="camera_collision" mesh="camera_d405" />
+          <body name="top_camera_frame" pos="0.009 0 0" quat="0 0 0 1">
+            <camera name="top_camera_d405" pos="0 0 0" quat="0 1 0 0" resolution="1280 720" sensorsize="0.00420266666667 0.002364" focal="0.0024 0.0024" />
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="bottom_camera_d405" pos="0.255 0 0.836" quat="0.4731468 0.5254827 0.5254827 0.4731468">
+      <body name="bottom_camera_frame" pos="0.009 0 0" quat="0 0 0 1">
+        <camera name="bottom_camera_d405" pos="0 0 0" quat="0 1 0 0" resolution="1280 720" sensorsize="0.00420266666667 0.002364" focal="0.00225 0.00225" />
+      </body>
+    </body>
+    <body name="play_table">
+      <geom size="0.2975 0.65 0.005" pos="0.6 0 0.745" type="box" group="2" rgba="1 1 1 1" />
+    </body>
+    <body name="left_arm" childclass="yam" pos="0.2525 0.31 0.75">
+      <geom class="visual" pos="0 0 -0.0006" quat="0.707107 0 0 0.707107" material="black" mesh="model2" />
+      <geom class="collision" size="0.033 0.01" pos="0 0 0.026" />
+      <body name="left_link_1" pos="0 0 0.0631" quat="0.707107 0 0 0.707107">
+        <inertial pos="-0.00192861 -0.00795735 0.0208176" quat="0.297851 0.642634 0.360045 0.607185" mass="0.12415" diaginertia="0.000180751 0.000145532 5.89179e-05" />
+        <joint name="left_joint1" class="dm4340" pos="0 0 0" axis="0 0 1" range="-2.61799 3.05433" />
+        <geom class="visual" pos="5.26159e-07 2.34355e-07 -0.0632" quat="1 0 0 0" material="black" mesh="model2__2" />
+        <body name="left_link_2" pos="2.5e-05 -0.02 0.0409" quat="0.5 0.5 0.5 0.5" gravcomp="1">
+          <inertial pos="0.132008 2.10599e-06 0.000293073" quat="0.5 0.5 0.5 0.5" mass="1.24434" diaginertia="0.0121902 0.0121318 0.000683304" />
+          <joint name="left_joint2" class="dm4340" pos="0 0 0" axis="0 0 1" range="0 3.66519" />
+          <geom class="visual" pos="0.0199992 -0.1041 -2.44738e-05" quat="0.5 -0.5 -0.5 -0.5" material="black" mesh="model2__3" />
+          <geom class="visual" pos="0.0199992 -0.1041 -2.44738e-05" quat="0.5 -0.5 -0.5 -0.5" material="black" mesh="model2__4" />
+          <geom class="visual" pos="0.0199992 -0.1041 -2.44738e-05" quat="0.5 -0.5 -0.5 -0.5" material="white" mesh="model2__5" />
+          <geom class="collision" size="0.032 0.11" pos="0.13 0 0" quat="0.707107 0 0.707107 0" />
+          <geom class="collision" size="0.033 0.02" />
+          <geom class="collision" size="0.033 0.025" pos="0.265 0 0" />
+          <body name="left_link_3" pos="0.264 0 0" quat="0 1 0 0" gravcomp="1">
+            <inertial pos="-0.121816 -0.054846 -0.000111108" quat="0.5 0.5 0.5 0.5" mass="0.853698" diaginertia="0.00699732 0.00696112 0.000788244" />
+            <joint name="left_joint3" class="dm4340" pos="0 0 0" axis="0 0 1" range="0 3.66519" />
+            <geom class="visual" pos="-0.244001 0.104101 2.44738e-05" quat="0.5 0.5 0.5 -0.5" material="black" mesh="model2__6" />
+            <geom class="visual" pos="-0.244001 0.104101 2.44738e-05" quat="0.5 0.5 0.5 -0.5" material="black" mesh="model2__7" />
+            <geom class="visual" pos="-0.244001 0.104101 2.44738e-05" quat="0.5 0.5 0.5 -0.5" material="white" mesh="model2__8" />
+            <geom class="visual" pos="-0.244001 0.104101 2.44738e-05" quat="0.5 0.5 0.5 -0.5" material="black" mesh="model2__9" />
+            <geom class="collision" size="0.034 0.12" pos="-0.14 -0.06 0" quat="0.707107 0 0.707107 0" />
+            <geom class="collision" size="0.034 0.015" pos="-0.24 -0.06 0" />
+            <body name="left_link_4" pos="-0.245 -0.06 0" gravcomp="1">
+              <inertial pos="-0.0769778 -0.0527104 0.000154878" quat="0.66661 0.66661 -0.235862 -0.235862" mass="0.463511" diaginertia="0.000791532 0.000744733 0.000282116" />
+              <joint name="left_joint4" class="dm4310" pos="0 0 0" axis="0 0 1" range="-1.69297 1.5708" limited="true" />
+              <geom class="visual" pos="0.00100023 0.164101 2.44738e-05" quat="0.5 0.5 0.5 -0.5" material="black" mesh="model2__10" />
+              <geom class="collision" size="0.03 0.015" pos="-0.073 -0.06 0" quat="0.707107 0.707107 0 0" />
+              <body name="left_link_5" pos="-0.074 -0.0395 2.5e-05" quat="0.5 -0.5 0.5 0.5" gravcomp="1">
+                <inertial pos="3.64861e-05 0.00025665 0.0353526" mass="0.350962" diaginertia="0.000197802 0.0001775 0.000147402" />
+                <joint name="left_joint5" class="dm4310" pos="0 0 0" axis="0 0 1" range="-1.5708 1.5708" />
+                <geom class="visual" pos="0 -0.0749971 0.203601" quat="1.32679e-06 1 0 0" material="black" mesh="model2__11" />
+                <geom class="collision" size="0.03 0.015" pos="0 0.025 0.0395" quat="0.707107 0.707107 0 0" />
+                <body name="left_link_6" pos="0 0.0353 0.0395" quat="0.707107 -0.707107 0 0" gravcomp="1">
+                  <joint name="left_joint6" class="dm4310" pos="0 0 0" axis="0 0 1" range="-2.0944 2.0944" />
+                  <body name="left_camera_d405" pos="-0.0107 0.079729 0.066021" quat="0.953717 0.3007058 0 0">
+                    <geom class="camera_visual" mass="0" rgba="0.792157 0.819608 0.933333 1" mesh="camera_d405" />
+                    <geom class="camera_collision" mesh="camera_d405" />
+                    <body name="left_camera_frame" pos="0.009 0 0" quat="0 0 0 1">
+                      <camera name="left_camera_d405" pos="0 0 0" quat="0 1 0 0" resolution="1280 720" sensorsize="0.00420266666667 0.002364" focal="0.00193 0.00193" />
+                    </body>
+                  </body>
+                  <inertial pos="-0.000249371 3.57066e-05 0.0293133" quat="0.52922977117 -0.466091549068 0.478576240539 -0.523104925368" mass="0.553219" diaginertia="0.000409686 0.000369758 0.000324415" />
+                  <frame quat="0 -0.707106781187 0.707106781187 0">
+                    <geom pos="-0.014 -0.0463995 0.0731" quat="1 0 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_gripper" contype="0" conaffinity="0" name="left_gripper_visual" material="recorded_gripper_finish" group="2" />
+                    <geom pos="-0.014 -0.0463995 0.0731" quat="1 0 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_gripper" contype="1" conaffinity="1" name="left_gripper_collision" material="recorded_gripper_finish" group="3" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.006 1" solimp="0.95 0.99 0.001" />
+                    <site name="left_tcp_site" pos="0 0 0" quat="0 1 0 0" size="0.005" rgba="1 0 0 1" />
+                    <site name="left_grasp_site" pos="9.68103407e-05 3.88982673e-05 -0.144650259" quat="0 1 0 0" size="0.005" rgba="0 1 0 1" />
+                    <body name="left_left_link_finger" pos="-0.0238981 0.0450619 -0.0545599" quat="0.499998 -0.5 -0.5 -0.500002" gravcomp="1">
+                      <inertial pos="-0.0224716 0.0143408 -0.0426253" quat="0.498899 0.455348 -0.0576406 0.735143" mass="0.0710042" diaginertia="6.24193e-05 6.01079e-05 2.83591e-05" />
+                      <joint name="left_left_finger" pos="0 0 0" type="slide" axis="0 0 -1" range="0 0.0475" class="finger" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_tip_left" name="left_tip_left_visual" material="recorded_gripper_finish" group="2" contype="0" conaffinity="0" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_000" name="left_tip_left_collision_000" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_001" name="left_tip_left_collision_001" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_002" name="left_tip_left_collision_002" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_003" name="left_tip_left_collision_003" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_004" name="left_tip_left_collision_004" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_005" name="left_tip_left_collision_005" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_006" name="left_tip_left_collision_006" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_007" name="left_tip_left_collision_007" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_008" name="left_tip_left_collision_008" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_009" name="left_tip_left_collision_009" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_010" name="left_tip_left_collision_010" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_011" name="left_tip_left_collision_011" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_012" name="left_tip_left_collision_012" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_013" name="left_tip_left_collision_013" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_014" name="left_tip_left_collision_014" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_015" name="left_tip_left_collision_015" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_016" name="left_tip_left_collision_016" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_017" name="left_tip_left_collision_017" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_018" name="left_tip_left_collision_018" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_019" name="left_tip_left_collision_019" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_020" name="left_tip_left_collision_020" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_021" name="left_tip_left_collision_021" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_022" name="left_tip_left_collision_022" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_023" name="left_tip_left_collision_023" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_024" name="left_tip_left_collision_024" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_025" name="left_tip_left_collision_025" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_026" name="left_tip_left_collision_026" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_027" name="left_tip_left_collision_027" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_028" name="left_tip_left_collision_028" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_029" name="left_tip_left_collision_029" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_030" name="left_tip_left_collision_030" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_031" name="left_tip_left_collision_031" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                    </body>
+                    <body name="left_right_link_finger" pos="0.0238981 -0.0450619 -0.0545599" quat="0.707105 0.707108 0 0" gravcomp="1">
+                      <inertial pos="-0.0143408 -0.0224716 -0.0426253" quat="0.281222 0.8726 0.16705 -0.362738" mass="0.0710042" diaginertia="6.24193e-05 6.01079e-05 2.83591e-05" />
+                      <joint name="left_right_finger" pos="0 0 0" type="slide" axis="0 0 1" range="-0.0475 0" class="finger" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_tip_right" name="left_tip_right_visual" material="recorded_gripper_finish" group="2" contype="0" conaffinity="0" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_000" name="left_tip_right_collision_000" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_001" name="left_tip_right_collision_001" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_002" name="left_tip_right_collision_002" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_003" name="left_tip_right_collision_003" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_004" name="left_tip_right_collision_004" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_005" name="left_tip_right_collision_005" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_006" name="left_tip_right_collision_006" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_007" name="left_tip_right_collision_007" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_008" name="left_tip_right_collision_008" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_009" name="left_tip_right_collision_009" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_010" name="left_tip_right_collision_010" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_011" name="left_tip_right_collision_011" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_012" name="left_tip_right_collision_012" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_013" name="left_tip_right_collision_013" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_014" name="left_tip_right_collision_014" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_015" name="left_tip_right_collision_015" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_016" name="left_tip_right_collision_016" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_017" name="left_tip_right_collision_017" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_018" name="left_tip_right_collision_018" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_019" name="left_tip_right_collision_019" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_020" name="left_tip_right_collision_020" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_021" name="left_tip_right_collision_021" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_022" name="left_tip_right_collision_022" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_023" name="left_tip_right_collision_023" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_024" name="left_tip_right_collision_024" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_025" name="left_tip_right_collision_025" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_026" name="left_tip_right_collision_026" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_027" name="left_tip_right_collision_027" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_028" name="left_tip_right_collision_028" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_029" name="left_tip_right_collision_029" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_030" name="left_tip_right_collision_030" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_031" name="left_tip_right_collision_031" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                    </body>
+                  </frame>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="right_arm" childclass="yam" pos="0.2525 -0.3 0.75">
+      <geom class="visual" pos="0 0 -0.0006" quat="0.707107 0 0 0.707107" material="black" mesh="model2" />
+      <geom class="collision" size="0.033 0.01" pos="0 0 0.026" />
+      <body name="right_link_1" pos="0 0 0.0631" quat="0.707107 0 0 0.707107">
+        <inertial pos="-0.00192861 -0.00795735 0.0208176" quat="0.297851 0.642634 0.360045 0.607185" mass="0.12415" diaginertia="0.000180751 0.000145532 5.89179e-05" />
+        <joint name="right_joint1" class="dm4340" pos="0 0 0" axis="0 0 1" range="-2.61799 3.05433" />
+        <geom class="visual" pos="5.26159e-07 2.34355e-07 -0.0632" quat="1 0 0 0" material="black" mesh="model2__2" />
+        <body name="right_link_2" pos="2.5e-05 -0.02 0.0409" quat="0.5 0.5 0.5 0.5" gravcomp="1">
+          <inertial pos="0.132008 2.10599e-06 0.000293073" quat="0.5 0.5 0.5 0.5" mass="1.24434" diaginertia="0.0121902 0.0121318 0.000683304" />
+          <joint name="right_joint2" class="dm4340" pos="0 0 0" axis="0 0 1" range="0 3.66519" />
+          <geom class="visual" pos="0.0199992 -0.1041 -2.44738e-05" quat="0.5 -0.5 -0.5 -0.5" material="black" mesh="model2__3" />
+          <geom class="visual" pos="0.0199992 -0.1041 -2.44738e-05" quat="0.5 -0.5 -0.5 -0.5" material="black" mesh="model2__4" />
+          <geom class="visual" pos="0.0199992 -0.1041 -2.44738e-05" quat="0.5 -0.5 -0.5 -0.5" material="white" mesh="model2__5" />
+          <geom class="collision" size="0.032 0.11" pos="0.13 0 0" quat="0.707107 0 0.707107 0" />
+          <geom class="collision" size="0.033 0.02" />
+          <geom class="collision" size="0.033 0.025" pos="0.265 0 0" />
+          <body name="right_link_3" pos="0.264 0 0" quat="0 1 0 0" gravcomp="1">
+            <inertial pos="-0.121816 -0.054846 -0.000111108" quat="0.5 0.5 0.5 0.5" mass="0.853698" diaginertia="0.00699732 0.00696112 0.000788244" />
+            <joint name="right_joint3" class="dm4340" pos="0 0 0" axis="0 0 1" range="0 3.66519" />
+            <geom class="visual" pos="-0.244001 0.104101 2.44738e-05" quat="0.5 0.5 0.5 -0.5" material="black" mesh="model2__6" />
+            <geom class="visual" pos="-0.244001 0.104101 2.44738e-05" quat="0.5 0.5 0.5 -0.5" material="black" mesh="model2__7" />
+            <geom class="visual" pos="-0.244001 0.104101 2.44738e-05" quat="0.5 0.5 0.5 -0.5" material="white" mesh="model2__8" />
+            <geom class="visual" pos="-0.244001 0.104101 2.44738e-05" quat="0.5 0.5 0.5 -0.5" material="black" mesh="model2__9" />
+            <geom class="collision" size="0.034 0.12" pos="-0.14 -0.06 0" quat="0.707107 0 0.707107 0" />
+            <geom class="collision" size="0.034 0.015" pos="-0.24 -0.06 0" />
+            <body name="right_link_4" pos="-0.245 -0.06 0" gravcomp="1">
+              <inertial pos="-0.0769778 -0.0527104 0.000154878" quat="0.66661 0.66661 -0.235862 -0.235862" mass="0.463511" diaginertia="0.000791532 0.000744733 0.000282116" />
+              <joint name="right_joint4" class="dm4310" pos="0 0 0" axis="0 0 1" range="-1.69297 1.5708" limited="true" />
+              <geom class="visual" pos="0.00100023 0.164101 2.44738e-05" quat="0.5 0.5 0.5 -0.5" material="black" mesh="model2__10" />
+              <geom class="collision" size="0.03 0.015" pos="-0.073 -0.06 0" quat="0.707107 0.707107 0 0" />
+              <body name="right_link_5" pos="-0.074 -0.0395 2.5e-05" quat="0.5 -0.5 0.5 0.5" gravcomp="1">
+                <inertial pos="3.64861e-05 0.00025665 0.0353526" mass="0.350962" diaginertia="0.000197802 0.0001775 0.000147402" />
+                <joint name="right_joint5" class="dm4310" pos="0 0 0" axis="0 0 1" range="-1.5708 1.5708" />
+                <geom class="visual" pos="0 -0.0749971 0.203601" quat="1.32679e-06 1 0 0" material="black" mesh="model2__11" />
+                <geom class="collision" size="0.03 0.015" pos="0 0.025 0.0395" quat="0.707107 0.707107 0 0" />
+                <body name="right_link_6" pos="0 0.0353 0.0395" quat="0.707107 -0.707107 0 0" gravcomp="1">
+                  <joint name="right_joint6" class="dm4310" pos="0 0 0" axis="0 0 1" range="-2.0944 2.0944" />
+                  <body name="right_camera_d405" pos="-0.0107 0.079729 0.066021" quat="0.953717 0.3007058 0 0">
+                    <geom class="camera_visual" mass="0" rgba="0.792157 0.819608 0.933333 1" mesh="camera_d405" />
+                    <geom class="camera_collision" mesh="camera_d405" />
+                    <body name="right_camera_frame" pos="0.009 0 0" quat="0 0 0 1">
+                      <camera name="right_camera_d405" pos="0 0 0" quat="0 1 0 0" resolution="1280 720" sensorsize="0.00420266666667 0.002364" focal="0.00193 0.00193" />
+                    </body>
+                  </body>
+                  <inertial pos="-0.000249371 3.57066e-05 0.0293133" quat="0.52922977117 -0.466091549068 0.478576240539 -0.523104925368" mass="0.553219" diaginertia="0.000409686 0.000369758 0.000324415" />
+                  <frame quat="0 -0.707106781187 0.707106781187 0">
+                    <geom pos="-0.014 -0.0463995 0.0731" quat="1 0 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_gripper" contype="0" conaffinity="0" name="right_gripper_visual" material="recorded_gripper_finish" group="2" />
+                    <geom pos="-0.014 -0.0463995 0.0731" quat="1 0 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_gripper" contype="1" conaffinity="1" name="right_gripper_collision" material="recorded_gripper_finish" group="3" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.006 1" solimp="0.95 0.99 0.001" />
+                    <site name="right_tcp_site" pos="0 0 0" quat="0 1 0 0" size="0.005" rgba="1 0 0 1" />
+                    <site name="right_grasp_site" pos="9.68103407e-05 3.88982673e-05 -0.144650259" quat="0 1 0 0" size="0.005" rgba="0 1 0 1" />
+                    <body name="right_left_link_finger" pos="-0.0238981 0.0450619 -0.0545599" quat="0.499998 -0.5 -0.5 -0.500002" gravcomp="1">
+                      <inertial pos="-0.0224716 0.0143408 -0.0426253" quat="0.498899 0.455348 -0.0576406 0.735143" mass="0.0710042" diaginertia="6.24193e-05 6.01079e-05 2.83591e-05" />
+                      <joint name="right_left_finger" pos="0 0 0" type="slide" axis="0 0 -1" range="0 0.0475" class="finger" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_tip_left" name="right_tip_left_visual" material="recorded_gripper_finish" group="2" contype="0" conaffinity="0" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_000" name="right_tip_left_collision_000" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_001" name="right_tip_left_collision_001" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_002" name="right_tip_left_collision_002" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_003" name="right_tip_left_collision_003" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_004" name="right_tip_left_collision_004" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_005" name="right_tip_left_collision_005" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_006" name="right_tip_left_collision_006" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_007" name="right_tip_left_collision_007" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_008" name="right_tip_left_collision_008" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_009" name="right_tip_left_collision_009" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_010" name="right_tip_left_collision_010" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_011" name="right_tip_left_collision_011" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_012" name="right_tip_left_collision_012" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_013" name="right_tip_left_collision_013" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_014" name="right_tip_left_collision_014" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_015" name="right_tip_left_collision_015" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_016" name="right_tip_left_collision_016" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_017" name="right_tip_left_collision_017" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_018" name="right_tip_left_collision_018" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_019" name="right_tip_left_collision_019" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_020" name="right_tip_left_collision_020" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_021" name="right_tip_left_collision_021" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_022" name="right_tip_left_collision_022" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_023" name="right_tip_left_collision_023" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_024" name="right_tip_left_collision_024" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_025" name="right_tip_left_collision_025" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_026" name="right_tip_left_collision_026" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_027" name="right_tip_left_collision_027" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_028" name="right_tip_left_collision_028" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_029" name="right_tip_left_collision_029" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_030" name="right_tip_left_collision_030" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="0.129783 0.00999321 -0.0914614" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_left_031" name="right_tip_left_collision_031" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                    </body>
+                    <body name="right_right_link_finger" pos="0.0238981 -0.0450619 -0.0545599" quat="0.707105 0.707108 0 0" gravcomp="1">
+                      <inertial pos="-0.0143408 -0.0224716 -0.0426253" quat="0.281222 0.8726 0.16705 -0.362738" mass="0.0710042" diaginertia="6.24193e-05 6.01079e-05 2.83591e-05" />
+                      <joint name="right_right_finger" pos="0 0 0" type="slide" axis="0 0 1" range="-0.0475 0" class="finger" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_tip_right" name="right_tip_right_visual" material="recorded_gripper_finish" group="2" contype="0" conaffinity="0" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_000" name="right_tip_right_collision_000" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_001" name="right_tip_right_collision_001" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_002" name="right_tip_right_collision_002" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_003" name="right_tip_right_collision_003" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_004" name="right_tip_right_collision_004" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_005" name="right_tip_right_collision_005" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_006" name="right_tip_right_collision_006" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_007" name="right_tip_right_collision_007" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_008" name="right_tip_right_collision_008" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_009" name="right_tip_right_collision_009" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_010" name="right_tip_right_collision_010" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_011" name="right_tip_right_collision_011" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_012" name="right_tip_right_collision_012" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_013" name="right_tip_right_collision_013" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_014" name="right_tip_right_collision_014" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_015" name="right_tip_right_collision_015" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_016" name="right_tip_right_collision_016" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_017" name="right_tip_right_collision_017" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_018" name="right_tip_right_collision_018" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_019" name="right_tip_right_collision_019" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_020" name="right_tip_right_collision_020" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_021" name="right_tip_right_collision_021" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_022" name="right_tip_right_collision_022" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_023" name="right_tip_right_collision_023" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_024" name="right_tip_right_collision_024" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_025" name="right_tip_right_collision_025" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_026" name="right_tip_right_collision_026" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_027" name="right_tip_right_collision_027" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_028" name="right_tip_right_collision_028" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_029" name="right_tip_right_collision_029" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_030" name="right_tip_right_collision_030" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                      <geom pos="-0.0379932 0.129783 0.00133753" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.035 0.035 0.04 1" mesh="linear4310_collision_tip_right_031" name="right_tip_right_collision_031" material="recorded_gripper_finish" group="3" contype="1" conaffinity="1" friction="1 0.005 0.0001" condim="4" priority="1" solref="0.008 1" solimp="0.95 0.99 0.001" />
+                    </body>
+                  </frame>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="green_mat" pos="0.568 0 0.7505" quat="1 0 0 0">
+      <geom name="green_mat_collision" type="box" size="0.245 0.27 0.0005" mass="0.2" friction="0.6 0.005 0.0001" rgba="1 1 1 1" material="twin_surface_mat_material" solref="0.006 1" solimp="0.95 0.99 0.001" />
+    </body>
+    <body name="backdrop" pos="0.94 0 1.25" quat="1 0 0 0">
+      <geom name="backdrop_collision" type="box" size="0.01 1.2 0.65" mass="1.0" friction="0.6 0.005 0.0001" rgba="1 1 1 1" material="twin_surface_backdrop_material" solref="0.006 1" solimp="0.95 0.99 0.001" />
+    </body>
+    <body name="hand_0" pos="0.447 0.1 0.7705" quat="0.707106781187 0 -0.707106781187 0">
+      <freejoint name="hand_0_free" />
+      <geom name="hand_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="hand_0_visual" type="mesh" mesh="hand_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="hand_0_material" />
+    </body>
+    <body name="hand_1" pos="0.447 0.0695 0.7705" quat="0.707106781187 0 -0.707106781187 0">
+      <freejoint name="hand_1_free" />
+      <geom name="hand_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="hand_1_visual" type="mesh" mesh="hand_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="hand_1_material" />
+    </body>
+    <body name="hand_2" pos="0.447 0.039 0.7705" quat="0.707106781187 0 -0.707106781187 0">
+      <freejoint name="hand_2_free" />
+      <geom name="hand_2_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="hand_2_visual" type="mesh" mesh="hand_2_mesh" contype="0" conaffinity="0" density="0" group="2" material="hand_2_material" />
+    </body>
+    <body name="hand_3" pos="0.447 0.0085 0.7705" quat="0.707106781187 0 -0.707106781187 0">
+      <freejoint name="hand_3_free" />
+      <geom name="hand_3_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="hand_3_visual" type="mesh" mesh="hand_3_mesh" contype="0" conaffinity="0" density="0" group="2" material="hand_3_material" />
+    </body>
+    <body name="hand_4" pos="0.447 -0.022 0.7705" quat="0.707106781187 0 -0.707106781187 0">
+      <freejoint name="hand_4_free" />
+      <geom name="hand_4_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="hand_4_visual" type="mesh" mesh="hand_4_mesh" contype="0" conaffinity="0" density="0" group="2" material="hand_4_material" />
+    </body>
+    <body name="near_0_0" pos="0.556 -0.069 0.763" quat="0 0 1 0">
+      <freejoint name="near_0_0_free" />
+      <geom name="near_0_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="near_0_0_visual" type="mesh" mesh="near_0_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="near_0_0_material" />
+    </body>
+    <body name="near_1_0" pos="0.556 -0.0385 0.763" quat="0 0 1 0">
+      <freejoint name="near_1_0_free" />
+      <geom name="near_1_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="near_1_0_visual" type="mesh" mesh="near_1_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="near_1_0_material" />
+    </body>
+    <body name="target_tile" pos="0.556 -0.0385 0.7875" quat="0 0 1 0">
+      <freejoint name="target_tile_free" />
+      <geom name="target_tile_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="target_tile_visual" type="mesh" mesh="target_tile_mesh" contype="0" conaffinity="0" density="0" group="2" material="target_tile_material" />
+    </body>
+    <body name="near_2_0" pos="0.556 -0.008 0.763" quat="0 0 1 0">
+      <freejoint name="near_2_0_free" />
+      <geom name="near_2_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="near_2_0_visual" type="mesh" mesh="near_2_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="near_2_0_material" />
+    </body>
+    <body name="near_2_1" pos="0.556 -0.008 0.7875" quat="0 0 1 0">
+      <freejoint name="near_2_1_free" />
+      <geom name="near_2_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="near_2_1_visual" type="mesh" mesh="near_2_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="near_2_1_material" />
+    </body>
+    <body name="near_3_0" pos="0.556 0.0225 0.763" quat="0 0 1 0">
+      <freejoint name="near_3_0_free" />
+      <geom name="near_3_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="near_3_0_visual" type="mesh" mesh="near_3_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="near_3_0_material" />
+    </body>
+    <body name="near_3_1" pos="0.556 0.0225 0.7875" quat="0 0 1 0">
+      <freejoint name="near_3_1_free" />
+      <geom name="near_3_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="near_3_1_visual" type="mesh" mesh="near_3_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="near_3_1_material" />
+    </body>
+    <body name="near_4_0" pos="0.556 0.053 0.763" quat="0 0 1 0">
+      <freejoint name="near_4_0_free" />
+      <geom name="near_4_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="near_4_0_visual" type="mesh" mesh="near_4_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="near_4_0_material" />
+    </body>
+    <body name="near_4_1" pos="0.556 0.053 0.7875" quat="0 0 1 0">
+      <freejoint name="near_4_1_free" />
+      <geom name="near_4_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="near_4_1_visual" type="mesh" mesh="near_4_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="near_4_1_material" />
+    </body>
+    <body name="far_0_0" pos="0.796 -0.10675 0.763" quat="0 0 1 0">
+      <freejoint name="far_0_0_free" />
+      <geom name="far_0_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="far_0_0_visual" type="mesh" mesh="far_0_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="far_0_0_material" />
+    </body>
+    <body name="far_0_1" pos="0.796 -0.10675 0.7875" quat="0 0 1 0">
+      <freejoint name="far_0_1_free" />
+      <geom name="far_0_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="far_0_1_visual" type="mesh" mesh="far_0_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="far_0_1_material" />
+    </body>
+    <body name="far_1_0" pos="0.796 -0.07625 0.763" quat="0 0 1 0">
+      <freejoint name="far_1_0_free" />
+      <geom name="far_1_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="far_1_0_visual" type="mesh" mesh="far_1_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="far_1_0_material" />
+    </body>
+    <body name="far_1_1" pos="0.796 -0.07625 0.7875" quat="0 0 1 0">
+      <freejoint name="far_1_1_free" />
+      <geom name="far_1_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="far_1_1_visual" type="mesh" mesh="far_1_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="far_1_1_material" />
+    </body>
+    <body name="far_2_0" pos="0.796 -0.04575 0.763" quat="0 0 1 0">
+      <freejoint name="far_2_0_free" />
+      <geom name="far_2_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="far_2_0_visual" type="mesh" mesh="far_2_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="far_2_0_material" />
+    </body>
+    <body name="far_2_1" pos="0.796 -0.04575 0.7875" quat="0 0 1 0">
+      <freejoint name="far_2_1_free" />
+      <geom name="far_2_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="far_2_1_visual" type="mesh" mesh="far_2_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="far_2_1_material" />
+    </body>
+    <body name="far_3_0" pos="0.796 -0.01525 0.763" quat="0 0 1 0">
+      <freejoint name="far_3_0_free" />
+      <geom name="far_3_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="far_3_0_visual" type="mesh" mesh="far_3_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="far_3_0_material" />
+    </body>
+    <body name="far_3_1" pos="0.796 -0.01525 0.7875" quat="0 0 1 0">
+      <freejoint name="far_3_1_free" />
+      <geom name="far_3_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="far_3_1_visual" type="mesh" mesh="far_3_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="far_3_1_material" />
+    </body>
+    <body name="far_4_0" pos="0.796 0.01525 0.763" quat="0 0 1 0">
+      <freejoint name="far_4_0_free" />
+      <geom name="far_4_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="far_4_0_visual" type="mesh" mesh="far_4_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="far_4_0_material" />
+    </body>
+    <body name="far_4_1" pos="0.796 0.01525 0.7875" quat="0 0 1 0">
+      <freejoint name="far_4_1_free" />
+      <geom name="far_4_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="far_4_1_visual" type="mesh" mesh="far_4_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="far_4_1_material" />
+    </body>
+    <body name="far_5_0" pos="0.796 0.04575 0.763" quat="0 0 1 0">
+      <freejoint name="far_5_0_free" />
+      <geom name="far_5_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="far_5_0_visual" type="mesh" mesh="far_5_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="far_5_0_material" />
+    </body>
+    <body name="far_5_1" pos="0.796 0.04575 0.7875" quat="0 0 1 0">
+      <freejoint name="far_5_1_free" />
+      <geom name="far_5_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="far_5_1_visual" type="mesh" mesh="far_5_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="far_5_1_material" />
+    </body>
+    <body name="far_6_0" pos="0.796 0.07625 0.763" quat="0 0 1 0">
+      <freejoint name="far_6_0_free" />
+      <geom name="far_6_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="far_6_0_visual" type="mesh" mesh="far_6_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="far_6_0_material" />
+    </body>
+    <body name="far_6_1" pos="0.796 0.07625 0.7875" quat="0 0 1 0">
+      <freejoint name="far_6_1_free" />
+      <geom name="far_6_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="far_6_1_visual" type="mesh" mesh="far_6_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="far_6_1_material" />
+    </body>
+    <body name="far_7_0" pos="0.796 0.10675 0.763" quat="0 0 1 0">
+      <freejoint name="far_7_0_free" />
+      <geom name="far_7_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="far_7_0_visual" type="mesh" mesh="far_7_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="far_7_0_material" />
+    </body>
+    <body name="far_7_1" pos="0.796 0.10675 0.7875" quat="0 0 1 0">
+      <freejoint name="far_7_1_free" />
+      <geom name="far_7_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="far_7_1_visual" type="mesh" mesh="far_7_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="far_7_1_material" />
+    </body>
+    <body name="left_0_0" pos="0.575 0.205 0.763" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="left_0_0_free" />
+      <geom name="left_0_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="left_0_0_visual" type="mesh" mesh="left_0_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="left_0_0_material" />
+    </body>
+    <body name="left_0_1" pos="0.575 0.205 0.7875" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="left_0_1_free" />
+      <geom name="left_0_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="left_0_1_visual" type="mesh" mesh="left_0_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="left_0_1_material" />
+    </body>
+    <body name="left_1_0" pos="0.6055 0.205 0.763" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="left_1_0_free" />
+      <geom name="left_1_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="left_1_0_visual" type="mesh" mesh="left_1_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="left_1_0_material" />
+    </body>
+    <body name="left_1_1" pos="0.6055 0.205 0.7875" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="left_1_1_free" />
+      <geom name="left_1_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="left_1_1_visual" type="mesh" mesh="left_1_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="left_1_1_material" />
+    </body>
+    <body name="left_2_0" pos="0.636 0.205 0.763" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="left_2_0_free" />
+      <geom name="left_2_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="left_2_0_visual" type="mesh" mesh="left_2_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="left_2_0_material" />
+    </body>
+    <body name="left_2_1" pos="0.636 0.205 0.7875" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="left_2_1_free" />
+      <geom name="left_2_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="left_2_1_visual" type="mesh" mesh="left_2_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="left_2_1_material" />
+    </body>
+    <body name="left_3_0" pos="0.6665 0.205 0.763" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="left_3_0_free" />
+      <geom name="left_3_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="left_3_0_visual" type="mesh" mesh="left_3_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="left_3_0_material" />
+    </body>
+    <body name="left_3_1" pos="0.6665 0.205 0.7875" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="left_3_1_free" />
+      <geom name="left_3_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="left_3_1_visual" type="mesh" mesh="left_3_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="left_3_1_material" />
+    </body>
+    <body name="left_4_0" pos="0.697 0.205 0.763" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="left_4_0_free" />
+      <geom name="left_4_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="left_4_0_visual" type="mesh" mesh="left_4_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="left_4_0_material" />
+    </body>
+    <body name="left_4_1" pos="0.697 0.205 0.7875" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="left_4_1_free" />
+      <geom name="left_4_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="left_4_1_visual" type="mesh" mesh="left_4_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="left_4_1_material" />
+    </body>
+    <body name="left_5_0" pos="0.7275 0.205 0.763" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="left_5_0_free" />
+      <geom name="left_5_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="left_5_0_visual" type="mesh" mesh="left_5_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="left_5_0_material" />
+    </body>
+    <body name="left_5_1" pos="0.7275 0.205 0.7875" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="left_5_1_free" />
+      <geom name="left_5_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="left_5_1_visual" type="mesh" mesh="left_5_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="left_5_1_material" />
+    </body>
+    <body name="left_6_0" pos="0.758 0.205 0.763" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="left_6_0_free" />
+      <geom name="left_6_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="left_6_0_visual" type="mesh" mesh="left_6_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="left_6_0_material" />
+    </body>
+    <body name="left_6_1" pos="0.758 0.205 0.7875" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="left_6_1_free" />
+      <geom name="left_6_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="left_6_1_visual" type="mesh" mesh="left_6_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="left_6_1_material" />
+    </body>
+    <body name="left_7_0" pos="0.7885 0.205 0.763" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="left_7_0_free" />
+      <geom name="left_7_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="left_7_0_visual" type="mesh" mesh="left_7_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="left_7_0_material" />
+    </body>
+    <body name="left_7_1" pos="0.7885 0.205 0.7875" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="left_7_1_free" />
+      <geom name="left_7_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="left_7_1_visual" type="mesh" mesh="left_7_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="left_7_1_material" />
+    </body>
+    <body name="right_0_0" pos="0.575 -0.205 0.763" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="right_0_0_free" />
+      <geom name="right_0_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="right_0_0_visual" type="mesh" mesh="right_0_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="right_0_0_material" />
+    </body>
+    <body name="right_0_1" pos="0.575 -0.205 0.7875" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="right_0_1_free" />
+      <geom name="right_0_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="right_0_1_visual" type="mesh" mesh="right_0_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="right_0_1_material" />
+    </body>
+    <body name="right_1_0" pos="0.6055 -0.205 0.763" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="right_1_0_free" />
+      <geom name="right_1_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="right_1_0_visual" type="mesh" mesh="right_1_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="right_1_0_material" />
+    </body>
+    <body name="right_1_1" pos="0.6055 -0.205 0.7875" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="right_1_1_free" />
+      <geom name="right_1_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="right_1_1_visual" type="mesh" mesh="right_1_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="right_1_1_material" />
+    </body>
+    <body name="right_2_0" pos="0.636 -0.205 0.763" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="right_2_0_free" />
+      <geom name="right_2_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="right_2_0_visual" type="mesh" mesh="right_2_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="right_2_0_material" />
+    </body>
+    <body name="right_2_1" pos="0.636 -0.205 0.7875" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="right_2_1_free" />
+      <geom name="right_2_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="right_2_1_visual" type="mesh" mesh="right_2_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="right_2_1_material" />
+    </body>
+    <body name="right_3_0" pos="0.6665 -0.205 0.763" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="right_3_0_free" />
+      <geom name="right_3_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="right_3_0_visual" type="mesh" mesh="right_3_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="right_3_0_material" />
+    </body>
+    <body name="right_3_1" pos="0.6665 -0.205 0.7875" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="right_3_1_free" />
+      <geom name="right_3_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="right_3_1_visual" type="mesh" mesh="right_3_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="right_3_1_material" />
+    </body>
+    <body name="right_4_0" pos="0.697 -0.205 0.763" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="right_4_0_free" />
+      <geom name="right_4_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="right_4_0_visual" type="mesh" mesh="right_4_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="right_4_0_material" />
+    </body>
+    <body name="right_4_1" pos="0.697 -0.205 0.7875" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="right_4_1_free" />
+      <geom name="right_4_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="right_4_1_visual" type="mesh" mesh="right_4_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="right_4_1_material" />
+    </body>
+    <body name="right_5_0" pos="0.7275 -0.205 0.763" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="right_5_0_free" />
+      <geom name="right_5_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="right_5_0_visual" type="mesh" mesh="right_5_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="right_5_0_material" />
+    </body>
+    <body name="right_5_1" pos="0.7275 -0.205 0.7875" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="right_5_1_free" />
+      <geom name="right_5_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="right_5_1_visual" type="mesh" mesh="right_5_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="right_5_1_material" />
+    </body>
+    <body name="right_6_0" pos="0.758 -0.205 0.763" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="right_6_0_free" />
+      <geom name="right_6_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="right_6_0_visual" type="mesh" mesh="right_6_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="right_6_0_material" />
+    </body>
+    <body name="right_6_1" pos="0.758 -0.205 0.7875" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="right_6_1_free" />
+      <geom name="right_6_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="right_6_1_visual" type="mesh" mesh="right_6_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="right_6_1_material" />
+    </body>
+    <body name="right_7_0" pos="0.7885 -0.205 0.763" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="right_7_0_free" />
+      <geom name="right_7_0_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="right_7_0_visual" type="mesh" mesh="right_7_0_mesh" contype="0" conaffinity="0" density="0" group="2" material="right_7_0_material" />
+    </body>
+    <body name="right_7_1" pos="0.7885 -0.205 0.7875" quat="0 -0.707106781187 0.707106781187 0">
+      <freejoint name="right_7_1_free" />
+      <geom name="right_7_1_collision" type="box" size="0.0195 0.015 0.012" mass="0.04" friction="0.65 0.006 0.0002" rgba="1 1 1 0" group="3" solref="0.006 1" solimp="0.95 0.99 0.001" />
+      <geom name="right_7_1_visual" type="mesh" mesh="right_7_1_mesh" contype="0" conaffinity="0" density="0" group="2" material="right_7_1_material" />
+    </body>
+  </worldbody>
+  <equality>
+    <joint joint1="left_left_finger" joint2="left_right_finger" polycoef="0 -1 0 0 0" />
+    <joint joint1="right_left_finger" joint2="right_right_finger" polycoef="0 -1 0 0 0" />
+  </equality>
+  <actuator>
+    <general name="left_joint1" class="dm4340" joint="left_joint1" ctrlrange="-2.61799 3.05433" />
+    <general name="left_joint2" class="dm4340" joint="left_joint2" ctrlrange="0 3.66519" />
+    <general name="left_joint3" class="dm4340" joint="left_joint3" ctrlrange="0 3.66519" />
+    <general name="left_joint4" class="dm4310" joint="left_joint4" ctrlrange="-1.69297 1.5708" gainprm="20" biasprm="0 -20 -0.5" ctrllimited="true" />
+    <general name="left_joint5" class="dm4310" joint="left_joint5" ctrlrange="-1.5708 1.5708" />
+    <general name="left_joint6" class="dm4310" joint="left_joint6" ctrlrange="-2.0944 2.0944" />
+    <general name="left_gripper" class="finger" joint="left_left_finger" gear="0.863157894737" ctrlrange="0 0.041" gainprm="402.662105889" biasprm="0 -402.662105889 -13.4220701963" forcelimited="true" forcerange="-115.853658537 115.853658537" />
+    <general name="right_joint1" class="dm4340" joint="right_joint1" ctrlrange="-2.61799 3.05433" />
+    <general name="right_joint2" class="dm4340" joint="right_joint2" ctrlrange="0 3.66519" />
+    <general name="right_joint3" class="dm4340" joint="right_joint3" ctrlrange="0 3.66519" />
+    <general name="right_joint4" class="dm4310" joint="right_joint4" ctrlrange="-1.69297 1.5708" gainprm="20" biasprm="0 -20 -0.5" ctrllimited="true" />
+    <general name="right_joint5" class="dm4310" joint="right_joint5" ctrlrange="-1.5708 1.5708" />
+    <general name="right_joint6" class="dm4310" joint="right_joint6" ctrlrange="-2.0944 2.0944" />
+    <general name="right_gripper" class="finger" joint="right_left_finger" gear="0.863157894737" ctrlrange="0 0.041" gainprm="402.662105889" biasprm="0 -402.662105889 -13.4220701963" forcelimited="true" forcerange="-115.853658537 115.853658537" />
+  </actuator>
+  <contact>
+    <exclude body1="left_link_6" body2="left_left_link_finger" />
+    <exclude body1="left_link_6" body2="left_right_link_finger" />
+    <exclude body1="left_left_link_finger" body2="left_right_link_finger" />
+    <exclude body1="right_link_6" body2="right_left_link_finger" />
+    <exclude body1="right_link_6" body2="right_right_link_finger" />
+    <exclude body1="right_left_link_finger" body2="right_right_link_finger" />
+  </contact>
+  <option timestep="0.001" integrator="implicitfast" cone="elliptic" iterations="100" tolerance="1e-10" impratio="20" />
+</mujoco>

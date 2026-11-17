@@ -1,0 +1,235 @@
+{
+  "kind": "static",
+  "created_at": "2026-11-01T19:23:49.020578+00:00",
+  "config": "tasks/assemble_pen/20260919T225734798480-da43d0cd-aligned/config.json",
+  "masks": "tasks/assemble_pen/20260919T225734798480-da43d0cd-aligned/build/work/grounding",
+  "views": [
+    "main"
+  ],
+  "calibration_px": {
+    "top_camera": 0.495
+  },
+  "thresholds": {
+    "static_position_mm": 5.0,
+    "static_yaw_deg": 3.0,
+    "static_iou": 0.8,
+    "static_size_ratio": 0.05,
+    "reference_px": 2.0,
+    "phase_displacement_mm": 10.0,
+    "end_position_mm": 10.0,
+    "end_yaw_deg": 10.0,
+    "lag_s": 0.3,
+    "ee_mm": 20.0,
+    "gripper_timing_s": 0.2,
+    "min_visible_fraction": 0.9,
+    "min_mask_pixels": 150,
+    "min_elongation_for_yaw": 1.5,
+    "min_extent_for_shape_px": 15,
+    "partial_ratio_tolerance": 0.3,
+    "arm_margin_px": 30,
+    "near_arm_fraction": 0.1
+  },
+  "phases": [
+    {
+      "index": 1,
+      "start_s": 0.0,
+      "end_s": 5.367,
+      "label": "p1 0.0-5.4 s (start -> right close)",
+      "after": "start"
+    },
+    {
+      "index": 2,
+      "start_s": 5.367,
+      "end_s": 11.966,
+      "label": "p2 5.4-12.0 s (right close -> left close)",
+      "after": "right close"
+    },
+    {
+      "index": 3,
+      "start_s": 11.966,
+      "end_s": 21.8,
+      "label": "p3 12.0-21.8 s (left close -> left open)",
+      "after": "left close"
+    },
+    {
+      "index": 4,
+      "start_s": 21.8,
+      "end_s": 24.0,
+      "label": "p4 21.8-24.0 s (left open -> right open)",
+      "after": "left open"
+    },
+    {
+      "index": 5,
+      "start_s": 24.0,
+      "end_s": 31.933,
+      "label": "p5 24.0-31.9 s (right open -> left close)",
+      "after": "right open"
+    },
+    {
+      "index": 6,
+      "start_s": 31.933,
+      "end_s": 42.267,
+      "label": "p6 31.9-42.3 s (left close -> left open)",
+      "after": "left close"
+    },
+    {
+      "index": 7,
+      "start_s": 42.267,
+      "end_s": 45.933,
+      "label": "p7 42.3-45.9 s (left open -> right close+left close)",
+      "after": "left open"
+    },
+    {
+      "index": 8,
+      "start_s": 45.933,
+      "end_s": 57.533,
+      "label": "p8 45.9-57.5 s (right close+left close -> left open+right open)",
+      "after": "right close+left close"
+    },
+    {
+      "index": 9,
+      "start_s": 57.533,
+      "end_s": 62.767,
+      "label": "p9 57.5-62.8 s (left open+right open -> end)",
+      "after": "left open+right open"
+    }
+  ],
+  "static": {
+    "objects": {
+      "apple_pencil": {
+        "centroid_error_px": 0.26455920343582,
+        "position_error_mm": 0.46615157841893395,
+        "offset_xy_mm": [
+          -0.23360355159407487,
+          -0.40339394485428004
+        ],
+        "iou": 0.5053763440860215,
+        "size_ratio": 1.0729437475401498,
+        "visible_fraction": 0.9894736842105263,
+        "real_centroid_px": [
+          219.90537634408602,
+          254.53763440860214
+        ],
+        "sim_centroid_px": [
+          219.67446808510638,
+          254.40851063829788
+        ],
+        "real_area_px": 930,
+        "sim_area_px": 470,
+        "real_extent_px": [
+          82,
+          61
+        ],
+        "yaw_error_deg": 2.014256319059058,
+        "view": "main"
+      },
+      "pencil_sleeve": {
+        "centroid_error_px": 0.06798293982451867,
+        "position_error_mm": 0.12065759977505254,
+        "offset_xy_mm": [
+          -0.07880620487094037,
+          -0.0913665062116098
+        ],
+        "iou": 0.8249027237354085,
+        "size_ratio": 1.1603974221874827,
+        "visible_fraction": 0.9893809893809894,
+        "real_centroid_px": [
+          364.98052790999566,
+          233.10644742535698
+        ],
+        "sim_centroid_px": [
+          364.9267015706806,
+          233.06492146596858
+        ],
+        "real_area_px": 4622,
+        "sim_area_px": 3820,
+        "real_extent_px": [
+          137,
+          39
+        ],
+        "yaw_error_deg": -2.2222535792986946,
+        "view": "main"
+      }
+    },
+    "references": {},
+    "flags": [
+      "apple_pencil: IoU 0.51",
+      "apple_pencil: size ratio 1.07",
+      "pencil_sleeve: size ratio 1.16"
+    ],
+    "position_error_mm": 0.46615157841893395,
+    "passed": false,
+    "by_view": {
+      "main": {
+        "apple_pencil": {
+          "centroid_error_px": 0.26455920343582,
+          "position_error_mm": 0.46615157841893395,
+          "offset_xy_mm": [
+            -0.23360355159407487,
+            -0.40339394485428004
+          ],
+          "iou": 0.5053763440860215,
+          "size_ratio": 1.0729437475401498,
+          "visible_fraction": 0.9894736842105263,
+          "real_centroid_px": [
+            219.90537634408602,
+            254.53763440860214
+          ],
+          "sim_centroid_px": [
+            219.67446808510638,
+            254.40851063829788
+          ],
+          "real_area_px": 930,
+          "sim_area_px": 470,
+          "real_extent_px": [
+            82,
+            61
+          ],
+          "yaw_error_deg": 2.014256319059058
+        },
+        "pencil_sleeve": {
+          "centroid_error_px": 0.06798293982451867,
+          "position_error_mm": 0.12065759977505254,
+          "offset_xy_mm": [
+            -0.07880620487094037,
+            -0.0913665062116098
+          ],
+          "iou": 0.8249027237354085,
+          "size_ratio": 1.1603974221874827,
+          "visible_fraction": 0.9893809893809894,
+          "real_centroid_px": [
+            364.98052790999566,
+            233.10644742535698
+          ],
+          "sim_centroid_px": [
+            364.9267015706806,
+            233.06492146596858
+          ],
+          "real_area_px": 4622,
+          "sim_area_px": 3820,
+          "real_extent_px": [
+            137,
+            39
+          ],
+          "yaw_error_deg": -2.2222535792986946
+        },
+        "pencil_tray": {
+          "skipped": "no real mask"
+        }
+      }
+    }
+  },
+  "primary": {
+    "static_position_mm": 0.46615157841893395,
+    "static_passed": false,
+    "phase_displacement_mm": null,
+    "dynamic_passed": null,
+    "ee_rms_mm": null,
+    "robot_passed": null,
+    "flags": [
+      "apple_pencil: IoU 0.51",
+      "apple_pencil: size ratio 1.07",
+      "pencil_sleeve: size ratio 1.16"
+    ]
+  }
+}

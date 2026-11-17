@@ -1,0 +1,36 @@
+{
+  "source_mesh": "Intel RealSense D405 visual mesh from the legacy YAM station model (tasks/mahjong/station/assets/d405.stl); license status: see ASSETS.md",
+  "source_mount": "Legacy YAM station wrist camera mount (right_camera_d405; the left mount is identical)",
+  "mesh_sha256": "8a9a84dd9c9a67687e5ad0b37a7ed334dbfea6b0f995fef28524cc8da5f21ed2",
+  "mounting": {
+    "pos": [
+      -0.0107,
+      0.079729,
+      0.066021
+    ],
+    "quat": [
+      0.953717,
+      0.3007058,
+      0.0,
+      0.0
+    ],
+    "frame_pos": [
+      0.009,
+      0.0,
+      0.0
+    ],
+    "frame_quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "camera_quat": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "evidence": "Exact existing repository D405 mesh, with mount transformed from the legacy terminal frame to the native Ultra gripper frame. Mount is a prior, not a new calibration."
+}

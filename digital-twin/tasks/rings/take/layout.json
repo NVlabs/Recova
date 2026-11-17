@@ -1,0 +1,76 @@
+{
+  "target_body": "orange_ring",
+  "objects": {
+    "purple_ring": {
+      "position": [
+        0.397,
+        0.054000000000000006,
+        0.7719
+      ]
+    },
+    "blue_ring": {
+      "position": [
+        0.397,
+        0.054000000000000006,
+        0.7871
+      ]
+    },
+    "orange_ring": {
+      "position": [
+        0.397,
+        0.054000000000000006,
+        0.8023
+      ]
+    },
+    "peg_stand": {
+      "position": [
+        0.397,
+        0.054000000000000006,
+        0.7552
+      ],
+      "quaternion": [
+        0.9944925627484974,
+        0,
+        0,
+        -0.10480716882888248
+      ]
+    },
+    "green_ring": {
+      "position": [
+        0.345461,
+        -0.034873,
+        0.7537
+      ]
+    }
+  },
+  "evidence": "Initial RGB shows purple, blue and orange on the peg, with green on the table. Refined the estimated initial peg/stack XY from [0.405,0.050] to [0.397,0.054] m (8.94mm) after wrist footage and saved contacts revealed a shallow distal-edge grasp. This places the ring deeper between the actual CAD pads and prevents transfer slip in the bounded contact check. It is an estimated scene registration, not a measured pose. Geometry, contacts, controller and all recorded commands remain unchanged; all objects remain free.",
+  "base_registration": {
+    "left": {
+      "translation": [
+        -0.0021002555180965796,
+        0.05205126199441932,
+        -0.032
+      ],
+      "evidence": "Shared left-base registration for these two left-arm episodes: translation [-0.0021002555180965796, 0.05205126199441932, -0.032] m relative to the approved, previously idle left arm. XY fits the reused D405 housing against five source top frames; -32mm vertical correction follows the recorded finger height at contact. Estimated registration, not surveyed calibration. Cameras, right base, CAD, materials, servo gains and contact properties remain unchanged."
+    }
+  },
+  "revision_notes": {
+    "issue": "Orange drops before the gripper reaches the destination.",
+    "initial_stack_translation_m": [
+      -0.008,
+      0.004,
+      0.0
+    ],
+    "source_frames": [
+      570,
+      600,
+      660,
+      690,
+      720,
+      780,
+      810,
+      840
+    ],
+    "diagnosis": "At 19s the ring centre is only about 2.6mm behind the distal finger end; near 23s its transverse coordinate slides below the lower pad edges and contact is lost. Recorded wrist views show deeper engagement and observed opening stays near 0.498 until the release."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "objects": {
+    "apple_pencil": {
+      "position": [
+        0.33920107862174015,
+        0.0032374395531927207,
+        0.7672
+      ],
+      "quaternion": [
+        0.6756406587221108,
+        -0.03129909342918961,
+        -0.028732029155032264,
+        -0.7360057999314253
+      ]
+    },
+    "pencil_sleeve": {
+      "position": [
+        0.3158639814608907,
+        -0.1754225164976948,
+        0.7461
+      ],
+      "quaternion": [
+        0.6762513062595986,
+        0.0,
+        0.0,
+        -0.7366710057971513
+      ]
+    },
+    "pencil_tray": {
+      "position": [
+        0.3316571246502997,
+        0.008902133585246663,
+        0.74765
+      ],
+      "quaternion": [
+        0.6762513062595986,
+        0.0,
+        0.0,
+        -0.7366710057971513
+      ]
+    }
+  },
+  "keyframe_times_s": [
+    0,
+    6,
+    10,
+    14,
+    16,
+    18,
+    20,
+    24,
+    26,
+    30,
+    34,
+    36
+  ],
+  "task_evidence": "The video starts with a partly open package and a pencil tilted onto the sleeve. The left gripper lifts and reseats the pencil; both arms then close the package.",
+  "evidence": "Initial object poses retain the preceding reinsert reconstruction:185mm initial drawer extension, yaw-1.65627rad, pencil5mm longitudinal/+8mm lateral in the tray and pitched0.085rad. All initial poses and robot base registrations are unchanged by this correction. These are reconstructed estimates, not surveyed poses.",
+  "packaging_revision": {
+    "paper_fold_height_m": 0.03,
+    "sleeve_table_sliding_friction": 0.22,
+    "evidence": "The previous full run reaches closure at34.5s but reopens as the rigid upright paper catches the withdrawing finger. Three passive 10mm sections preserve the 30mm envelope and mass while allowing local bending. The paper surface uses a 2ms contact time constant to prevent deep fingertip overlap; other friction and contact priorities are retained. A current saved-state12\u201337s diagnostic retains the pencil and ends0.124mm extended with0.665mm maximum contact penetration. These are effective reconstruction estimates, not independently measured material properties.",
+    "paper_upright_bending": {
+      "segments": 3,
+      "stiffness": 0.008,
+      "damping": 0.00013
+    },
+    "paper_surface_contact": {
+      "time_constant_s": 0.002,
+      "solmix": 1000
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "run_directory": "runs/20261101T193924.62575_55db85",
+  "threshold_mm": 10.0,
+  "divergence": {
+    "object": "apple_pencil",
+    "from_s": 0.0,
+    "to_s": 4.666666666666666,
+    "clean_frames_before_after": [
+      0,
+      56
+    ],
+    "real_moved_mm": 36.571870167507974,
+    "sim_moved_mm": 7.0400906073099865,
+    "difference_mm": 29.533687971728114,
+    "real_move_xy_mm": [
+      -21.76376894129789,
+      -29.391155966019046
+    ],
+    "sim_move_xy_mm": [
+      -4.070235634431151,
+      -5.744219497837904
+    ],
+    "phases": [
+      {
+        "index": 1,
+        "start_s": 0.0,
+        "end_s": 5.367,
+        "label": "p1 0.0-5.4 s (start -> right close)",
+        "after": "start"
+      }
+    ],
+    "finger_contacts_inside": [],
+    "first_contacts_inside": {},
+    "deepest_contact": null,
+    "end_effector_error_mm": {
+      "left": {
+        "mean_mm": 15.689649122807017,
+        "max_mm": 26.02
+      },
+      "right": {
+        "mean_mm": 16.18701754385965,
+        "max_mm": 31.85
+      }
+    },
+    "gripper_commands": {
+      "left_gripper": {
+        "at_start": 0.0475,
+        "at_end": 0.0475
+      },
+      "right_gripper": {
+        "at_start": 0.0475,
+        "at_end": 0.0475
+      }
+    },
+    "other_objects": {
+      "pencil_sleeve": {
+        "real_moved_mm": 0.3295784401910981,
+        "sim_moved_mm": 0.0886854921356428
+      }
+    },
+    "images": {
+      "0.00": {
+        "main": "tasks/assemble_pen/20260919T225734798480-da43d0cd-aligned/build/alignment/20261101T193924.62575_55db85/divergence/main_t0000.00_sidebyside.png",
+        "bottom": "tasks/assemble_pen/20260919T225734798480-da43d0cd-aligned/build/alignment/20261101T193924.62575_55db85/divergence/bottom_t0000.00_sidebyside.png",
+        "left": "tasks/assemble_pen/20260919T225734798480-da43d0cd-aligned/build/alignment/20261101T193924.62575_55db85/divergence/left_t0000.00_sidebyside.png",
+        "right": "tasks/assemble_pen/20260919T225734798480-da43d0cd-aligned/build/alignment/20261101T193924.62575_55db85/divergence/right_t0000.00_sidebyside.png"
+      },
+      "2.33": {
+        "main": "tasks/assemble_pen/20260919T225734798480-da43d0cd-aligned/build/alignment/20261101T193924.62575_55db85/divergence/main_t0002.33_sidebyside.png",
+        "bottom": "tasks/assemble_pen/20260919T225734798480-da43d0cd-aligned/build/alignment/20261101T193924.62575_55db85/divergence/bottom_t0002.33_sidebyside.png",
+        "left": "tasks/assemble_pen/20260919T225734798480-da43d0cd-aligned/build/alignment/20261101T193924.62575_55db85/divergence/left_t0002.33_sidebyside.png",
+        "right": "tasks/assemble_pen/20260919T225734798480-da43d0cd-aligned/build/alignment/20261101T193924.62575_55db85/divergence/right_t0002.33_sidebyside.png"
+      },
+      "4.67": {
+        "main": "tasks/assemble_pen/20260919T225734798480-da43d0cd-aligned/build/alignment/20261101T193924.62575_55db85/divergence/main_t0004.67_sidebyside.png",
+        "bottom": "tasks/assemble_pen/20260919T225734798480-da43d0cd-aligned/build/alignment/20261101T193924.62575_55db85/divergence/bottom_t0004.67_sidebyside.png",
+        "left": "tasks/assemble_pen/20260919T225734798480-da43d0cd-aligned/build/alignment/20261101T193924.62575_55db85/divergence/left_t0004.67_sidebyside.png",
+        "right": "tasks/assemble_pen/20260919T225734798480-da43d0cd-aligned/build/alignment/20261101T193924.62575_55db85/divergence/right_t0004.67_sidebyside.png"
+      }
+    }
+  },
+  "objects_scored": [
+    "apple_pencil",
+    "pencil_sleeve"
+  ],
+  "hint": "between 0.0 s and 4.7 s apple_pencil moves 37 mm in the video with no simulated finger contact: the gripper misses it (object pose, reach or timing)"
+}

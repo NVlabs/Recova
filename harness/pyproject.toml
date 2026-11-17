@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recova-failrecover"
+version = "0.1.0"
+description = "Recova's fail-recover harness: VLM-monitored policy rollouts, learned recovery skills and human takeover on a bimanual station, simulated or real"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26,<2.3",
+    "opencv-python>=4.8",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+failrecover = "failrecover.run:main"
+
+[tool.setuptools.packages.find]
+include = ["failrecover*"]
+
+[tool.setuptools.package-data]
+failrecover = ["web/*.html", "replay/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

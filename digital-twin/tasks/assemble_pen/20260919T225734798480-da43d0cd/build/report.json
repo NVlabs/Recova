@@ -1,0 +1,77 @@
+{
+  "status": "needs_review",
+  "task_folder": "tasks/assemble_pen/20260919T225734798480-da43d0cd",
+  "config": "tasks/assemble_pen/20260919T225734798480-da43d0cd/config.json",
+  "run_directory": "runs/20261029T234254.21757_ad1d20",
+  "builder": "pencil_replay",
+  "template": "tasks/pencil_box/assemble_pen",
+  "rounds": [
+    {
+      "run_directory": "runs/20261029T233012.59943_828f3a",
+      "change": "Initial poses re-estimated from this recording's first top frame; 14 mm paper fold inherited from the template.",
+      "outcome": "Clean replay. The left gripper closes about 10 mm short of the tab at foot height and does not hold it, so the tray is not pulled out. Max contact penetration 0.597 mm."
+    },
+    {
+      "run_directory": "runs/20261029T234254.21757_ad1d20",
+      "change": "packaging_revision with paper_fold_height_m 0.030 and sleeve_table_sliding_friction 0.65, poses unchanged.",
+      "outcome": "Clean replay, no warnings, max contact penetration 0.459 mm. The tray still does not come out (8.2 mm total displacement)."
+    }
+  ],
+  "summary": "Housekeeping only; no replay and no model change. I appended a \"Review notes\" section to build/REPORT.md listing the two runs with the max contact penetration from their review digests: 0.597 mm for runs/20261029T233012.59943_828f3a (14 mm fold) and 0.459 mm for runs/20261029T234254.21757_ad1d20 (30 mm fold). Status is unchanged at needs_review: the tray is still not pulled out of the sleeve in either run.",
+  "phase_comparison": [
+    {
+      "phase": "Initial scene (0 s)",
+      "recorded_s": 0,
+      "simulated_s": 0,
+      "agreement": "match"
+    },
+    {
+      "phase": "Right grasp of the sleeve (5.4-24.0 s)",
+      "recorded_s": 18.6,
+      "simulated_s": 15.7,
+      "agreement": "match"
+    },
+    {
+      "phase": "Left approach to the tab (0-12 s)",
+      "recorded_s": 12,
+      "simulated_s": 12,
+      "agreement": "partial"
+    },
+    {
+      "phase": "Left tab pinch and tray pull-out (12.0-21.8 s)",
+      "recorded_s": 9.8,
+      "simulated_s": null,
+      "agreement": "mismatch"
+    },
+    {
+      "phase": "Pencil placement and box closing (22-58 s)",
+      "recorded_s": 36,
+      "simulated_s": null,
+      "agreement": "mismatch"
+    },
+    {
+      "phase": "End state (62.7 s)",
+      "recorded_s": 62.7,
+      "simulated_s": 62.77,
+      "agreement": "mismatch"
+    }
+  ],
+  "open_issues": [
+    "The tray is never pulled out of the sleeve, with the 14 mm or the 30 mm fold.",
+    "The pencil is never lifted or inserted, and the end state does not match the video.",
+    "The simulation has no servo compliance model; observed joints differ from commands by 1-2 deg with pose-dependent sign.",
+    "The 30 mm fold is a test value with no support in the videos and is not an improvement."
+  ],
+  "evidence": [
+    "Max contact penetration from the review digests: 0.597 mm (run 20261029T233012.59943_828f3a) and 0.459 mm (run 20261029T234254.21757_ad1d20)."
+  ],
+  "next_steps": [
+    "Fit an arm servo compliance model from observed minus commanded joints, then replay.",
+    "Optionally revert the 30 mm fold."
+  ],
+  "feedback_resolution": "addressed: the Review notes section is appended to build/REPORT.md with both runs and their max contact penetration; no replay was run and status is unchanged.",
+  "session_id": "c6596bca-6f18-445a-a881-d326f9b55899",
+  "kind": "improve",
+  "finished_at": "2026-10-30T00:16:37.964023+00:00",
+  "verification_problems": []
+}

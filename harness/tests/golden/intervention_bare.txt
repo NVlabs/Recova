@@ -1,0 +1,39 @@
+Task instruction: "Draw a tile from the wall."
+Completion requirement: "One more tile stands at the end of the hand row."
+
+Images [1]-[4]: the scene at the START of the task (top camera, bottom camera, left wrist camera, right wrist camera).
+Then 6 snapshots of the recent rollout, oldest first, each as 4 images
+(top camera, bottom camera, left wrist camera, right wrist camera):
+- images [5]-[8]: 4.3 s ago
+- images [9]-[12]: 3.3 s ago
+- images [13]-[16]: 2.3 s ago
+- images [17]-[20]: 1.3 s ago
+- images [21]-[24]: 0.3 s ago
+- images [25]-[28]: now
+
+Decide whether a HUMAN needs to take over NOW. Set intervene = true only
+when the snapshots clearly show one of:
+- an object accidentally dropped, fallen, or knocked over;
+- the robot stuck on ONE atomic action (a single grasp / lift / place —
+  not the whole task) for more than ~30 s: use your previous verdicts to
+  judge how long the same behavior has been going on;
+- an EXTRA object moved by mistake lies loose (neither back at its start
+  nor at a valid goal) even though the main goal looks done;
+- for hand-tile tasks: a hand tile standing tilted or not facing forward
+  — tiles must stand as straight as possible, so it needs adjusting;
+- the scene disturbed so badly the task cannot proceed.
+A deliberate intermediate placement (e.g. an object laid down to be
+re-grasped later) is NOT a failure — judge by the motion across the
+snapshots, and trust the operator notes about the policy's staging.
+
+When intervene is true, also set scene_intact:
+- true: nothing is displaced or fallen — the robot merely failed to make
+  progress. recovery must be an empty string.
+- false: the scene needs correcting first. Then write recovery: ONE short
+  imperative instruction to get the task back on track — restore the
+  disturbed scene (the start-of-task images show what a valid state looks
+  like), or simply continue/finish the unfinished task.
+
+When intervene is false, scene_intact is true and recovery is an empty string.
+
+Reply with JSON exactly like: {"intervene": true/false, "reason": "<one short sentence>", "scene_intact": true/false, "recovery": "<one imperative clause or empty>"}

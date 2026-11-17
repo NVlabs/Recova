@@ -1,0 +1,40 @@
+<!doctype html>
+<!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+-->
+
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital Twin Monitor</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><div><span class="eyebrow">MUJOCO · EVIDENCE-DRIVEN REFINEMENT</span><h1>Digital twin monitor</h1></div>
+<div id="usage" aria-live="polite"><strong>Usage loading</strong><small>Estimated API cost · USD</small></div></header>
+<main><aside><div id="status" role="status">Connecting…</div><h2>Revisions</h2><nav id="rounds"></nav>
+<p class="hint">Every revision preserves the demonstrated actions and their timing.</p>
+<a href="/api/inspection" target="_blank">Input inspection ↗</a>
+<div id="model" class="hint"></div></aside>
+<article><h2 id="task">Loading task…</h2><p id="phase" class="hint"></p><div id="error" class="error" hidden></div><p id="notice" class="hint" hidden></p>
+<div id="empty" class="panel">The initial scene and demonstration are being inspected. Saved rounds will appear here.</div>
+<div id="content" hidden>
+<div class="sectionbar"><h2 id="round-title"></h2><a id="download" class="button" href="#">Download digital twin ZIP</a></div>
+<div id="round-usage" class="hint"></div>
+<section class="panel"><div class="sectionbar"><h3>Explore the saved 3D scene</h3><button id="reset-view">Reset camera</button></div>
+<div class="scene-wrap"><img id="scene" alt="Interactive MuJoCo scene; drag to orbit, shift-drag to pan, scroll to zoom" draggable="false"><span id="view-status">Loading scene…</span></div>
+<div class="slider-row"><label for="frame">Replay state</label><input id="frame" type="range" min="0" max="0" value="0"><output id="frame-time">Final</output></div>
+<p class="hint">Drag to orbit · Shift-drag to pan · Scroll to zoom. Views are rendered from the saved MuJoCo model and replay state.</p></section>
+<section class="panel"><div class="sectionbar"><h3>Recorded demonstration and simulation</h3><label><input id="sync" type="checkbox" checked> Synchronize</label></div>
+<div class="videos"><div><h4 id="reference-label">Reference</h4><video id="real-video" controls playsinline preload="metadata"></video><p id="no-reference" hidden>No reference video was supplied.</p></div>
+<div><h4>Simulation</h4><video id="sim-video" controls playsinline preload="metadata"></video></div></div>
+<p id="alignment" class="hint"></p><div id="comparisons" class="comparisons"></div></section>
+<section class="panel"><h3>Additional camera comparisons</h3><p class="hint">Paired images use the actual saved physics-state time. Camera calibration may remain uncertain.</p><div id="additional-views"></div></section>
+<section class="panel"><h3>Feedback and trial results</h3><p id="revision-outcome"></p><div id="feedback-results"></div><div id="trial-results"></div></section>
+<section class="panel"><h3>Evaluation</h3><p id="milestone" class="badge"></p><p id="evaluation-summary"></p><div id="metrics"></div><h4>Physics diagnostics</h4><p id="physics-summary" class="hint"></p><div id="physics-metrics"></div><div id="row-panel" hidden><h4>Row alignment and contacts</h4><p id="row-metrics" class="hint"></p></div></section>
+<section class="panel"><h3>Changes, assumptions, mismatches and next steps</h3><pre id="summary"></pre></section>
+<section class="panel"><h3>Revision files</h3><div id="files" class="file-list"></div></section>
+</div>
+<section class="panel"><h3>Feedback for the next revision</h3><p id="feedback-help" class="hint">Each submission starts exactly one round, then pauses. Choose an earlier completed round to restore its parameters as the starting point.</p>
+<form id="feedback-form"><label for="base">Start from</label><select id="base"><option value="">Latest completed round</option></select>
+<label for="robot-profile">Robot hardware</label><select id="robot-profile"><option value="">Keep the selected round’s hardware</option><option value="yam_linear_4310">YAM with Linear 4310 grippers</option><option value="yam_ultra_linear_4310">YAM Ultra with Linear 4310 grippers</option><option value="as_supplied">Original supplied workstation model</option></select>
+<label for="feedback">Your observations or corrections</label><textarea id="feedback" rows="4" required maxlength="12000" placeholder="Describe differences in the scene, camera view, object geometry or motion."></textarea>
+<button id="submit-feedback" type="submit" disabled>Run one revision</button><span id="feedback-status" role="status"></span></form></section>
+</article></main><script type="module" src="/static/app.js"></script></body></html>

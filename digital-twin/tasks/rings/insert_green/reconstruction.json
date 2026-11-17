@@ -1,0 +1,136 @@
+{
+  "top_T_world_optical": [
+    [
+      -0.0023043473018407403,
+      -0.9161248542475031,
+      0.400886444536984,
+      0.005363885465070495
+    ],
+    [
+      -0.9995226061016332,
+      -0.010241263216738817,
+      -0.029149209586622753,
+      -0.023515797286178197
+    ],
+    [
+      0.03080989898250059,
+      -0.4007622336968851,
+      -0.9156639024046815,
+      1.6927742025559165
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "bottom_T_world_optical": [
+    [
+      0.09415084021552078,
+      0.6190644908838797,
+      -0.7796760708226169,
+      0.6599746766565466
+    ],
+    [
+      0.9952822553075421,
+      -0.040100003438554244,
+      0.08834716743710908,
+      -0.08635761174194519
+    ],
+    [
+      0.02342758110954135,
+      -0.7843157182225222,
+      -0.6199193516841083,
+      1.0566030356696188
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "table_height_m": 0.746,
+  "left_base_position": [
+    0,
+    0.18,
+    0.75
+  ],
+  "evidence": "Green episode initial RGB: purple and blue already stacked on the peg, orange and green on the tabletop. Top and bottom camera extrinsic priors retained from first reconstruction. Tabletop raised to 0.746m from distal CAD finger positions near 0.747m during the visible table-level grasp at 10.5\u201311s. Green radius 27.5mm agrees with the recorded 0.5896 opening plateau and CAD inner jaw gap 54.97mm. Object XY from initial top pixels; stack heights from ring and stand dimensions. See revision_notes for subsequent image- and kinematics-based corrections. Recorded actions are unchanged; object motion is produced by contact dynamics.",
+  "target_ring": "green_ring",
+  "right_base_position": [
+    0,
+    -0.3,
+    0.75
+  ],
+  "peg": {
+    "position": [
+      0.326,
+      -0.028,
+      0.7552
+    ],
+    "length": 0.17,
+    "radius": 0.006,
+    "yaw": 0.06,
+    "tip_rounding": 0.002
+  },
+  "rings": {
+    "purple_ring": {
+      "position": [
+        0.326,
+        -0.028,
+        0.7718999999999999
+      ],
+      "outer_radius": 0.042,
+      "bevel": 0.002
+    },
+    "blue_ring": {
+      "position": [
+        0.326,
+        -0.028,
+        0.7871
+      ],
+      "outer_radius": 0.033,
+      "bevel": 0.002
+    },
+    "orange_ring": {
+      "pixel": [
+        325,
+        347
+      ],
+      "outer_radius": 0.023,
+      "bevel": 0.0015
+    },
+    "green_ring": {
+      "pixel": [
+        410,
+        311
+      ],
+      "outer_radius": 0.0275,
+      "bevel": 0.002
+    }
+  },
+  "timestep_s": 0.001,
+  "contact_time_constant_s": 0.004,
+  "gripper_physics": {
+    "force_limit_N": 4,
+    "evidence": "Episode config.gripper.pd_force_n=2 N; symmetric generalized coordinate uses twice the per-jaw force. Effective servo remains an approximation to torque-mode control; motor stiction compensation is not added as net squeeze force."
+  },
+  "revision_notes": {
+    "source_frames": [
+      0,
+      510,
+      525,
+      540,
+      555,
+      570,
+      585,
+      600
+    ],
+    "peg_length_evidence": "Previous 190mm shaft projects above the real tip and contacts too early. Initial top-camera tip fitting suggests approximately 150\u2013170mm with the old extrinsic prior. Recorded tool height at first visible tip entry near 19.2s supports a roughly 170mm shaft above the 18mm base. Use 170mm; this is an estimated reconstruction, not a measured dimension.",
+    "edge_evidence": "Close right-wrist footage shows a rounded outer rim, enlarged beveled bore mouths and a peg tip with a rounded rim. Model 2mm edge features while retaining 8mm bore radius and 6mm shaft radius.",
+    "contact_evidence": "Previous insertion produced 7.59mm penetration. Reduce contact time constant from 8 to 4ms and step from 2 to 1ms; keep contacts active and all objects free.",
+    "peg_pose_evidence": "Refined the initial peg and pre-stacked rings together by [-4.69,+6.91,0]mm (8.35mm translation). The unrefined RGB/calibration prior caused off-centre rim contact during the observed insertion. This is a static scene-pose calibration informed by recorded kinematics and short contact diagnosis; not a measured pose or a scripted object path. The shift projects to about five pixels in the top view."
+  }
+}

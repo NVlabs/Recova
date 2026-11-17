@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+-->
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fail-Recover · Replay</title>
+<style>
+  :root { --bg:#0c0d10; --panel:#111318; --card:#16181e; --line:#22252c;
+          --text:#e8eaed; --muted:#878e9a; --faint:#565d68;
+          --green:#3dd68c; --amber:#f5a524; --violet:#a78bfa; --red:#f0605e; }
+  * { box-sizing:border-box; margin:0; }
+  html,body { height:100%; }
+  body { background:var(--bg); color:var(--text); overflow:hidden;
+         font:14px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif;
+         display:flex; flex-direction:column; }
+  .micro { font-size:10.5px; font-weight:600; letter-spacing:.14em;
+           text-transform:uppercase; color:var(--faint); }
+  /* section titles — deliberately louder than .micro */
+  .sect { font-size:12.5px; font-weight:800; letter-spacing:.16em;
+          text-transform:uppercase; color:var(--text);
+          display:flex; align-items:center; gap:9px; margin-top:12px; }
+  .sect::before { content:""; width:4px; align-self:stretch;
+                  min-height:15px; border-radius:2px;
+                  background:var(--green); flex:none; }
+  .who { display:inline-block; font-size:9.5px; font-weight:800;
+         letter-spacing:.12em; text-transform:uppercase; padding:1px 8px;
+         border-radius:4px; margin-right:8px; }
+  .who.agent { background:rgba(167,139,250,.18); color:var(--violet); }
+  .who.system { background:rgba(61,214,140,.18); color:var(--green); }
+  header { display:flex; align-items:center; gap:14px; padding:0 20px;
+           height:58px; border-bottom:1px solid var(--line); flex:none; }
+  .wordmark { font-size:14px; font-weight:650; white-space:nowrap; }
+  .wordmark span { color:var(--faint); font-weight:400; }
+  header button { background:var(--card); color:var(--text); font:inherit;
+                  border:1px solid var(--line); border-radius:8px;
+                  padding:5px 16px; cursor:pointer; }
+  header button:hover { background:#1d2027; }
+  /* The transport (time bar + clock + speed) is the loudest thing in the
+     header, pinned to the right. */
+  .transport { margin-left:auto; display:flex; align-items:center; gap:14px;
+               flex:1; min-width:320px; }
+  #timeline { flex:1; height:20px; accent-color:var(--green); cursor:pointer; }
+  #clock { font-size:18px; font-weight:700; color:var(--text);
+           font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .speed { display:flex; border:1px solid var(--line); border-radius:8px;
+           overflow:hidden; flex:none; }
+  .speed button { border:0; border-radius:0; background:var(--card);
+                  color:var(--muted); padding:6px 13px; font-weight:700;
+                  font-size:14px; cursor:pointer; }
+  .speed button + button { border-left:1px solid var(--line); }
+  .speed button.on { background:var(--green); color:var(--bg); }
+  main { flex:1; display:flex; min-height:0; }
+  .dialog { width:380px; flex:none; border-right:1px solid var(--line);
+            background:var(--panel); display:flex; flex-direction:column; }
+  .dlg-head { display:flex; align-items:center; justify-content:space-between;
+              padding:12px 18px 6px; }
+  .mini { background:var(--card); border:1px solid var(--line);
+          color:var(--muted); border-radius:6px; padding:2px 10px;
+          font:inherit; font-size:11px; cursor:pointer; }
+  .mini:hover { color:var(--text); }
+  #log { flex:1; overflow-y:auto; padding:0 14px 16px; scrollbar-width:thin; }
+  /* Highlights mode hides system/check chatter; "show all" reveals it. */
+  #log.hl .entry.sup { display:none; }
+  .entry { margin-top:8px; padding:8px 12px; border-radius:8px;
+           background:var(--card); border-left:2px solid var(--line);
+           font-size:13px; color:var(--muted); word-wrap:break-word; }
+  .entry .t { font-size:10.5px; color:var(--faint);
+              font-variant-numeric:tabular-nums; float:right; }
+  .entry.vlm-continue { border-left-color:var(--faint); }
+  .entry.vlm-intervene { border-left-color:var(--amber); color:var(--text); }
+  .entry.vlm-finished { border-left-color:var(--green); color:var(--text); }
+  .entry.vlm-requirement { border-left-color:var(--violet); color:var(--text); }
+  .entry.alert { border-left-color:var(--amber); color:var(--text); }
+  .entry.error { border-left-color:var(--red); color:#ffb4b2; }
+  /* Agent/System LAST so the bar always matches the title chip — the
+     per-kind colors above used to win the cascade and paint a violet
+     (save-recover) or amber (save-expand) bar under a green System chip. */
+  .entry.agent { border-left-color:var(--violet); color:var(--text); }
+  .entry.system { border-left-color:var(--green); color:var(--text); }
+  .entry.vlmq { cursor:pointer; }
+  .entry.vlmq:hover { background:#1d2027; }
+  .entry .detail { display:none; margin-top:8px; }
+  .entry.open .detail { display:block; }
+  .detail img { width:31%; margin:1%; border-radius:4px; }
+  .detail pre { white-space:pre-wrap; font-size:11px; color:var(--muted);
+                background:var(--bg); border-radius:6px; padding:8px;
+                max-height:220px; overflow-y:auto; }
+  /* 2x2 camera grid — all four views equal size */
+  .view { flex:1; min-width:0; display:grid;
+          grid-template-columns:1fr 1fr; grid-auto-rows:minmax(0,1fr);
+          gap:10px; padding:16px; }
+  .cam { position:relative; border-radius:10px; overflow:hidden;
+         background:#000; border:1px solid var(--line); }
+  .cam img { display:block; width:100%; height:100%; object-fit:contain; }
+  .cam .chip { position:absolute; top:8px; left:8px; padding:2px 8px;
+               font-size:10px; font-weight:700; letter-spacing:.12em;
+               color:var(--muted); background:rgba(10,11,13,.72);
+               border-radius:4px; }
+  .cam { min-height:0; }
+  /* Right panel: stats + actor + skills, styled like the live UI */
+  .side { width:270px; flex:none; border-left:1px solid var(--line);
+          background:var(--panel); padding:14px; overflow-y:auto;
+          display:flex; flex-direction:column; gap:8px; }
+  .side .micro { margin-top:8px; }
+  .actor { align-self:flex-end; display:flex; align-items:center; gap:9px;
+           padding:9px 18px; border-radius:999px; font-weight:800;
+           font-size:14px; letter-spacing:.08em; border:1px solid var(--line);
+           background:var(--card); color:var(--faint); transition:all .25s; }
+  .actor .ico { font-size:19px; line-height:1; }
+  .actor .mode { font-size:10px; font-weight:600; letter-spacing:.1em;
+                 color:inherit; opacity:.75; }
+  @keyframes actorpulse { 50% { transform:scale(1.05); } }
+  .actor.policy { background:rgba(167,139,250,.15); border-color:var(--violet);
+                  color:var(--violet); box-shadow:0 0 20px rgba(167,139,250,.28);
+                  animation:actorpulse 1.5s ease-in-out infinite; }
+  .actor.human { background:rgba(245,165,36,.15); border-color:var(--amber);
+                 color:var(--amber); box-shadow:0 0 20px rgba(245,165,36,.32);
+                 animation:actorpulse 1.5s ease-in-out infinite; }
+  .tiles { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .tile { flex:1; background:var(--card); border:1px solid var(--line);
+          border-radius:8px; padding:10px 12px; }
+  .tile .num { font-size:24px; font-weight:650; line-height:1.2; }
+  .tile.success .num { color:var(--green); }
+  .tile.recover .num { color:var(--violet); }
+  .tile.expand .num { color:var(--amber); }
+  .tile.policyrec .num { color:#5ab3ff; }
+  .taskcard { background:var(--card); border:1px solid var(--line);
+              border-radius:8px; padding:10px 12px; font-size:12.5px; }
+  .taskcard .tname { font-weight:700; margin-bottom:3px; }
+  .taskcard .tinstr { color:var(--text); }
+  .taskcard .tlabel { margin-top:8px; font-size:9.5px; font-weight:700;
+                      letter-spacing:.12em; text-transform:uppercase;
+                      color:var(--faint); }
+  .taskcard .treq { color:var(--muted); }
+  .bubbles { display:flex; flex-direction:column; gap:6px; }
+  .bubble { display:flex; align-items:center; gap:8px; background:var(--card);
+            border:1px solid var(--line); border-radius:14px; padding:7px 12px;
+            font-size:12.5px; color:var(--text); }
+  .bubble .count { flex:none; margin-left:auto; background:var(--violet);
+                   color:var(--bg); border-radius:999px; padding:1px 8px;
+                   font-weight:700; font-size:11px; }
+  .bubble.learned { border-color:var(--green); }
+  .bubbles .empty { color:var(--faint); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wordmark">YAM <span>/</span> Fail-Recover <span>/</span> Replay</div>
+  <button id="btn-play">Play</button>
+  <div class="transport">
+    <input type="range" id="timeline" min="0" max="1000" value="0">
+    <div id="clock">0:00 / 0:00</div>
+    <div class="speed" id="speed">
+      <button data-v="1">1×</button><button data-v="2">2×</button>
+      <button data-v="5">5×</button><button data-v="10">10×</button>
+      <button data-v="15">15×</button><button data-v="20" class="on">20×</button>
+    </div>
+  </div>
+</header>
+<main>
+  <aside class="dialog">
+    <div class="dlg-head"><span class="sect">Dialog</span>
+      <button class="mini" id="btn-filter">verdicts + saves · show all</button>
+      <button class="mini" id="btn-holds">holds skipped · show</button></div>
+    <div id="log" class="hl"></div>
+  </aside>
+  <div class="view">
+    <div class="cam"><img id="img-top"><div class="chip">TOP</div></div>
+    <div class="cam"><img id="img-bottom"><div class="chip">BOTTOM</div></div>
+    <div class="cam"><img id="img-left"><div class="chip">LEFT WRIST</div></div>
+    <div class="cam"><img id="img-right"><div class="chip">RIGHT WRIST</div></div>
+  </div>
+  <aside class="side">
+    <div class="actor" id="actor"><span class="ico" id="actor-ico">·</span>
+      <span><span id="actor-txt">IDLE</span><br>
+      <span class="mode" id="actor-mode">&nbsp;</span></span></div>
+    <div class="sect">Task</div>
+    <div class="taskcard">
+      <div class="tname" id="task-name">—</div>
+      <div class="tinstr" id="task-instr">—</div>
+    </div>
+    <div class="sect">Recorded</div>
+    <div class="tiles">
+      <div class="tile success"><div class="num" id="n-success">0</div><div class="micro">success</div></div>
+      <div class="tile recover"><div class="num" id="n-recover">0</div><div class="micro">recover</div></div>
+      <div class="tile expand"><div class="num" id="n-expand">0</div><div class="micro">expand</div></div>
+      <div class="tile policyrec"><div class="num" id="n-policy_recovered">0</div><div class="micro">policy-rec</div></div>
+    </div>
+    <div class="sect">Collected fail-recover skills</div>
+    <div class="bubbles" id="skills"><div class="empty">none yet</div></div>
+    <div class="sect">Learned fail-recover skills</div>
+    <div class="bubbles" id="learned"><div class="empty">none</div></div>
+  </aside>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+// Robot-frozen waits (VLM holds, intervene menu, manual scene adjustment)
+// are recorded but marked with hold_span events; playback jumps over them
+// unless the operator toggles "show".
+let holds = [], showHolds = false;
+function buildHolds() {
+  holds = [];
+  let hs = null;
+  for (const ev of meta.events || []) {
+    if (ev.type !== "hold_span") continue;
+    if (ev.phase === "start" && hs === null) hs = ev.rel_t;
+    else if (ev.phase === "end" && hs !== null) {
+      holds.push([hs, ev.rel_t]); hs = null;
+    }
+  }
+  if (hs !== null) holds.push([hs, meta.duration]);  // crash mid-hold
+}
+function holdAdjust(x) {
+  if (showHolds) return x;
+  for (const [a, b] of holds) if (x >= a && x < b) return b;
+  return x;
+}
+let meta = null, t = 0, playing = false, shown = 0, fetching = false,
+    lastDrawn = -1, speed = 20;   // auto-plays at 20x from the start
+
+function fmt(s) { s = Math.max(0, s|0); return (s/60|0) + ":" + String(s%60).padStart(2,"0"); }
+function esc(s) { return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+// The default view shows exactly two things:
+// Agent = only the DECISIVE VLM verdicts — intervention needed, or task
+// complete — with their reasoning (routine keep-going/not-complete cards
+// stay hidden); System = the episode-collected messages. Everything else —
+// gesture prompts, alerts, state chatter — is behind the "show all" toggle.
+function whoLabel(ev) {
+  if (ev.type === "vlm"
+      && ((ev.check === "intervention" && !!ev.intervene)
+          || (ev.check === "completion" && !!ev.complete)))
+    return "agent";
+  if (ev.type === "dialog" && (ev.kind || "").startsWith("save-"))
+    return "system";
+  return "";
+}
+function isHighlight(ev) { return whoLabel(ev) !== ""; }
+
+// Session stats, actor, and skills reconstructed from the events.
+let panel;
+function resetPanel() {
+  panel = { counts: {success:0, recover:0, expand:0, policy_recovered:0},
+            collected: new Map(),
+            learned: [], actor: "none", mode: "idle",
+            task: "", instr: "", req: "" };
+  const names = meta && meta.tasks ? Object.keys(meta.tasks) : [];
+  if (names.length === 1) {   // legacy bags: one task -> prefill from meta
+    panel.task = names[0];
+    panel.instr = meta.tasks[names[0]].task || "";
+    panel.req = meta.tasks[names[0]].completion_requirement || "";
+  }
+}
+function applyPanel(ev) {
+  if (ev.type === "round_start") {
+    panel.counts = Object.assign(
+        {success:0, recover:0, expand:0, policy_recovered:0},
+        ev.counts || {});
+    panel.collected = new Map((ev.collected_skills || []).map(
+        sk => [sk.instruction, sk.count]));
+    panel.learned = ev.learned_skills || [];
+    const ti = ((meta && meta.tasks) || {})[ev.task] || {};
+    panel.task = ev.task || panel.task;
+    panel.instr = ev.instruction || ti.task || panel.instr;
+    panel.req = ev.requirement || ti.completion_requirement || panel.req;
+  } else if (ev.type === "round_end") {
+    panel.actor = "none"; panel.mode = "idle";
+    const ok = ev.saved_ok !== undefined ? ev.saved_ok : !!ev.saved;
+    if (ev.outcome === "policy_recovered") {
+      panel.counts.policy_recovered++;  // restored by the policy, no save
+    } else if (ok && panel.counts[ev.outcome] !== undefined) {
+      panel.counts[ev.outcome]++;
+      if (ev.outcome === "recover" && ev.recovery)
+        panel.collected.set(ev.recovery,
+                            (panel.collected.get(ev.recovery) || 0) + 1);
+    }
+  } else if (ev.type === "actor") {
+    panel.actor = ev.actor; panel.mode = ev.mode || "";
+  }
+}
+function bubble(text, count, cls) {
+  return `<div class="bubble ${cls || ""}">${esc(text)}` +
+         (count !== null ? `<span class="count">×${count}</span>` : "") +
+         `</div>`;
+}
+function renderPanel() {
+  $("task-name").textContent = panel.task || "—";
+  $("task-instr").textContent = panel.instr || "—";
+  // panel.req is tracked (round_start/meta) but not displayed: the
+  // requirement is visible in the VLM cards.
+  for (const k of ["success", "recover", "expand", "policy_recovered"])
+    $("n-" + k).textContent = panel.counts[k] || 0;
+  const sk = [...panel.collected.entries()].sort((a, b) => b[1] - a[1]);
+  $("skills").innerHTML = sk.length
+      ? sk.map(([txt, n]) => bubble(txt, n, "")).join("")
+      : '<div class="empty">none yet</div>';
+  $("learned").innerHTML = panel.learned.length
+      ? panel.learned.map(txt => bubble(txt, null, "learned")).join("")
+      : '<div class="empty">none</div>';
+  // Only three active states are shown: the main
+  // policy and the recover policy both as "... / rollout", and the human
+  // ONLY once actually in control (takeover). The transitional human
+  // states (intervention homing, awaiting_human) render as IDLE.
+  const recov = panel.actor === "policy" && panel.mode === "recover_policy";
+  const roll = panel.actor === "policy" && !recov;
+  const human = panel.actor === "human" && panel.mode === "takeover";
+  const a = $("actor");
+  a.className = "actor " + (roll || recov ? "policy" : human ? "human" : "");
+  $("actor-ico").textContent = roll || recov ? "🤖"
+                               : human ? "🖐" : "·";
+  $("actor-txt").textContent = recov ? "RECOVER POLICY"
+                               : roll ? "POLICY"
+                               : human ? "HUMAN" : "IDLE";
+  $("actor-mode").textContent = roll || recov ? "rollout"
+                                : human ? "takeover" : " ";
+}
+
+function addEntry(ev) {
+  if (ev.type === "actor" || ev.type === "recover_progress"
+      || ev.type === "hold_span")
+    return;  // pure indicator state, not dialog
+  const div = document.createElement("div");
+  const isVlm = ev.type === "vlm";
+  const who = whoLabel(ev);
+  div.className = "entry " + (ev.kind || "")
+      + (isVlm && ev.files ? " vlmq" : "")
+      + (who ? " " + who : " sup");
+  let head = `<span class="t">${fmt(ev.rel_t)}</span>`
+      + (who ? `<span class="who ${who}">${who}</span>` : "");
+  if (isVlm) {
+    const verdict = ev.error ? "error" : ev.check === "requirement" ? "wrote requirement"
+        : ev.check === "completion" ? (ev.complete ? "complete" : "not complete")
+        : ev.check === "restoration" ? (ev.restored ? "RESTORED" : "not restored")
+        : (ev.intervene ? "INTERVENE" : "keep going");
+    head += `<b>${ev.check} check</b> · ${esc(verdict)} · ${ev.latency_s}s<br>` +
+            esc(ev.reason || ev.requirement || "");
+    if (ev.files) {
+      const d = document.createElement("div");
+      d.className = "detail";
+      d.innerHTML = (ev.files.images || []).map(n =>
+          `<img loading="lazy" src="file/${ev.files.dir}/${n}" title="${esc(n)}">`).join("") +
+          `<pre data-src="file/${ev.files.dir}/prompt.txt">prompt…</pre>` +
+          `<pre data-src="file/${ev.files.dir}/response.txt">response…</pre>`;
+      div.innerHTML = head;
+      div.appendChild(d);
+      div.onclick = () => {
+        div.classList.toggle("open");
+        d.querySelectorAll("pre[data-src]").forEach(async p => {
+          p.textContent = await (await fetch(p.dataset.src)).text();
+          p.removeAttribute("data-src");
+        });
+      };
+    } else div.innerHTML = head;
+  } else if (ev.type === "dialog") {
+    div.innerHTML = head + esc(ev.text);
+  } else {
+    div.innerHTML = head + `<b>${ev.type}</b> ${esc(ev.instruction || ev.outcome || "")}`;
+  }
+  $("log").appendChild(div);
+  $("log").scrollTop = $("log").scrollHeight;
+}
+
+function syncDialog() {
+  const evs = meta.events;
+  if (shown > 0 && (shown > evs.length || evs[shown-1].rel_t > t)) {  // scrubbed back
+    $("log").innerHTML = ""; shown = 0; resetPanel();
+  }
+  const before = shown;
+  while (shown < evs.length && evs[shown].rel_t <= t) {
+    applyPanel(evs[shown]);
+    addEntry(evs[shown++]);
+  }
+  if (shown !== before || before === 0) renderPanel();
+}
+
+async function drawFrames() {
+  const idx = Math.floor(t * meta.fps);
+  if (fetching || idx === lastDrawn) return;
+  fetching = true;
+  try {
+    const frames = await (await fetch("frames?t=" + t.toFixed(3))).json();
+    for (const cam of meta.cams)
+      if (frames[cam]) $("img-" + cam).src = "data:image/jpeg;base64," + frames[cam];
+    lastDrawn = idx;
+  } finally {
+    fetching = false;
+    // The timeline may have moved while this fetch was in flight (scrubbing
+    // while paused fires no further events) — catch up to the newest position.
+    if (Math.floor(t * meta.fps) !== lastDrawn) setTimeout(drawFrames, 0);
+  }
+}
+
+function setTime(nt) {
+  t = Math.max(0, Math.min(meta.duration, nt));
+  $("timeline").value = 1000 * t / meta.duration;
+  $("clock").textContent = fmt(t) + " / " + fmt(meta.duration);
+  syncDialog(); return drawFrames();
+}
+
+$("btn-play").onclick = () => {
+  playing = !playing;
+  $("btn-play").textContent = playing ? "Pause" : "Play";
+};
+$("timeline").oninput = e => { setTime(meta.duration * e.target.value / 1000); };
+$("speed").onclick = e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  speed = parseFloat(b.dataset.v);
+  for (const x of $("speed").children) x.classList.toggle("on", x === b);
+};
+$("btn-holds").onclick = () => {
+  showHolds = !showHolds;
+  $("btn-holds").textContent = showHolds ? "holds shown · skip"
+                                         : "holds skipped · show";
+};
+$("btn-filter").onclick = () => {
+  const hl = $("log").classList.toggle("hl");
+  $("btn-filter").textContent = hl ? "verdicts + saves · show all"
+                                   : "all · show less";
+  $("log").scrollTop = $("log").scrollHeight;
+};
+
+resetPanel();
+(async () => {
+  meta = await (await fetch("meta")).json();
+  buildHolds();
+  await setTime(0);
+  playing = true;                     // auto-play on load
+  $("btn-play").textContent = "Pause";
+  let last = performance.now();
+  setInterval(() => {
+    const now = performance.now();
+    if (playing) {
+      setTime(holdAdjust(t + (now - last) / 1000 * speed));
+      if (t >= meta.duration) { playing = false; $("btn-play").textContent = "Play"; }
+    }
+    last = now;
+  }, 100);
+})();
+</script>
+</body>
+</html>
