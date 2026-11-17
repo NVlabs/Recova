@@ -28,7 +28,7 @@ identify upstream license metadata or license texts.
 | opencv-python | >=4.8 | [MIT packaging scripts; Apache-2.0 OpenCV; additional wheel licenses](https://pypi.org/project/opencv-python/#licensing) | https://github.com/opencv/opencv-python |
 | Requests | >=2.31 | [Apache-2.0](https://pypi.org/project/requests/2.34.2/) | https://github.com/psf/requests |
 
-## Optional, build, and test dependencies
+## Optional, build, test, and setup dependencies
 
 | Component | Declared version | Use | License | Source |
 | --- | --- | --- | --- | --- |
@@ -42,6 +42,7 @@ identify upstream license metadata or license texts.
 | pytest | digital-twin: >=8,<10; harness: >=8 | Tests | [MIT](https://pypi.org/project/pytest/9.1.1/) | https://github.com/pytest-dev/pytest |
 | setuptools | >=68 | Build backend | [MIT](https://pypi.org/project/setuptools/84.2.1/) | https://github.com/pypa/setuptools |
 | uv | Not pinned | Environment setup CLI | [MIT OR Apache-2.0](https://pypi.org/project/uv/0.13.8/) | https://github.com/astral-sh/uv |
+| Git LFS | Not pinned | Download versioned large mesh files | [MIT, with upstream third-party notices](https://github.com/git-lfs/git-lfs/blob/v3.8.1/LICENSE.md) | https://github.com/git-lfs/git-lfs |
 
 ## Video and image dependencies
 
