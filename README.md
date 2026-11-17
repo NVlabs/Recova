@@ -38,6 +38,9 @@ Recova/
 
 Each project has its own environment and README: [`digital-twin/README.md`](digital-twin/README.md) and [`harness/README.md`](harness/README.md).
 
+The bundled robot meshes require [Git LFS](https://git-lfs.com/). After cloning,
+run `git lfs install` and `git lfs pull` before using the digital twins.
+
 ## 🚀 Digital twins
 
 ### Installation
