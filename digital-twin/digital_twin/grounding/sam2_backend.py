@@ -11,12 +11,28 @@ text phrase into a box when a simulated prompt is unusable.
 
 from __future__ import annotations
 
+import sys
+
 import numpy as np
 
 from .masks import Segmenter
 
 DEFAULT_MODEL = "facebook/sam2.1-hiera-large"
 DEFAULT_DETECTOR = "IDEA-Research/grounding-dino-base"
+EXTERNAL_MATERIALS_NOTICE = (
+    "NOTICE AND DISCLAIMER: This software automatically retrieves, accesses or "
+    "interacts with external materials. Those retrieved materials are not "
+    "distributed with this software and are governed solely by separate terms, "
+    "conditions and licenses. You are solely responsible for finding, reviewing and "
+    "complying with all applicable terms, conditions, and licenses, and for "
+    "verifying the security, integrity and suitability of any retrieved materials "
+    "for your specific use case. This software is provided \"AS IS\", without "
+    "warranty of any kind. The author makes no representations or warranties "
+    "regarding any retrieved materials, and assumes no liability for any losses, "
+    "damages, liabilities or legal consequences from your use or inability to use "
+    "this software or any retrieved materials. Use this software and the retrieved "
+    "materials at your own risk."
+)
 KEEP_FRAMES = 4  # raw frames kept in the streaming session
 LOST_PIXELS = 30  # a mask this small counts as lost
 LOST_FRAMES = 15  # half a second at 30 fps before a re-detection is attempted
@@ -80,6 +96,7 @@ class Sam2Segmenter(Segmenter):
         if self._image is None:
             from transformers import Sam2Model, Sam2Processor
 
+            print(EXTERNAL_MATERIALS_NOTICE, file=sys.stderr, flush=True)
             processor = Sam2Processor.from_pretrained(self.model_id)
             model = Sam2Model.from_pretrained(self.model_id).to(self.device).eval()
             self._image = (processor, model)
@@ -89,6 +106,7 @@ class Sam2Segmenter(Segmenter):
         if self._video is None:
             from transformers import Sam2VideoModel, Sam2VideoProcessor
 
+            print(EXTERNAL_MATERIALS_NOTICE, file=sys.stderr, flush=True)
             processor = Sam2VideoProcessor.from_pretrained(self.model_id)
             model = (
                 Sam2VideoModel.from_pretrained(self.model_id, dtype=self.dtype)
@@ -102,6 +120,7 @@ class Sam2Segmenter(Segmenter):
         if self._detector is None:
             from transformers import AutoModelForZeroShotObjectDetection, AutoProcessor
 
+            print(EXTERNAL_MATERIALS_NOTICE, file=sys.stderr, flush=True)
             processor = AutoProcessor.from_pretrained(self.detector_id)
             model = (
                 AutoModelForZeroShotObjectDetection.from_pretrained(self.detector_id)

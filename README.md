@@ -47,6 +47,10 @@ run `git lfs install` and `git lfs pull` before using the digital twins.
 
 Requires [`uv`](https://docs.astral.sh/uv/) and a GPU or software EGL for headless rendering. The package pins `mujoco==3.13.0` and `numpy==2.2.6`; saved replays and skill evaluations reproduce bit for bit only with these versions.
 
+The optional grounding backend can download SAM 2.1 and Grounding DINO from Hugging Face on first use. See the [model licenses](third_party_dependency.LICENSE).
+
+NOTICE AND DISCLAIMER: This software automatically retrieves, accesses or interacts with external materials. Those retrieved materials are not distributed with this software and are governed solely by separate terms, conditions and licenses. You are solely responsible for finding, reviewing and complying with all applicable terms, conditions, and licenses, and for verifying the security, integrity and suitability of any retrieved materials for your specific use case. This software is provided "AS IS", without warranty of any kind. The author makes no representations or warranties regarding any retrieved materials, and assumes no liability for any losses, damages, liabilities or legal consequences from your use or inability to use this software or any retrieved materials. Use this software and the retrieved materials at your own risk.
+
 ```bash
 cd digital-twin
 uv sync --extra test                   # twins, replays and the recovery skills
