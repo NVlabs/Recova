@@ -140,14 +140,23 @@ ____
 
 ## License and contributions
 
-The Recova source code is licensed under the [Apache License 2.0](LICENSE).
-Third-party software and assets retain their own licenses; see the
-[third-party notices](third_party_dependency.LICENSE) and
+The original Recova source code is licensed under the [Apache License 2.0](LICENSE).
+Separately identified third-party software and assets retain their original
+licenses; see the [third-party notices](third_party_dependency.LICENSE) and
 [asset licenses](third_party_asset.LICENSE), with provenance in the
 [asset inventory](digital-twin/ASSETS.md).
 
-This release contains no model checkpoints or source recordings. Models and
-services used separately are governed by their own terms.
+The bundled i2rt components and assets carry these MIT license notices:
+
+- [i2rt linear 4310](digital-twin/digital_twin/scene/assets/i2rt_linear_4310/LICENSE)
+- [i2rt YAM Ultra](digital-twin/digital_twin/scene/assets/i2rt_yam_ultra/LICENSE)
+- [Linear 4310 collision assets](digital-twin/digital_twin/scene/assets/linear4310_collision/LICENSE)
+- [Pencil-box scene i2rt assets](digital-twin/scenes/pencil_box/assets/i2rt_LICENSE)
+- [Rings scene i2rt assets](digital-twin/scenes/rings/assets/i2rt_LICENSE)
+
+This release contains no model checkpoints or source recordings. Separately
+obtained software, models, datasets, and services remain subject to their own
+terms; this source-code license does not relicense them.
 
 This project is currently not accepting contributions.
 
