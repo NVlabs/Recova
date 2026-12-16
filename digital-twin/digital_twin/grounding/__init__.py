@@ -26,8 +26,8 @@ GROUNDING_DIRNAME = "grounding"  # under <twin>/build/work
 ALIGNMENT_DIRNAME = "alignment"  # under <twin>/build
 HISTORY_FILENAME = "history.jsonl"
 
-# Starting thresholds (README.md, Sim-vs-real alignment). `calibrate-thresholds` can replace them
-# with values measured on the accepted twins (digital_twin/grounding/thresholds.json).
+# Starting thresholds (docs/building.md). `calibrate-thresholds` can replace them
+# with values measured on the accepted twins (data/calibration/thresholds.json).
 DEFAULT_THRESHOLDS = {
     "static_position_mm": 5.0,
     "static_yaw_deg": 3.0,

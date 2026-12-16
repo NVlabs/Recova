@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""The seven pencil-box recovery skills.
+"""Pencil-box recovery skills.
 
 Each skill starts from the live failed state, checks that its failure is
 actually present, recovers through the actuators, and then finishes the
@@ -87,18 +87,6 @@ def placing_pose_reachable(env):
         env.ik["left"].multistart(
             tray + [0, 0, 0.025], down_rotation(yaw + np.pi), env.d.qpos[env.ik["left"].qadr]
         )
-        return True
-    except MotionError:
-        return False
-
-
-def pickup_reachable(env, arm="left"):
-    """Whether `arm` has an IK solution for grasping the pencil where it lies."""
-    position, rotation = env.observe("apple_pencil")
-    yaw = np.arctan2(rotation[1, 0], rotation[0, 0])
-    orientation = down_rotation(yaw + (np.pi if arm == "left" else 0))
-    try:
-        env.ik[arm].multistart(position + [0, 0, -0.003], orientation, env.d.qpos[env.ik[arm].qadr])
         return True
     except MotionError:
         return False
@@ -357,70 +345,4 @@ def recover_rock_tray(env):
     env.event(
         "rock_tray_succeeded" if ok else "rock_tray_failed", metrics=seating_metrics(env.m, env.d)
     )
-    return ok
-
-
-def recover_relay_pen(env):
-    """Retrieve an unreachable pencil with the other arm (extra skill, not in the paper).
-
-    The right hand lifts a pencil the left arm cannot reach, lowers it onto
-    shared table space, and parks; the left hand then picks and places it.
-    """
-    left, right = pickup_reachable(env), pickup_reachable(env, "right")
-    env.event("recovery_relay_pen", left_reachable=left, right_reachable=right)
-    if left or not right:
-        raise MotionError("Pen relay requires a failed left pickup and reachable right pickup")
-    position, rotation = env.observe("apple_pencil")
-    yaw = np.arctan2(rotation[1, 0], rotation[0, 0])
-    orientation = down_rotation(yaw)
-    env.hold(0.2, opening=0.045, arm="right")
-    env.move(position + [0, 0, 0.085], orientation, arm="right")
-    env.move(position + [0, 0, -0.003], orientation, arm="right", speed=0.025)
-    env.hold(0.8, opening=0, arm="right")
-    site, _ = env.site("right")
-    env.event("right_lift_unreachable_pen")
-    env.move(site + [0, 0, 0.085], orientation, arm="right", speed=0.04)
-    env.hold(0.4)
-    position, _ = env.observe("apple_pencil")
-    contacts = env.body_finger_contacts("apple_pencil", "right")
-    env.event("right_pen_grasp_checked", contacts=contacts, height_m=float(position[2] - TABLE_Z))
-    if len(contacts) < 2 or position[2] < TABLE_Z + 0.05:
-        raise MotionError("Right hand did not lift the unreachable pen")
-    site, hand = env.site("right")
-    offset = hand.T @ (position - site)
-    target = np.array([0.23, 0.07, TABLE_Z + 0.060])
-    env.event("transfer_pen_to_shared_table")
-    env.move(target - hand @ offset, hand, arm="right", speed=0.04)
-    # Lower the measured lowest end onto the table before releasing; this
-    # includes any small contact-induced tilt of the grasp.
-    for _ in range(25):
-        position, rotation = env.observe("apple_pencil")
-        gap = position[2] - PEN_HALF_LENGTH * abs(rotation[2, 0]) - TABLE_Z - 0.0039
-        if gap < 0.002:
-            break
-        site, hand = env.site("right")
-        env.move(
-            site + [0, 0, -min(0.004, gap - 0.001)], hand, arm="right", speed=0.016, settle=0.1
-        )
-    else:
-        raise MotionError("Pen did not approach the table within the lowering budget")
-    env.hold(0.6, opening=0.06, arm="right")
-    site, hand = env.site("right")
-    env.move(site + [0, 0, 0.08], hand, arm="right", speed=0.04)
-    park(env, "right")
-    env.hold(1.0)
-    reachable = pickup_reachable(env)
-    position, _ = env.observe("apple_pencil")
-    supported = pencil_on_table(env)
-    env.event(
-        "relay_pen_reach_checked",
-        left_reachable=reachable,
-        pen_position=position.tolist(),
-        table_supported=supported,
-        finger_contacts=env.finger_contacts(),
-    )
-    if not reachable or not supported or env.finger_contacts():
-        raise MotionError("Staged pen must be released, table-supported and reachable")
-    ok = pick(env) and place(env)
-    env.event("relay_pen_succeeded" if ok else "relay_pen_failed")
     return ok

@@ -124,17 +124,22 @@ def check_template(template):
     if recording is None or not recording.is_dir():
         raise FileNotFoundError(
             f"--template {template} replays {recording}, which is not available; link that "
-            "recording into data/recordings first (README.md, --recordings-root)"
+            "recording into data/recordings first (see data/README.md)"
         )
     return relative_to_root(twin.folder)
 
 
 def _settings(args, resume=None):
-    from .session import SessionSettings
+    from .providers import SessionSettings
 
     budget = args.max_budget_usd
     return SessionSettings(
         model=args.model,
+        provider=getattr(args, "provider", "claude"),
+        agent_command=getattr(args, "agent_command", None),
+        renderer=getattr(args, "renderer", None),
+        blender=str(args.blender) if getattr(args, "blender", None) else None,
+        device=getattr(args, "device", None),
         effort=args.effort,
         max_turns=args.max_turns,
         max_budget_usd=None if budget is not None and budget <= 0 else budget,
@@ -473,7 +478,7 @@ def _archive_previous(twin):
 def _run_locked(twin, kind, prompt, settings, guard, add_dirs, quiet, *, instruction=None,
                 recording=None, expected=None, playbook_text=None, output_schema=None,
                 verify=None, discover=None, hints=None, confirm=None):  # fmt: skip
-    from .session import run_session
+    from .providers import run_session
 
     twin.acquire_lock(kind)
     try:
@@ -611,7 +616,12 @@ def improve(args):
             f"{relative_to_root(twin.folder)} has no config.json; build it first or use --continue"
         )
     resume = None
-    if not args.fresh and session.get("session_id"):
+    if (
+        not args.fresh
+        and session.get("session_id")
+        and getattr(args, "provider", "claude") == "claude"
+        and session.get("settings", {}).get("provider", "claude") == "claude"
+    ):
         from .session import session_exists
 
         if session_exists(session["session_id"]):
@@ -701,7 +711,14 @@ def rerun(args):
     error = twin.config_error()
     if error:
         raise ValueError(f"{relative_to_root(twin.config)} does not validate: {error}")
-    result = run_headless(twin.config, runs_dir=args.runs or RUNS_DIR, progress=stderr_progress)
+    result = run_headless(
+        twin.config,
+        runs_dir=args.runs or RUNS_DIR,
+        progress=stderr_progress,
+        renderer=getattr(args, "renderer", None),
+        blender=getattr(args, "blender", None),
+        device=getattr(args, "device", None),
+    )
     run = relative_to_root(result["run_directory"])
     session = twin.session() or {}
     runs = list(session.get("runs", []))

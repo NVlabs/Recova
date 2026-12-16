@@ -32,7 +32,6 @@ import hashlib
 import json
 import multiprocessing
 import os
-import shutil
 import traceback
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import dataclass, field
@@ -42,6 +41,7 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
+from ..scene.model import bundle_model
 from . import SCENES_DIR, pencil_box, rings
 from . import mahjong as mahjong_skills
 
@@ -342,15 +342,13 @@ SUITES = {
     "pencil_box_more_recoveries": Suite(
         scene="pencil_box",
         episode=pencil_jam_episode,
-        modes={"rock_tray": 800, "relay_pen": 800},
+        modes={"rock_tray": 800},
         count=6,
         protocol={
             "task": "Recover an induced failure, then place the Apple Pencil into the tray.",
             "conditions": {
                 "rock_tray": "Normal pickup, then placement with a stale target 22 mm past "
                 "the tray centre; the pencil end catches on the rounded tray end.",
-                "relay_pen": "The pencil lies at about XY (0.43, -0.19) m, outside the left "
-                "arm's pickup reach.",
             },
             "randomization": "Pencil and tray XY uniform +/-6 mm and yaw +/-0.04 rad; see "
             "pencil_box.episodes.scenario_layout.",
@@ -560,8 +558,9 @@ def run_suite(name, output, count=None, seed_offset=0, modes=None, workers=4, sc
     suite = SUITES[name]
     output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=False)
-    shutil.copytree(Path(scene) if scene else SCENES_DIR / suite.scene, output / "scene")
-    model = output / "scene" / "model.xml"
+    source = Path(scene) if scene else SCENES_DIR / suite.scene
+    # Scenes share meshes in the checkout. Each saved evaluation is portable.
+    model = bundle_model(source / "model.xml", output / "scene")
     jobs = suite.jobs(count, seed_offset, modes)
     write_json(
         output / "protocol.json",

@@ -1,5 +1,5 @@
 <mujoco model="yam_ultra_apple_pencil_packaging">
-  <compiler angle="radian" strippath="false" />
+  <compiler angle="radian" strippath="false" assetdir="../../digital_twin/scene/assets/" />
   <option integrator="implicitfast" cone="elliptic" timestep="0.001" iterations="100" tolerance="1e-09" />
   <visual>
     <global offwidth="640" offheight="480" />
@@ -12,17 +12,17 @@
     </default>
   </default>
   <asset>
-    <mesh name="ultra_base" file="assets/ultra_base.stl" />
-    <mesh name="link1" file="assets/link1.stl" />
-    <mesh name="link2" file="assets/link2.stl" />
-    <mesh name="link3" file="assets/link3.stl" />
-    <mesh name="link4" file="assets/link4.stl" />
-    <mesh name="link5" file="assets/link5.stl" />
-    <mesh name="camera_d405" file="assets/d405.stl" />
+    <mesh name="ultra_base" file="i2rt_yam_ultra/assets/ultra_base.stl" />
+    <mesh name="link1" file="i2rt_yam_ultra/assets/link1.stl" />
+    <mesh name="link2" file="i2rt_yam_ultra/assets/link2.stl" />
+    <mesh name="link3" file="i2rt_yam_ultra/assets/link3.stl" />
+    <mesh name="link4" file="i2rt_yam_ultra/assets/link4.stl" />
+    <mesh name="link5" file="i2rt_yam_ultra/assets/link5.stl" />
+    <mesh name="camera_d405" file="wrist_d405/d405.stl" />
     <material name="d405_finish" rgba="0.792157 0.819608 0.933333 1" specular="0.45" shininess="0.4" metallic="0.35" roughness="0.4" />
     <material name="yam_anodized_metal" rgba="0.17 0.185 0.205 1" specular="0.65" shininess="0.5" metallic="0.65" roughness="0.32" />
     <material name="yam_motor_finish" rgba="0.095 0.105 0.12 1" specular="0.5" shininess="0.4" metallic="0.35" roughness="0.42" />
-    <texture name="table_wood" type="2d" file="assets/table_wood.png" />
+    <texture name="table_wood" type="2d" file="worktop/table_wood.png" />
     <material name="table_wood" texture="table_wood" texrepeat="1 1" rgba="0.92 0.92 0.92 1" specular="0.2" shininess="0.25" />
     <material name="pencil_ceramic" rgba="0.93 0.935 0.94 1" specular=".4" shininess=".6" roughness=".22" metallic="0" />
     <material name="pencil_nib" rgba="0.84 0.845 0.85 1" specular=".25" shininess=".35" roughness=".4" metallic="0" />
@@ -69,74 +69,74 @@
     <mesh name="tray_recess_end_+1_13" vertex="0.0855111933049 0.00465622982889 0.0016 0.088 0.00465622982889 0.0016 0.0845430272212 0.00517372538206 0.0016 0.088 0.00517372538206 0.0016 0.0890668427962 0.00997763534763 0.012 0.0944 0.00997763534763 0.012 0.0869922011884 0.0110865543901 0.012 0.0944 0.0110865543901 0.012" />
     <mesh name="tray_recess_end_+1_14" vertex="0.0845430272212 0.00517372538206 0.0016 0.088 0.00517372538206 0.0016 0.0834925058033 0.00549239757026 0.0016 0.088 0.00549239757026 0.0016 0.0869922011884 0.0110865543901 0.012 0.0944 0.0110865543901 0.012 0.0847410838642 0.0117694233648 0.012 0.0944 0.0117694233648 0.012" />
     <mesh name="tray_recess_end_+1_15" vertex="0.0834925058033 0.00549239757026 0.0016 0.088 0.00549239757026 0.0016 0.0824 0.0056 0.0016 0.088 0.0056 0.0016 0.0847410838642 0.0117694233648 0.012 0.0944 0.0117694233648 0.012 0.0824 0.012 0.012 0.0944 0.012 0.012" />
-    <mesh name="linear4310_gripper" file="assets/gripper.stl" />
-    <mesh name="linear4310_tip_left" file="assets/tip_left.stl" />
-    <mesh name="linear4310_tip_right" file="assets/tip_right.stl" />
+    <mesh name="linear4310_gripper" file="i2rt_linear_4310/assets/gripper.stl" />
+    <mesh name="linear4310_tip_left" file="i2rt_linear_4310/assets/tip_left.stl" />
+    <mesh name="linear4310_tip_right" file="i2rt_linear_4310/assets/tip_right.stl" />
     <material name="recorded_gripper_finish" rgba="0.17 0.185 0.205 1.0" specular="0.65" shininess="0.5" metallic="0.65" roughness="0.32" />
-    <mesh name="linear4310_collision_tip_left_000" file="assets/tip_left_000.obj" />
-    <mesh name="linear4310_collision_tip_left_001" file="assets/tip_left_001.obj" />
-    <mesh name="linear4310_collision_tip_left_002" file="assets/tip_left_002.obj" />
-    <mesh name="linear4310_collision_tip_left_003" file="assets/tip_left_003.obj" />
-    <mesh name="linear4310_collision_tip_left_004" file="assets/tip_left_004.obj" />
-    <mesh name="linear4310_collision_tip_left_005" file="assets/tip_left_005.obj" />
-    <mesh name="linear4310_collision_tip_left_006" file="assets/tip_left_006.obj" />
-    <mesh name="linear4310_collision_tip_left_007" file="assets/tip_left_007.obj" />
-    <mesh name="linear4310_collision_tip_left_008" file="assets/tip_left_008.obj" />
-    <mesh name="linear4310_collision_tip_left_009" file="assets/tip_left_009.obj" />
-    <mesh name="linear4310_collision_tip_left_010" file="assets/tip_left_010.obj" />
-    <mesh name="linear4310_collision_tip_left_011" file="assets/tip_left_011.obj" />
-    <mesh name="linear4310_collision_tip_left_012" file="assets/tip_left_012.obj" />
-    <mesh name="linear4310_collision_tip_left_013" file="assets/tip_left_013.obj" />
-    <mesh name="linear4310_collision_tip_left_014" file="assets/tip_left_014.obj" />
-    <mesh name="linear4310_collision_tip_left_015" file="assets/tip_left_015.obj" />
-    <mesh name="linear4310_collision_tip_left_016" file="assets/tip_left_016.obj" />
-    <mesh name="linear4310_collision_tip_left_017" file="assets/tip_left_017.obj" />
-    <mesh name="linear4310_collision_tip_left_018" file="assets/tip_left_018.obj" />
-    <mesh name="linear4310_collision_tip_left_019" file="assets/tip_left_019.obj" />
-    <mesh name="linear4310_collision_tip_left_020" file="assets/tip_left_020.obj" />
-    <mesh name="linear4310_collision_tip_left_021" file="assets/tip_left_021.obj" />
-    <mesh name="linear4310_collision_tip_left_022" file="assets/tip_left_022.obj" />
-    <mesh name="linear4310_collision_tip_left_023" file="assets/tip_left_023.obj" />
-    <mesh name="linear4310_collision_tip_left_024" file="assets/tip_left_024.obj" />
-    <mesh name="linear4310_collision_tip_left_025" file="assets/tip_left_025.obj" />
-    <mesh name="linear4310_collision_tip_left_026" file="assets/tip_left_026.obj" />
-    <mesh name="linear4310_collision_tip_left_027" file="assets/tip_left_027.obj" />
-    <mesh name="linear4310_collision_tip_left_028" file="assets/tip_left_028.obj" />
-    <mesh name="linear4310_collision_tip_left_029" file="assets/tip_left_029.obj" />
-    <mesh name="linear4310_collision_tip_left_030" file="assets/tip_left_030.obj" />
-    <mesh name="linear4310_collision_tip_left_031" file="assets/tip_left_031.obj" />
-    <mesh name="linear4310_collision_tip_right_000" file="assets/tip_right_000.obj" />
-    <mesh name="linear4310_collision_tip_right_001" file="assets/tip_right_001.obj" />
-    <mesh name="linear4310_collision_tip_right_002" file="assets/tip_right_002.obj" />
-    <mesh name="linear4310_collision_tip_right_003" file="assets/tip_right_003.obj" />
-    <mesh name="linear4310_collision_tip_right_004" file="assets/tip_right_004.obj" />
-    <mesh name="linear4310_collision_tip_right_005" file="assets/tip_right_005.obj" />
-    <mesh name="linear4310_collision_tip_right_006" file="assets/tip_right_006.obj" />
-    <mesh name="linear4310_collision_tip_right_007" file="assets/tip_right_007.obj" />
-    <mesh name="linear4310_collision_tip_right_008" file="assets/tip_right_008.obj" />
-    <mesh name="linear4310_collision_tip_right_009" file="assets/tip_right_009.obj" />
-    <mesh name="linear4310_collision_tip_right_010" file="assets/tip_right_010.obj" />
-    <mesh name="linear4310_collision_tip_right_011" file="assets/tip_right_011.obj" />
-    <mesh name="linear4310_collision_tip_right_012" file="assets/tip_right_012.obj" />
-    <mesh name="linear4310_collision_tip_right_013" file="assets/tip_right_013.obj" />
-    <mesh name="linear4310_collision_tip_right_014" file="assets/tip_right_014.obj" />
-    <mesh name="linear4310_collision_tip_right_015" file="assets/tip_right_015.obj" />
-    <mesh name="linear4310_collision_tip_right_016" file="assets/tip_right_016.obj" />
-    <mesh name="linear4310_collision_tip_right_017" file="assets/tip_right_017.obj" />
-    <mesh name="linear4310_collision_tip_right_018" file="assets/tip_right_018.obj" />
-    <mesh name="linear4310_collision_tip_right_019" file="assets/tip_right_019.obj" />
-    <mesh name="linear4310_collision_tip_right_020" file="assets/tip_right_020.obj" />
-    <mesh name="linear4310_collision_tip_right_021" file="assets/tip_right_021.obj" />
-    <mesh name="linear4310_collision_tip_right_022" file="assets/tip_right_022.obj" />
-    <mesh name="linear4310_collision_tip_right_023" file="assets/tip_right_023.obj" />
-    <mesh name="linear4310_collision_tip_right_024" file="assets/tip_right_024.obj" />
-    <mesh name="linear4310_collision_tip_right_025" file="assets/tip_right_025.obj" />
-    <mesh name="linear4310_collision_tip_right_026" file="assets/tip_right_026.obj" />
-    <mesh name="linear4310_collision_tip_right_027" file="assets/tip_right_027.obj" />
-    <mesh name="linear4310_collision_tip_right_028" file="assets/tip_right_028.obj" />
-    <mesh name="linear4310_collision_tip_right_029" file="assets/tip_right_029.obj" />
-    <mesh name="linear4310_collision_tip_right_030" file="assets/tip_right_030.obj" />
-    <mesh name="linear4310_collision_tip_right_031" file="assets/tip_right_031.obj" />
+    <mesh name="linear4310_collision_tip_left_000" file="linear4310_collision/tip_left_000.obj" />
+    <mesh name="linear4310_collision_tip_left_001" file="linear4310_collision/tip_left_001.obj" />
+    <mesh name="linear4310_collision_tip_left_002" file="linear4310_collision/tip_left_002.obj" />
+    <mesh name="linear4310_collision_tip_left_003" file="linear4310_collision/tip_left_003.obj" />
+    <mesh name="linear4310_collision_tip_left_004" file="linear4310_collision/tip_left_004.obj" />
+    <mesh name="linear4310_collision_tip_left_005" file="linear4310_collision/tip_left_005.obj" />
+    <mesh name="linear4310_collision_tip_left_006" file="linear4310_collision/tip_left_006.obj" />
+    <mesh name="linear4310_collision_tip_left_007" file="linear4310_collision/tip_left_007.obj" />
+    <mesh name="linear4310_collision_tip_left_008" file="linear4310_collision/tip_left_008.obj" />
+    <mesh name="linear4310_collision_tip_left_009" file="linear4310_collision/tip_left_009.obj" />
+    <mesh name="linear4310_collision_tip_left_010" file="linear4310_collision/tip_left_010.obj" />
+    <mesh name="linear4310_collision_tip_left_011" file="linear4310_collision/tip_left_011.obj" />
+    <mesh name="linear4310_collision_tip_left_012" file="linear4310_collision/tip_left_012.obj" />
+    <mesh name="linear4310_collision_tip_left_013" file="linear4310_collision/tip_left_013.obj" />
+    <mesh name="linear4310_collision_tip_left_014" file="linear4310_collision/tip_left_014.obj" />
+    <mesh name="linear4310_collision_tip_left_015" file="linear4310_collision/tip_left_015.obj" />
+    <mesh name="linear4310_collision_tip_left_016" file="linear4310_collision/tip_left_016.obj" />
+    <mesh name="linear4310_collision_tip_left_017" file="linear4310_collision/tip_left_017.obj" />
+    <mesh name="linear4310_collision_tip_left_018" file="linear4310_collision/tip_left_018.obj" />
+    <mesh name="linear4310_collision_tip_left_019" file="linear4310_collision/tip_left_019.obj" />
+    <mesh name="linear4310_collision_tip_left_020" file="linear4310_collision/tip_left_020.obj" />
+    <mesh name="linear4310_collision_tip_left_021" file="linear4310_collision/tip_left_021.obj" />
+    <mesh name="linear4310_collision_tip_left_022" file="linear4310_collision/tip_left_022.obj" />
+    <mesh name="linear4310_collision_tip_left_023" file="linear4310_collision/tip_left_023.obj" />
+    <mesh name="linear4310_collision_tip_left_024" file="linear4310_collision/tip_left_024.obj" />
+    <mesh name="linear4310_collision_tip_left_025" file="linear4310_collision/tip_left_025.obj" />
+    <mesh name="linear4310_collision_tip_left_026" file="linear4310_collision/tip_left_026.obj" />
+    <mesh name="linear4310_collision_tip_left_027" file="linear4310_collision/tip_left_027.obj" />
+    <mesh name="linear4310_collision_tip_left_028" file="linear4310_collision/tip_left_028.obj" />
+    <mesh name="linear4310_collision_tip_left_029" file="linear4310_collision/tip_left_029.obj" />
+    <mesh name="linear4310_collision_tip_left_030" file="linear4310_collision/tip_left_030.obj" />
+    <mesh name="linear4310_collision_tip_left_031" file="linear4310_collision/tip_left_031.obj" />
+    <mesh name="linear4310_collision_tip_right_000" file="linear4310_collision/tip_right_000.obj" />
+    <mesh name="linear4310_collision_tip_right_001" file="linear4310_collision/tip_right_001.obj" />
+    <mesh name="linear4310_collision_tip_right_002" file="linear4310_collision/tip_right_002.obj" />
+    <mesh name="linear4310_collision_tip_right_003" file="linear4310_collision/tip_right_003.obj" />
+    <mesh name="linear4310_collision_tip_right_004" file="linear4310_collision/tip_right_004.obj" />
+    <mesh name="linear4310_collision_tip_right_005" file="linear4310_collision/tip_right_005.obj" />
+    <mesh name="linear4310_collision_tip_right_006" file="linear4310_collision/tip_right_006.obj" />
+    <mesh name="linear4310_collision_tip_right_007" file="linear4310_collision/tip_right_007.obj" />
+    <mesh name="linear4310_collision_tip_right_008" file="linear4310_collision/tip_right_008.obj" />
+    <mesh name="linear4310_collision_tip_right_009" file="linear4310_collision/tip_right_009.obj" />
+    <mesh name="linear4310_collision_tip_right_010" file="linear4310_collision/tip_right_010.obj" />
+    <mesh name="linear4310_collision_tip_right_011" file="linear4310_collision/tip_right_011.obj" />
+    <mesh name="linear4310_collision_tip_right_012" file="linear4310_collision/tip_right_012.obj" />
+    <mesh name="linear4310_collision_tip_right_013" file="linear4310_collision/tip_right_013.obj" />
+    <mesh name="linear4310_collision_tip_right_014" file="linear4310_collision/tip_right_014.obj" />
+    <mesh name="linear4310_collision_tip_right_015" file="linear4310_collision/tip_right_015.obj" />
+    <mesh name="linear4310_collision_tip_right_016" file="linear4310_collision/tip_right_016.obj" />
+    <mesh name="linear4310_collision_tip_right_017" file="linear4310_collision/tip_right_017.obj" />
+    <mesh name="linear4310_collision_tip_right_018" file="linear4310_collision/tip_right_018.obj" />
+    <mesh name="linear4310_collision_tip_right_019" file="linear4310_collision/tip_right_019.obj" />
+    <mesh name="linear4310_collision_tip_right_020" file="linear4310_collision/tip_right_020.obj" />
+    <mesh name="linear4310_collision_tip_right_021" file="linear4310_collision/tip_right_021.obj" />
+    <mesh name="linear4310_collision_tip_right_022" file="linear4310_collision/tip_right_022.obj" />
+    <mesh name="linear4310_collision_tip_right_023" file="linear4310_collision/tip_right_023.obj" />
+    <mesh name="linear4310_collision_tip_right_024" file="linear4310_collision/tip_right_024.obj" />
+    <mesh name="linear4310_collision_tip_right_025" file="linear4310_collision/tip_right_025.obj" />
+    <mesh name="linear4310_collision_tip_right_026" file="linear4310_collision/tip_right_026.obj" />
+    <mesh name="linear4310_collision_tip_right_027" file="linear4310_collision/tip_right_027.obj" />
+    <mesh name="linear4310_collision_tip_right_028" file="linear4310_collision/tip_right_028.obj" />
+    <mesh name="linear4310_collision_tip_right_029" file="linear4310_collision/tip_right_029.obj" />
+    <mesh name="linear4310_collision_tip_right_030" file="linear4310_collision/tip_right_030.obj" />
+    <mesh name="linear4310_collision_tip_right_031" file="linear4310_collision/tip_right_031.obj" />
   </asset>
   <worldbody>
     <light pos="0.25 0 2.3" dir="0 0 -1" diffuse="0.5 0.5 0.5" specular="0.35 0.35 0.35" />

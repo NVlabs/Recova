@@ -12,6 +12,16 @@ report honestly. Nobody can answer questions during the session: decide,
 document, and finish. Only your final structured report and the files you
 write reach the user.
 
+## Rendering and the live report
+
+The parent workflow renders the verified task using Blender Cycles and publishes the
+live gallery from the packaged template. MuJoCo controls dynamics and the diagnostic
+views used to measure alignment. Leave `render.engine` at its default `cycles` and
+keep all camera calibrations and timing evidence. Give the config a short descriptive
+task name. For the task replay use the `autobuild replay` helper below. Return the
+structured report to the caller. Do not start a nested build, another agent, an
+HTML generator or a server during this session.
+
 ## What a twin is, and what never changes
 
 A twin is a MuJoCo scene in which replaying the recording's *unmodified*
@@ -25,28 +35,26 @@ repository (README.md):
 - Every estimate carries its evidence (`evidence` strings in layout.json and
   config.json). Object sizes, masses, friction, poses, camera extrinsics and
   servo settings are estimates from one recording, not measurements. Say so.
-- Accepted twins, scenes and recordings are read-only: `tasks/pencil_box`,
-  `tasks/rings`, `tasks/mahjong`, `tasks/synthetic`, `scenes/`,
-  `digital_twin/skills/`, `data/recordings/`, `runs/` (runs are evidence; never
-  delete or edit them). Build only inside the output folder you are given.
-- Do not commit, push, or otherwise change git history. Do not use the network.
-- Edits to the Python package are allowed only when a new builder or an
-  additive, backward-compatible builder option is genuinely needed; keep the
-  shipped tasks reproducible (`python -m pytest tests/builder` must still pass).
+- Keep existing twins, recordings, reference scenes, source code and tests
+  intact. Preserve earlier runs. The replay command creates its own run folder.
+- Put task-specific code in `<output>/builder.py` with absolute imports from
+  `digital_twin`. Keep temporary helpers and inspection output in
+  `<output>/build/work/`. Use the supplied output folder for the new twin.
+- Do not commit, push, change git history or use the network.
 
 ## Environment
 
 - Working directory: the `digital-twin` component root. `python` is the
   project virtual environment; `MUJOCO_GL=egl` is set (headless rendering).
-- A full replay takes one to a few minutes of physics (about 1 min for a 60 s
-  recording: input snapshot and video transcoding, then physics and rendering),
-  and the first `replay` of a twin then segments the whole real video (about
-  3 min for 60 s) and scores it (another 2-3 min); later replays only score.
+- A 60 s recording takes roughly a minute of physics on a desktop. Allow additional
+  time for input copying, video transcoding and the Cycles movie at the configured
+  replay frame rate. The first `replay` segments the real video and scores it.
+  Later replays reuse the masks.
   Run every `replay` in the foreground with a Bash timeout of at least 30
   minutes (`timeout: 1800000`; up to 60 min is allowed here). Never kill a
   replay to save time.
-- Images: open PNG files with the Read tool to look at frames, contact sheets,
-  blends and comparison panels. Looking is how you review; do it often.
+- Open PNG frames, contact sheets, blends and comparison panels with your
+  image viewer. Review the actual images before changing the scene.
 - Shell access is limited to the usual command families (`python`, `uv run`,
   file listing and reading, `mkdir`/`cp`/`mv`/`rm`, `git status`/`diff`/`log`,
   `ffmpeg`). Anything else is denied automatically and nobody can approve it;
@@ -87,16 +95,34 @@ Builders (`python -m digital_twin.builders.<name> --help`) turn a recording plus
 explicit evidence into a task folder: `station.xml`, `config.json`,
 `layout.json`, `scene_evidence.json`, copied assets and calibration.
 
-## Twin catalog
+## Starting a scene
 
-| Family / recording task | Accepted template | Builder for a new recording | Objects (tracked bodies) |
-| --- | --- | --- | --- |
-| Rings: `insert_circle_*`, `push_circle`, `take_circle` | `tasks/rings/insert_green` (accepted ring twin; peg stand, four rings) | `ring_replay --template tasks/rings/insert_green` with a layout: `target_body`, `objects` {`purple_ring`, `blue_ring`, `green_ring`, `orange_ring`, `peg_stand`: position (+ quaternion)}, `evidence`, optional `base_registration` {`left`/`right`: `translation` [m] relative to the template base + `evidence`}. | rings + `peg_stand` |
-| Pencil box: `assemble_pen` (open tray, place Pencil Pro, close) | `tasks/pencil_box/assemble_pen` | Same-task recording: `pencil_replay --template tasks/pencil_box/assemble_pen` (copies the accepted scene). Its layout holds `objects` {`apple_pencil`, `pencil_sleeve`, `pencil_tray`: position + quaternion}, a required `task_evidence`, `evidence`, `keyframe_times_s` and optionally `packaging_revision`; it REFUSES `base_registration` (the template's registration is kept), so copy only the `objects` block from the accepted layout. Geometry changes (box/tray dimensions, masses, wall thickness): `pencil_box --template tasks/rings/take` with the accepted layout's `base_registration` and an optional `packaging` block (see below). | `apple_pencil`, `pencil_sleeve`, `pencil_tray` |
-| Pencil box: `reinsert_pen` (regrasp and reseat the pencil) | `tasks/pencil_box/reinsert_pen` | `pencil_replay --template tasks/pencil_box/assemble_pen` | same |
-| Pencil box: `reinsert_box` (push a detached tray into its sleeve) | `tasks/pencil_box/reinsert_box` | `box_replay --template tasks/pencil_box/reinsert_pen` (layout additionally needs `box_fit`: `outer_width_increase_m`, `entrance_bevel_m`, `gripper_friction`, `evidence`; the template already carries the accepted `packaging_revision`, record that with `inherited_packaging_revision` as `tasks/pencil_box/reinsert_box/layout.json` does) | same |
-| Mahjong: `mahjong_draw`, `mahjong_discard` | `tasks/mahjong/draw`, `tasks/mahjong/discard` (legacy YAM station) | `mahjong draw|discard` is tied to the two paper recordings; a new mahjong recording needs a new builder modelled on `builders/mahjong.py`. | tiles |
-| Anything else | none | Write a new builder under `digital_twin/builders/` modelled on the closest existing one (template copy + explicit object models + layout evidence). | task objects |
+Use the assigned recording. The reference models in `scenes/` can be opened
+directly in MuJoCo. They are examples of geometry and contact settings.
+A new checkout has no generated task folders and needs no previous recording.
+
+- **YAM Ultra with Linear 4310.** Inspect the recording's metadata. For
+  compatible hardware, start a station from this episode using
+  `python -m digital_twin.builders.rings --episode <episode> --output <output>/build/work/station --reconstruction scenes/rings/reconstruction.json`.
+  Check fit against the episode before reusing the reference camera transforms,
+  table, gripper parameters and base positions. Use measured calibration when available.
+- **Stack the Rings.** Use `rings` with a measured copy of the reconstruction
+  file and `--output <output>`. With a compatible local template, `ring_replay`
+  can reuse it with an updated layout.
+- **Pack the Pencil Box.** Adapt `scenes/pencil_box/layout.json` to the
+  first frames. Run `python -m digital_twin.builders.pencil_box --episode <episode> --layout <output>/layout.json --output <output>`.
+  It prepares the station and replaces the rings with the pencil, sleeve
+  and tray. Use `--template` for a fitted station. For a compatible pencil twin
+  supplied as a template, use `pencil_replay`.
+- **Draw or Discard a Tile.** On legacy YAM use
+  `python -m digital_twin.builders.mahjong draw --recording <episode> --output <output>`
+  or replace `draw` with `discard`. Verify tile identities, wall layout
+  and camera calibration against this episode.
+- **Other tasks.** Follow `digital_twin/builders/pencil_box.py` to reuse
+  compatible station hardware and remove template props. In your output's
+  `builder.py`, model the new objects, contacts, measured layout and evidence.
+  Check that no reference props, task labels or prior commands remain.
+  Save the exact rebuild command in the task report.
 
 Template builders refuse a recording whose hardware, controller settings or
 camera intrinsics differ from the template's (`check_same_hardware`). If that
@@ -111,16 +137,14 @@ tray 207 x 47 x 14 mm, 16 g). The pencil recess keeps its shape; the tray must s
 slide inside the sleeve, so keep tray width < sleeve width - 2 walls and tray
 height < sleeve height - 2 walls.
 
-`packaging_revision` for `pencil_replay` builds whose template is
-`tasks/pencil_box/assemble_pen`: `paper_fold_height_m` (10-30 mm),
+A `pencil_replay` layout may include a `packaging_revision` with
+`paper_fold_height_m` (10-30 mm),
 `sleeve_table_sliding_friction` (0.05-1.5), `evidence`, optional
 `paper_upright_bending` {`segments` 2-12, `stiffness`, `damping`}, optional
 `paper_surface_contact` {`time_constant_s` 2-20 ms, `solmix` 1-10000}. A
-template that already carries a revision (reinsert_pen, reinsert_box) cannot
-take another one.
+template that already carries a revision cannot take another one.
 
-Known world-frame facts of the YAM Ultra workstation twins (`tasks/rings/*`,
-`tasks/pencil_box/*`): the table top is at z = 0.746 m; the robot bases sit
+For the reference YAM Ultra station, the table top is at z = 0.746 m; the robot bases sit
 near x = 0 on either side of the table (read `left_base` / `right_base` `pos`
 from the template's `station.xml`; the pencil-box twins keep the left base at
 z = 0.750 m, some ring twins register it lower); x points away from the robots
@@ -137,19 +161,12 @@ for conventions and quaternions; confirm orientation with `preview` and
 1. Inspect. `inspect-recording` the new recording into `<output>/build/work/inspection`.
    Read `summary.json` and look at the four contact sheets. Write down the task
    phases with times (reach, grasp, lift, place, release, closing), which arm
-   does what, and the gripper close/open times from `summary.json`. If a
-   template exists, inspect the template's recording too (`replay.path` in the
-   template `config.json`, relative to the template folder; the canonical
-   location is `data/recordings/<task>/<episode-id>`) and compare first
-   frames: the workstation and cameras are the same, only object placement
-   differs.
-2. Choose the family, template and builder from the catalog. For a recording of
-   a known task on identical hardware, use the template builder: the accepted
-   scene already contains the object models, cameras and contact settings
-   that took several review rounds to get right. Start from the template's
-   `layout.json`.
-3. Estimate initial poses from the first frames. Use the template's poses as
-   the prior, build once with the builder, `preview`, then run
+   does what, and the gripper close/open times from `summary.json`.
+2. Choose a builder from the guidance above. If a template was supplied,
+   check the hardware, views and layout before reuse. Otherwise start from
+   the reference station and measure the initial layout from this episode.
+3. Estimate initial poses from the first frames. Use the reference poses as
+   a prior, build once with the builder, `preview`, then run
    `fit-layout --config <output>/config.json --write` and rebuild: the fit
    moves every object (and whatever touches it) to the real first frame by
    silhouette and prints the residual position and yaw errors. Use `locate`
@@ -210,13 +227,10 @@ for conventions and quaternions; confirm orientation with `preview` and
    oracle replay do not. Report the run with the best scorecard as
    `run_directory` and say which iteration it was.
 
-Builder commands (run from the component root), for example:
+For a compatible local template outside the output folder, use a command like
 
-```
-python -m digital_twin.builders.pencil_replay \
-    --episode data/recordings/assemble_pen/<episode-id> \
-    --template tasks/pencil_box/assemble_pen \
-    --output tasks/assemble_pen/<episode-id> --layout tasks/assemble_pen/<episode-id>/layout.json
+```bash
+python -m digital_twin.builders.pencil_replay --episode <episode> --template <template> --output <output> --layout <output>/layout.json
 ```
 
 Write the layout file first (`<output>/layout.json`); the builder validates it

@@ -11,6 +11,7 @@ reports success or failure; the monitor is served separately afterwards.
 
 from __future__ import annotations
 
+import os
 import sys
 import time
 from pathlib import Path
@@ -37,10 +38,31 @@ def round_entries(state):
     ]
 
 
-def run_headless(config_path, runs_dir=None, progress=None, api_key=None):
+def configure_video(config, *, renderer=None, blender=None, device=None):
+    """Apply the invoking workflow's video choices to a replay, leaving the file untouched."""
+    options = config.render.model_dump()
+    options["engine"] = renderer or os.getenv("RECOVA_RENDERER") or config.render.engine
+    if options["engine"] == "blender":
+        options["engine"] = "cycles"
+    options["blender"] = str(blender) if blender else config.render.blender
+    options["device"] = device or os.getenv("RECOVA_BLENDER_DEVICE") or config.render.device
+    config.render = type(config.render).model_validate(options)
+
+
+def run_headless(
+    config_path,
+    runs_dir=None,
+    progress=None,
+    api_key=None,
+    *,
+    renderer=None,
+    blender=None,
+    device=None,
+):
     """Create a run for `config_path`, run its initial rounds and return a summary dict."""
     config_path = Path(config_path).resolve()
     config = load_config(config_path)
+    configure_video(config, renderer=renderer, blender=blender, device=device)
     if runs_dir:
         config.output_dir = str(Path(runs_dir).expanduser().resolve())
     if config.execution_mode != "local_replay" and progress:

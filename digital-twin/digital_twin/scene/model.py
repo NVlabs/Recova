@@ -65,6 +65,10 @@ def bundle_model(source, destination):
         }
     assets = destination / "assets"
     assets.mkdir(exist_ok=True)
+    # Retain the model's attribution alongside its redistributed meshes.
+    notice = source.parent / "assets/i2rt_LICENSE"
+    if notice.is_file():
+        shutil.copy2(notice, assets / notice.name)
     for node in root.iter():
         if node.tag not in ASSET_TAGS:
             continue

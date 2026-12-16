@@ -1,12 +1,11 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Reuse the accepted pencil-box workstation for another recording (reinsert pen).
+"""Reuse the accepted pencil-box workstation for another pencil recording.
 
     python -m digital_twin.builders.pencil_replay \
-        --episode data/recordings/reinsert_pen/<episode-id> \
-        --template tasks/pencil_box/assemble_pen \
-        --output tasks/pencil_box/reinsert_pen --layout tasks/pencil_box/reinsert_pen/layout.json
+        --episode "$EPISODE" --template "$TEMPLATE" \
+        --output "$TWIN" --layout "$LAYOUT"
 
 Only the free objects' initial poses change, plus an optional packaging
 revision (paper-fold height and bending, paper contact, sleeve/table friction)

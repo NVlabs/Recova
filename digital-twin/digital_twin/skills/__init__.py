@@ -13,9 +13,7 @@ skills recover.
     rings       Stack the Rings       scenes/rings
     mahjong     Draw / Discard a Tile scenes/mahjong_draw, scenes/mahjong_discard
 
-`SKILLS` lists the 24 skills of the paper plus one extra pencil-box skill
-(relay_pen) that is not in the paper. Run and render evaluations with
-`python -m digital_twin.skills.evaluate` and `python -m digital_twin.skills.render`.
+Run evaluations with `python -m digital_twin.skills.evaluate` and `python -m digital_twin.skills.render`.
 """
 
 from __future__ import annotations
@@ -41,7 +39,7 @@ def scene_model(name):
 class Skill:
     family: str  # pencil_box, rings, mahjong_draw or mahjong_discard
     code: str  # identifier used in events and result.json
-    paper_name: str | None  # name in the paper's App. D; None if not in the paper
+    paper_name: str  # name in Appendix D
     entry: Callable  # the recovery function, recover_<code> in the family package
 
 
@@ -54,7 +52,6 @@ PAPER_NAMES = {
         ("clear_sleeve", "Withdraw a blocking sleeve"),
         ("relocate_tray", "Bring an unreachable tray in"),
         ("rock_tray", "Tilt the tray to free a jammed pencil"),
-        ("relay_pen", None),  # retrieve an unreachable pencil with the other arm
     ],
     "rings": [
         ("reacquire_ring", "Re-grasp a missed ring"),

@@ -38,14 +38,14 @@ from .phases import recording_phases, run_phases
 from .scene import compile_initial, projections, round_scene, video_frame_index
 from .sim import SimScene
 
-THRESHOLDS_FILE = Path(__file__).with_name("thresholds.json")
+THRESHOLDS_FILE = TWIN_ROOT / "data/calibration/thresholds.json"
 MOTION_THRESHOLD_M = 0.005
 MAX_LAG_S = 2.0
 SITES = {"left": "left_grasp_site", "right": "right_grasp_site"}
 
 
 def thresholds(twin_folder=None):
-    """Thresholds: the twin's own file, else the calibrated package file, else the defaults."""
+    """Load defaults, then apply local calibration and any twin-specific overrides."""
     values = dict(DEFAULT_THRESHOLDS)
     for path in [THRESHOLDS_FILE] + (
         [Path(twin_folder) / "build" / "alignment" / "thresholds.json"] if twin_folder else []

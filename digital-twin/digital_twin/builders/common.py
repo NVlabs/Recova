@@ -113,6 +113,10 @@ def check_same_hardware(template_metadata, metadata, episode):
 
 
 def check_separate(template, output):
+    template, output = template.resolve(), output.resolve()
+    # A fresh build can stage its own station separately from the final assets.
+    if template.is_relative_to(output / "build/work"):
+        return
     if output == template or template in output.parents or output in template.parents:
         raise ValueError("The new task folder must be separate from its template")
 

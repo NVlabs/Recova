@@ -122,11 +122,17 @@ class _ContactLog:
                 seen_pairs.add(key)
 
 
-def replay(model, config, inspection, inputs, observations, output):
+def replay(model, config, inspection, inputs, observations, output, *, render_rgb=True):
     """Replay the saved trajectory into `output`; return the replay result dictionary.
 
     Writes replay.mp4, frames/, states.npz (video-frame states), trajectory.npz,
     replay_config.json, grasp diagnostics and replay_result.json.
+
+    Cycles renders replay.mp4 from the saved frame states. The keyframes used
+    for numeric calibration keep the original MuJoCo appearance.
+    With render_rgb=False skip the RGB renderer and video writer. Instead save
+    event_states.npz at every original event for offline renderers. This leaves
+    the physics timing, regular state samples and all diagnostics unchanged.
     """
     output = Path(output)
     times, controls = load_trajectory(inputs, inspection["trajectory_hash"])
@@ -148,25 +154,32 @@ def replay(model, config, inspection, inputs, observations, output):
     )
     events = sorted(set(times.tolist() + frame_times + evidence_times))
     frame_set, evidence_set = set(frame_times), set(evidence_times)
-    (output / "frames").mkdir(exist_ok=True)
+    output.mkdir(exist_ok=True)
 
     qpos_frames, qvel_frames, samples, keyframes = [], [], [], []
     base_dt = config.scene.timestep_s
     peak_speed, steps = 0.0, 0
     contacts = _ContactLog(model, config.scene.tracked_bodies)
-    writer = imageio.get_writer(
-        str(output / "replay.mp4"),
-        fps=config.render.fps,
-        codec="libx264",
-        pixelformat="yuv420p",
-        macro_block_size=2,
-        ffmpeg_params=["-threads", "1"],
-        quality=7,
-    )
+    writer = None
     renderer = None
+    event_positions = None if render_rgb else np.empty((len(events), model.nq))
     try:
-        renderer = mujoco.Renderer(model, height=config.render.height, width=config.render.width)
-        for target in events:
+        if render_rgb:
+            (output / "frames").mkdir(exist_ok=True)
+            if config.render.engine == "mujoco":
+                writer = imageio.get_writer(
+                    str(output / "replay.mp4"),
+                    fps=config.render.fps,
+                    codec="libx264",
+                    pixelformat="yuv420p",
+                    macro_block_size=2,
+                    ffmpeg_params=["-threads", "1"],
+                    quality=7,
+                )
+            renderer = mujoco.Renderer(
+                model, height=config.render.height, width=config.render.width
+            )
+        for event_index, target in enumerate(events):
             while data.time < target - TIME_EPSILON:
                 data.ctrl[actuator_ids] = control_at(
                     times, controls, data.time, config.replay.interpolation
@@ -191,17 +204,22 @@ def replay(model, config, inspection, inputs, observations, output):
             mujoco.mj_forward(model, data)
             if target in action_indices:
                 diagnostics.capture(data, action_indices[target])
+            if event_positions is not None:
+                event_positions[event_index] = data.qpos
             if target in frame_set or target in evidence_set:
-                renderer.update_scene(data, camera=camera_for(model, config.render))
-                frame = renderer.render().copy()
+                if renderer is not None and (writer is not None or target in evidence_set):
+                    renderer.update_scene(data, camera=camera_for(model, config.render))
+                    frame = renderer.render().copy()
                 if target in frame_set:
-                    writer.append_data(frame)
+                    if writer is not None:
+                        writer.append_data(frame)
                     qpos_frames.append(data.qpos.copy())
                     qvel_frames.append(data.qvel.copy())
                 if target in evidence_set:
-                    name = f"frames/sim_{len(keyframes):03d}.png"
-                    Image.fromarray(frame).save(output / name)
-                    keyframes.append({"time_s": target, "image": name})
+                    if renderer is not None:
+                        name = f"frames/sim_{len(keyframes):03d}.png"
+                        Image.fromarray(frame).save(output / name)
+                        keyframes.append({"time_s": target, "image": name})
                     samples.append(
                         {
                             "time_s": target,
@@ -214,12 +232,11 @@ def replay(model, config, inspection, inputs, observations, output):
                             },
                         }
                     )
-        renderer.close()
-        renderer = None
     finally:
         if renderer is not None:
             renderer.close()
-        writer.close()
+        if writer is not None:
+            writer.close()
         model.opt.timestep = base_dt
 
     warnings = {
@@ -227,6 +244,10 @@ def replay(model, config, inspection, inputs, observations, output):
     }
     if warnings:
         raise RuntimeError(f"MuJoCo warnings invalidate this replay: {warnings}")
+    if event_positions is not None:
+        np.savez_compressed(
+            output / "event_states.npz", times=np.asarray(events), qpos=event_positions
+        )
     np.savez_compressed(
         output / "states.npz",
         times=np.asarray(frame_times),
@@ -236,6 +257,13 @@ def replay(model, config, inspection, inputs, observations, output):
         final_qvel=data.qvel.copy(),
     )
     shutil.copy2(Path(inputs) / "trajectory.npz", output / "trajectory.npz")
+    device = None
+    if render_rgb and config.render.engine == "cycles":
+        from ..gallery.render import replay_movie
+
+        device = replay_movie(
+            model, config.render, output, np.asarray(frame_times), np.asarray(qpos_frames)
+        )
     write_json(
         output / "replay_config.json",
         {
@@ -251,6 +279,10 @@ def replay(model, config, inspection, inputs, observations, output):
             "effective_initial_qpos": initial_qpos_for_profile(config, inspection),
             "no_hidden_settling": True,
             "action_hash": inspection["trajectory_hash"],
+            "render_rgb": render_rgb,
+            "video_engine": config.render.engine if render_rgb else None,
+            "video_device": device,
+            "evidence_engine": "mujoco" if render_rgb else None,
         },
     )
     grasp = diagnostics.save(output)

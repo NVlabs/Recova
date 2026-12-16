@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Pack the Pencil Box: task policy and seven recovery skills (scene: scenes/pencil_box)."""
+"""Pack the Pencil Box: task policy and recovery skills (scene: scenes/pencil_box)."""
 
 from .episodes import recovery_attempts, run_scenario, run_task_policy, scenario_layout
 from .recoveries import (
@@ -9,7 +9,6 @@ from .recoveries import (
     recover_funnel_rim,
     recover_grasp_rebalance,
     recover_reacquire_pickup,
-    recover_relay_pen,
     recover_relocate_tray,
     recover_rock_tray,
 )
@@ -24,7 +23,6 @@ __all__ = [
     "recover_funnel_rim",
     "recover_grasp_rebalance",
     "recover_reacquire_pickup",
-    "recover_relay_pen",
     "recover_relocate_tray",
     "recover_rock_tray",
     "recovery_attempts",

@@ -1,0 +1,22 @@
+# Local environments and credentials
+/.venv*/
+.env
+.env.*
+!.env.example
+/.pytest_cache/
+/.ruff_cache/
+/__pycache__/
+
+# Downloads and output directories for runs launched from the repository root
+/.cache/huggingface/
+/raw_data/
+/data/recordings/
+/data/calibration/
+/data/failrecover/
+/data/tasks/
+/tasks/
+/runs/
+/results/
+/output/
+/outputs/
+

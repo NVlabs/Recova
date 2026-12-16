@@ -1,12 +1,11 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Reuse the accepted ring workstation for another recording (push / take).
+"""Reuse the accepted ring workstation for another ring recording.
 
     python -m digital_twin.builders.ring_replay \
-        --episode data/recordings/push_circle/<episode-id> \
-        --template tasks/rings/insert_green \
-        --output tasks/rings/push --layout tasks/rings/push/layout.json
+        --episode "$EPISODE" --template "$TEMPLATE" \
+        --output "$TWIN" --layout "$LAYOUT"
 
 Only the free objects' initial poses (and an optional, evidence-backed robot
 base registration) change. Cameras, meshes, materials, dimensions, contacts
