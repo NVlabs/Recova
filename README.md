@@ -5,14 +5,13 @@ SPDX-License-Identifier: Apache-2.0
 
 <div align="center">
 
-# Recova
+# Recova: Agent-Guided Failure Recovery for Autonomous Robotic Manipulation
 
-**Agent-Guided Failure Recovery for Autonomous Robotic Manipulation**
+[![Website](https://img.shields.io/badge/Website-recova--bot.github.io-4b8bbe?style=for-the-badge&labelColor=555555)](https://recova-bot.github.io/)
+[![arXiv](https://img.shields.io/badge/arXiv-2610.01178-b31b1b?style=for-the-badge&labelColor=555555)](https://arxiv.org/abs/2610.01178)
+[![Video](https://img.shields.io/badge/Video-teaser-0a9396?style=for-the-badge&labelColor=555555)](https://recova-bot.github.io/assets/media/teaser/recova-agent-teaser.mp4)
 
-[Project](https://recova-bot.github.io/) · [Paper](https://arxiv.org/abs/2610.01178) · [Video](https://recova-bot.github.io/assets/media/teaser/recova-agent-teaser.mp4)
-
-<img src="assets/recova_teaser.png" alt="Recova uses a digital twin to develop recoveries, then collects demonstrations on robot stations." width="900">
-
+<img src="assets/recova_teaser.png" alt="Overview of Recova: a coding agent builds a digital twin and develops recovery skills in it, four real-robot stations run parallel automated DAgger data collection, and the learned recovery skills run on real robots">
 </div>
 
 ## 💡 Introduction
@@ -21,7 +20,7 @@ Recova helps robots recover through an agent-guided loop between simulation and 
 
 **[Build a twin](digital-twin/README.md)** · **[Run a paper task](digital-twin/docs/skills.md)** · **[Use the rollout harness](harness/README.md)**
 
-## Try a recovery
+## 🚀 Try a recovery
 
 Start at the repository root with [uv](https://docs.astral.sh/uv/) and
 [Git LFS](https://git-lfs.com/). This example uses a bundled scene and runs
@@ -42,7 +41,7 @@ uv sync --locked
 The pencil catches on the tray. The robot tilts the tray to free it. The
 evaluator compares the simulated motion and commands with the reference run.
 
-## Paper tasks
+## 📋 Paper tasks
 
 | Task | 3D scene | Task policy | Recovery skills |
 | --- | --- | --- | --- |
@@ -51,7 +50,7 @@ evaluator compares the simulated motion and commands with the reference run.
 | Draw a Tile | [Model](digital-twin/scenes/mahjong_draw/model.xml) | [Policy](digital-twin/digital_twin/skills/mahjong/task.py) | [Recoveries](digital-twin/digital_twin/skills/mahjong/recoveries.py) |
 | Discard a Tile | [Model](digital-twin/scenes/mahjong_discard/model.xml) | [Policy](digital-twin/digital_twin/skills/mahjong/task.py) | [Recoveries](digital-twin/digital_twin/skills/mahjong/recoveries.py) |
 
-## Using your own demonstration
+## 🤖 Using your own demonstration
 
 The [digital twin workflow](digital-twin/README.md#build-and-watch) runs
 MuJoCo physics, renders videos with Blender Cycles and updates a local gallery
@@ -63,7 +62,7 @@ intervene and record demonstrations. It includes a simulated station and a
 
 See the [project notice](NOTICE) for copyright and third-party attribution.
 
-## License and contributions
+## ⚖️ License and contributions
 
 The original Recova source code is licensed under the [Apache License 2.0](LICENSE).
 Separately identified third-party software and assets retain their original
