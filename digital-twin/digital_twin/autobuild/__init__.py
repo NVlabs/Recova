@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Automated twin builds: a Claude Code session builds, reviews and revises a twin.
+"""A coding agent builds, reviews and revises a twin.
 
 The paper twins were built interactively: a coding agent wrote the builders,
 replayed each revision once and a human reviewed the monitor. This package
@@ -14,7 +14,7 @@ turns that loop into commands:
 
 `python -m digital_twin.autobuild --help` lists the underlying subcommands,
 including the helpers the agent itself uses (inspect-recording, preview,
-replay, compare, review). See README.md.
+replay, compare, review). See docs/building.md.
 """
 
 from __future__ import annotations

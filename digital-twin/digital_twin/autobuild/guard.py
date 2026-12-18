@@ -14,8 +14,7 @@ Three layers keep an unattended session inside its lane:
    redirections and unexpanded globs); compound commands, control flow, `cd`
    and command or process substitution are refused outright. Recordings,
    runs, scenes, skills, the other task folders and the harness code are
-   read-only; a building session may write its output folder, the rest of
-   the component and /tmp.
+   read-only. Build scripts and work files belong in the session output.
 3. `inventory` / `inventory_changes`: sizes and modification times of the
    protected files that existed before a session, compared afterwards, catch
    whatever the first two layers cannot see (for example a Python script
@@ -113,24 +112,14 @@ DURATION = re.compile(r"^\d+(\.\d+)?[smhd]?$")
 REDIRECTION = re.compile(r"^(\d*)(>>?|&>>?|>\|)(.*)$")
 PUNCTUATION = ";&|()"
 
-# The harness and the simulation core are read-only for the session; builders,
-# tests and docs stay writable for building sessions (new builders and
-# additive options are allowed).
+# Episode-specific code and work files belong in the task's output folder.
 HARNESS_PATHS = (
-    "digital_twin/autobuild",
-    "digital_twin/analysis",
-    "digital_twin/monitor",
-    "digital_twin/replay",
-    "digital_twin/scene",
-    "digital_twin/skills",
-    "digital_twin/__init__.py",
-    "digital_twin/__main__.py",
-    "digital_twin/agent.py",
-    "digital_twin/config.py",
-    "digital_twin/media.py",
-    "digital_twin/runner.py",
-    "digital_twin/storage.py",
+    "digital_twin",
+    "tests",
+    "docs",
     "build_digital_twin.sh",
+    "run_digital_twin.sh",
+    "recover_digital_twin.sh",
     "serve_digital_twin.sh",
     "pyproject.toml",
     "uv.lock",
@@ -602,6 +591,7 @@ class Guard:
     def path_violation(self, raw_path, verb="write to"):
         if not raw_path:
             return None
+        raw_path = os.fspath(raw_path)
         expanded = raw_path.replace("${HOME}", "~").replace("$HOME", "~")
         if any(c in expanded for c in EXPANSION_CHARACTERS):
             return (

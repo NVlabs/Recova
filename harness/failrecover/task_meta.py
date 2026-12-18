@@ -27,6 +27,7 @@ import threading
 from pathlib import Path
 
 LABELS = ("success", "recover", "expand")
+DEFAULT_META_DIR = Path("data/tasks")
 
 
 def valid_task_name(name: str) -> bool:

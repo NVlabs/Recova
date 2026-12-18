@@ -13,7 +13,7 @@
 Helpers used by the agent sessions (and useful by hand): inspect-recording,
 preview, locate, replay, compare, review, status, and the alignment tools
 ground, score, curve, fit-layout, divergence, window, search, oracle-replay,
-calibrate-thresholds (README.md, "Sim-vs-real alignment"). `run` dispatches
+calibrate-thresholds (docs/building.md, "Sim-vs-real alignment"). `run` dispatches
 on the flags given, which is what build_digital_twin.sh calls.
 """
 
@@ -44,7 +44,7 @@ USER_ERRORS = (FileNotFoundError, FileExistsError, ValueError, RuntimeError, Not
 
 def _session_arguments(parser):
     parser.add_argument(
-        "--model", default=DEFAULT_MODEL, help=f"Claude model id or alias (default {DEFAULT_MODEL})"
+        "--model", default=DEFAULT_MODEL, help=f"Model id or alias (Claude default {DEFAULT_MODEL})"
     )
     parser.add_argument(
         "--effort",
@@ -127,7 +127,7 @@ def make_parser():
     commands = parser.add_subparsers(dest="command", required=True)
 
     build = _subparser(
-        commands, "build", help="build a new twin from a recording with a Claude session"
+        commands, "build", help="build a twin from a recording with the selected coding agent"
     )
     build.add_argument("--recording", required=True, help="raw YAM episode folder")
     build.add_argument(
@@ -266,6 +266,9 @@ def make_parser():
     replay.add_argument(
         "--runs", default=None, help="where to write the run (default: the config's output_dir)"
     )
+    replay.add_argument("--renderer", choices=("cycles", "blender", "mujoco"))
+    replay.add_argument("--blender")
+    replay.add_argument("--device", choices=("auto", "gpu", "cpu"))
     replay.set_defaults(func="replay")
 
     compare = _subparser(
@@ -415,7 +418,7 @@ def make_parser():
         help="measure the scorecard on accepted twins and write the thresholds file",
     )
     calibrate.add_argument(
-        "twins", nargs="*", help="accepted twin folders (default: shipped twins with recordings)"
+        "twins", nargs="*", help="accepted twin folders (default: locally accepted builds)"
     )
     calibrate.add_argument(
         "--replay", action="store_true", help="replay twins that have no finished run"
@@ -522,7 +525,14 @@ def _execute(args, parser):
     if args.func == "replay":
         from .headless import run_headless, stderr_progress
 
-        result = run_headless(args.config, runs_dir=args.runs, progress=stderr_progress)
+        result = run_headless(
+            args.config,
+            runs_dir=args.runs,
+            progress=stderr_progress,
+            renderer=args.renderer,
+            blender=args.blender,
+            device=args.device,
+        )
         if result["completed"]:
             _score_run_hook(result["run_directory"], args.config)
         print(json.dumps(result))
@@ -567,8 +577,18 @@ def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     parser = make_parser()
     try:
-        if argv and argv[0] == "run":
-            argv = dispatch(argv[1:])
+        if argv and argv[0] in ("run", "build", "improve", "rerun"):
+            from ..workflow.cli import main as workflow
+
+            kind, flags = argv[0], argv[1:]
+            if kind == "run" and ({"--status", "--curve"} & set(flags)):
+                argv = dispatch(flags)
+            else:
+                if kind == "rerun":
+                    flags.append("--rerun")
+                if "--rerun" in flags or kind != "run":
+                    flags.append("--build-only")
+                return workflow(flags)
         args = parser.parse_args(argv)
         return _execute(args, parser)
     except USER_ERRORS as error:

@@ -10,6 +10,23 @@ licenses; the project-wide Apache-2.0 license does not replace them. Full
 license texts and copy coverage are in
 [`third_party_asset.LICENSE`](../third_party_asset.LICENSE).
 
+## Shared asset locations
+
+The reference scenes now load one shared copy of each mesh and texture.
+The original inventory, provenance records and third-party notices below
+retain the original source and copy paths. Use this table to locate the
+same assets in this checkout.
+
+| Original asset | Current location |
+| --- | --- |
+| Ultra arm and Linear 4310 gripper | [YAM Ultra](digital_twin/scene/assets/i2rt_yam_ultra/), [Linear 4310](digital_twin/scene/assets/i2rt_linear_4310/) and [collision meshes](digital_twin/scene/assets/linear4310_collision/) |
+| D405 camera | [Wrist camera](digital_twin/scene/assets/wrist_d405/) |
+| Legacy YAM station, arm and station frame | [Station model](digital_twin/scene/assets/legacy_yam/station.xml) and [meshes](digital_twin/scene/assets/legacy_yam/assets/) |
+| Mahjong tile meshes and face art | [Tiles](digital_twin/scene/assets/mahjong_tiles/) |
+| Worktop | [Texture](digital_twin/scene/assets/worktop/table_wood.png) |
+
+## Original asset inventory
+
 | Asset | Where | Source | License |
 | --- | --- | --- | --- |
 | YAM Ultra arm (MJCF `yam_ultra.xml`, `ultra_base.stl`, `link1-5.stl`, `linear_4310_mount.yml`) | `digital_twin/scene/assets/i2rt_yam_ultra/`; copies in `tasks/{rings,pencil_box}/*/assets/` and `scenes/{rings,pencil_box}/assets/` | [i2rt-robotics/i2rt](https://github.com/i2rt-robotics/i2rt) `i2rt/robot_models/arm/yam_ultra` at `a9892e62`, the revision named in the recordings | MIT (`LICENSE` included) |

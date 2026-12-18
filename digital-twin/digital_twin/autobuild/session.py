@@ -18,7 +18,6 @@ import json
 import os
 import sys
 import time
-from dataclasses import dataclass, field
 from pathlib import Path
 
 from claude_agent_sdk import (
@@ -40,14 +39,8 @@ from claude_agent_sdk import (
 
 from ..storage import now
 from . import TWIN_ROOT
-from .defaults import (
-    DEFAULT_EFFORT,
-    DEFAULT_MAX_BUDGET_USD,
-    DEFAULT_MAX_TURNS,
-    DEFAULT_MODEL,
-    DEFAULT_PERMISSION_MODE,
-)
 from .guard import ALLOWED_TOOLS, DISALLOWED_TOOLS, Guard
+from .providers import SessionResult, SessionSettings
 
 TRANSCRIPT_TEXT_LIMIT = 40_000
 MAX_MESSAGE_BYTES = 64 * 1024 * 1024  # one CLI JSON message (a tool result with an image)
@@ -56,39 +49,6 @@ BASH_TIMEOUT_MS = str(60 * 60 * 1000)
 WRITE_TOOLS = "Write|Edit|MultiEdit|NotebookEdit"
 
 __all__ = ["Guard", "SessionResult", "SessionSettings", "run_session", "session_exists"]
-
-
-@dataclass
-class SessionSettings:
-    model: str = DEFAULT_MODEL
-    effort: str = DEFAULT_EFFORT
-    max_turns: int = DEFAULT_MAX_TURNS
-    max_budget_usd: float | None = DEFAULT_MAX_BUDGET_USD
-    fallback_model: str | None = None
-    resume: str | None = None
-    permission_mode: str = DEFAULT_PERMISSION_MODE
-
-    def as_dict(self):
-        return dataclasses.asdict(self)
-
-
-@dataclass
-class SessionResult:
-    session_id: str | None = None
-    subtype: str | None = None
-    is_error: bool = True
-    num_turns: int = 0
-    total_cost_usd: float | None = None
-    duration_s: float = 0.0
-    result_text: str | None = None
-    structured_output: dict | None = None
-    errors: list = field(default_factory=list)
-    permission_denials: list = field(default_factory=list)
-    model_usage: dict | None = None
-    failure: str | None = None
-
-    def as_dict(self):
-        return dataclasses.asdict(self)
 
 
 def _deny(reason):
@@ -283,6 +243,7 @@ def build_options(settings, playbook_text, add_dirs, hooks, output_schema):
         "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
         "PYTHONDONTWRITEBYTECODE": "1",  # no bytecode caches inside protected folders
     }
+    env.update(settings.video_env())
     if venv_bin.is_dir():
         env["PATH"] = f"{venv_bin}:{os.environ.get('PATH', '')}"
         env["VIRTUAL_ENV"] = str(venv_bin.parent)

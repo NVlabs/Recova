@@ -57,10 +57,10 @@ from .bag import SessionBag
 from .robot import load_backend
 from .session import FailRecoverSession
 from .stack import StackError, build_stack
-from .task_meta import LABELS, valid_task_name
+from .task_meta import DEFAULT_META_DIR, LABELS, valid_task_name
 from .web import server as web_server
 
-DEFAULT_META_DIR = Path(__file__).resolve().parents[1] / "tasks"
+TASK_TEMPLATES = Path(__file__).with_name("tasks")
 
 # --open-browser: (executable, flags) in order of preference. Each gets its own
 # profile directory so a NEW browser process starts: a URL handed to an
@@ -155,7 +155,7 @@ def parse_args(argv=None):
         "handed to a human demonstration (expand)",
     )
     ap.add_argument(
-        "--meta-dir", type=Path, default=DEFAULT_META_DIR, help="per-task meta JSON files"
+        "--meta-dir", type=Path, help="writable task metadata directory (default: data/tasks)"
     )
     ap.add_argument(
         "--resume",
@@ -388,6 +388,19 @@ def parse_robot_options(pairs) -> dict:
     return options
 
 
+def default_task_dir() -> Path:
+    """Start with the bundled tasks. Keep learned skills and session history local."""
+    directory = DEFAULT_META_DIR
+    directory.mkdir(parents=True, exist_ok=True)
+    for template in TASK_TEMPLATES.glob("*.json"):
+        try:
+            with (directory / template.name).open("xb") as dest:
+                dest.write(template.read_bytes())
+        except FileExistsError:
+            continue
+    return directory
+
+
 def main(argv=None):
     ap, args = parse_args(argv)
 
@@ -409,6 +422,9 @@ def main(argv=None):
 
     if args.tile_goal < 1:
         ap.error(f"--tile-goal must be >= 1, got {args.tile_goal}")
+
+    if args.meta_dir is None:
+        args.meta_dir = default_task_dir()
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
 

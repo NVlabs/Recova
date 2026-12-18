@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 """Real-side object masks: storage, prompts derived from the simulation, sanity checks
-and the segmentation backends (SAM 2 through `transformers`, or a synthetic one for tests)."""
+and the SAM 2 segmentation backend through `transformers`."""
 
 from __future__ import annotations
 
@@ -208,24 +208,6 @@ class Segmenter:
 
     def track(self, frames, prompts, progress=None):  # pragma: no cover - interface
         raise NotImplementedError
-
-
-class SyntheticSegmenter(Segmenter):
-    """Returns masks from a callable `provider(frame_index, object) -> mask` (tests, replays)."""
-
-    name = "synthetic"
-
-    def __init__(self, provider):
-        self.provider = provider
-
-    def segment(self, image, prompts, frame_index=0):
-        return {name: self.provider(frame_index, name) for name in prompts}
-
-    def track(self, frames, prompts, progress=None):
-        for index, _frame in enumerate(frames):
-            yield index, {name: self.provider(index, name) for name in prompts}
-            if progress and index % 200 == 0:
-                progress(f"frame {index}")
 
 
 def available_backend():

@@ -329,6 +329,10 @@ class Refinement(Strict):
 
 
 class Render(Strict):
+    # Delivery renderer. Sampling the physics clock and diagnostic images are independent.
+    engine: Literal["cycles", "mujoco"] = "cycles"
+    device: Literal["auto", "gpu", "cpu"] = "auto"
+    blender: str | None = Field(default=None, exclude=True)
     width: int = Field(default=640, ge=160, le=1920, multiple_of=2)
     height: int = Field(default=480, ge=120, le=1080, multiple_of=2)
     fps: int = Field(default=20, ge=1, le=60)

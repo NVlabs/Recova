@@ -4,20 +4,18 @@
 """Build the pencil-box packaging task on the accepted YAM Ultra workstation (no replay).
 
     python -m digital_twin.builders.pencil_box \
-        --episode data/recordings/assemble_pen/<episode-id> \
-        --template tasks/rings/take \
-        --output tasks/pencil_box/assemble_pen --layout tasks/pencil_box/assemble_pen/layout.json
+        --episode "$EPISODE" \
+        --output "$TWIN" --layout scenes/pencil_box/layout.json
 
 The ring task's objects are removed and three free bodies are added: an Apple
 Pencil Pro (manufacturer dimensions), a hollow cardboard sleeve and a tray
 with a rounded recess and a passive folding paper tab. Packaging dimensions,
 masses, friction and initial poses are estimates from the recording's RGB
-views; see the task's OBJECT_MODELS.md.
+views. See scenes/pencil_box/layout.json for the reference layout.
 
 A layout may carry an optional, evidence-backed `packaging` block that
 overrides the sleeve and tray outer dimensions and masses for a new recording
-(e.g. a different box). Without it the accepted dimensions are used, so the
-shipped task rebuilds unchanged.
+(e.g. a different box). Without it the reference dimensions are used.
 """
 
 from __future__ import annotations
@@ -33,8 +31,10 @@ import numpy as np
 from ..config import load_config
 from ..scene.mjcf import format_vector
 from ..storage import read_json, relative_path, sha256, write_json
+from . import rings
 from .common import (
     RUNS_DIR,
+    TWIN_ROOT,
     check_same_hardware,
     check_separate,
     check_timestamps,
@@ -372,6 +372,10 @@ def _assumptions(times, layout):
 
 def prepare(episode, template, output, layout, runs_dir=RUNS_DIR):
     """Write station.xml, config.json, layout.json and evidence for the packaging task."""
+    if template is None:
+        template = Path(output) / "build/work/station"
+        reconstruction = read_json(TWIN_ROOT / "scenes/rings/reconstruction.json")
+        rings.prepare(episode, template / "calibration", template, reconstruction, runs_dir)
     episode, template, output = (Path(p).absolute() for p in (episode, template, output))
     check_separate(template, output)
     config = read_json(template / "config.json")
@@ -417,7 +421,8 @@ def prepare(episode, template, output, layout, runs_dir=RUNS_DIR):
     )
     point_inputs_at_recording(config, episode, output, times)
     duration = float(times[-1] - times[0] + config["replay"]["last_hold_s"])
-    config["render"]["keyframe_fractions"] = [t / duration for t in REVIEW_TIMES_S + [duration]]
+    if duration > REVIEW_TIMES_S[-1]:
+        config["render"]["keyframe_fractions"] = [t / duration for t in REVIEW_TIMES_S] + [1]
     config["assumptions"] = _assumptions(times, layout)
 
     output.mkdir(parents=True, exist_ok=True)
@@ -452,7 +457,9 @@ def main():
     )
     parser.add_argument("--episode", required=True, type=Path, help="raw YAM Ultra episode folder")
     parser.add_argument(
-        "--template", type=Path, required=True, help="accepted workstation task folder"
+        "--template",
+        type=Path,
+        help="compatible workstation folder (default: build from this episode)",
     )
     parser.add_argument("--output", required=True, type=Path, help="task folder to write")
     parser.add_argument(

@@ -29,9 +29,10 @@ from urllib.parse import parse_qs, urlparse
 
 import cv2
 
+from ..task_meta import DEFAULT_META_DIR
+
 CAM_ORDER = ("top", "bottom", "left", "right")
 PLAYER_HTML = Path(__file__).with_name("player.html").read_text()
-DEFAULT_META_DIR = Path(__file__).resolve().parents[2] / "tasks"
 
 
 class BagReader:

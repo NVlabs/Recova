@@ -1,30 +1,26 @@
-# Python
+# Local Python environments, packaging and caches
+.venv/
 __pycache__/
-*.pyc
+*.py[cod]
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
-.venv/
+/build/
+/dist/
 
-# Replays, evaluations and their videos
+# Downloaded tools and original recordings
+/.tools/
+/data/recordings/
+/raw_data/
+
+# New twin folders include scenes, recovery trials, model sessions and video reports.
+/tasks/
+/data/calibration/
 runs/
+/results/
+/output/
+/outputs/
 
-# Source recordings: downloaded separately (see data/README.md)
-data/recordings/
-
-# Built by the mahjong builder from the recordings
-tasks/mahjong/*/base/
-tasks/mahjong/*/scene/
-
-# Compiled MuJoCo caches (tied to one MuJoCo version)
+# Machine-specific MuJoCo caches and diagnostics
 *.mjb
-
-# Agent build sessions: transcripts, inspection frames and previews (see README.md)
-tasks/**/build/work/
-
-# MuJoCo warning log written next to the process
 MUJOCO_LOG.TXT
-
-# Alignment images of agent builds (scorecards and the curve are kept; see README.md)
-tasks/**/build/alignment/*/divergence/
-tasks/**/build/alignment/*/windows/*.png

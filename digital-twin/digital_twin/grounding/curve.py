@@ -233,8 +233,8 @@ def report_section(twin_folder, thresholds=None, image=None):
         SECTION_START,
         "## Alignment curve (computed by the harness)",
         "",
-        "Sim-vs-real metrics recorded after every preview, fit and replay of this build "
-        "(README.md, Sim-vs-real alignment). The numbers come from the scorecard, not from the agent.",
+        "The scorecard measures alignment with the recording after each preview, fit and replay. "
+        "See `docs/building.md` for the alignment checks.",
         "",
         render_markdown(entries, thresholds).rstrip(),
         "",

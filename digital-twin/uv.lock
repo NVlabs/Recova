@@ -1723,6 +1723,7 @@ dependencies = [
     { name = "imageio", version = "2.38.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "imageio", version = "2.38.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "imageio-ffmpeg" },
+    { name = "jsonschema" },
     { name = "mujoco" },
     { name = "numpy" },
     { name = "pillow" },
@@ -1745,6 +1746,9 @@ grounding = [
     { name = "transformers", version = "5.20.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "transformers", version = "5.22.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
 ]
+hf = [
+    { name = "huggingface-hub" },
+]
 test = [
     { name = "pytest" },
 ]
@@ -1756,8 +1760,10 @@ requires-dist = [
     { name = "fastapi", specifier = ">=0.115,<1" },
     { name = "httpx", specifier = ">=0.27,<1" },
     { name = "huggingface-hub", marker = "extra == 'grounding'", specifier = ">=0.30" },
+    { name = "huggingface-hub", marker = "extra == 'hf'", specifier = ">=0.30" },
     { name = "imageio", specifier = ">=2.35,<3" },
     { name = "imageio-ffmpeg", specifier = ">=0.5,<1" },
+    { name = "jsonschema", specifier = ">=4.20,<5" },
     { name = "mujoco", specifier = "==3.13.0" },
     { name = "numpy", specifier = "==2.2.6" },
     { name = "pillow", specifier = ">=10,<13" },
@@ -1769,7 +1775,7 @@ requires-dist = [
     { name = "trimesh", marker = "extra == 'collision-assets'", specifier = "==5.1.0" },
     { name = "uvicorn", specifier = ">=0.30,<1" },
 ]
-provides-extras = ["test", "autobuild", "collision-assets", "grounding"]
+provides-extras = ["test", "hf", "autobuild", "collision-assets", "grounding"]
 
 [[package]]
 name = "referencing"

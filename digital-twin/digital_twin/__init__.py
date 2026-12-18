@@ -4,6 +4,8 @@
 """MuJoCo digital twins of recorded YAM demonstrations, and the skills developed in them.
 
 Subpackages:
+  workflow  one command and API for building, recovery and live reporting
+  gallery   Blender Cycles movies and the shared local HTML template
   scene     build and edit MJCF scenes, robot hardware profiles, rendering
   replay    inspect recordings and replay their controls faithfully
   analysis  compare replays with reference video, poses and diagnostics

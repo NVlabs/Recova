@@ -35,17 +35,13 @@ MOTION_SPEED_RAD_S = 0.05
 MAX_SHEET_FRAMES = 16
 THUMBNAIL = (320, 240)
 
-# The eight source recordings of the paper twins (data/README.md), by canonical name.
-KNOWN_RECORDINGS = {
-    "insert_circle_green/20260919T015403324436-d892565f": "tasks/rings/insert_green",
-    "push_circle/20260919T053152690821-5dcc2290": "tasks/rings/push",
-    "take_circle/20260919T054409872680-13c32842": "tasks/rings/take",
-    "assemble_pen/20260919T230634188063-068ea0e8": "tasks/pencil_box/assemble_pen",
-    "reinsert_pen/20260920T050746052644-6d5f32ed": "tasks/pencil_box/reinsert_pen",
-    "reinsert_box/20260920T055511029667-b1f16059": "tasks/pencil_box/reinsert_box",
-    "mahjong_draw/20260831T004152106739": "tasks/mahjong/draw",
-    "mahjong_discard/20260911T001515216149": "tasks/mahjong/discard",
-}
+# Optional links for the paper tasks. Scene evaluation works without recordings.
+KNOWN_RECORDINGS = (
+    "insert_circle_green/20260919T015403324436-d892565f",
+    "assemble_pen/20260919T230634188063-068ea0e8",
+    "mahjong_draw/20260831T004152106739",
+    "mahjong_discard/20260911T001515216149",
+)
 
 
 def video_path(episode, camera):
@@ -113,9 +109,8 @@ def canonical_name(episode):
 def link_into_data(episode, recordings_dir=RECORDINGS_DIR):
     """Make `episode` reachable as data/recordings/<task>/<episode-id>; return that path.
 
-    Task configurations store recording paths relative to their folder, and
-    the shipped twins expect the data/README.md layout. A recording that
-    already lives there is returned unchanged; otherwise a symlink is created.
+    Task configurations use relative paths. Reuse the original directory
+    when it already lives here, otherwise create a symlink.
     """
     episode = Path(episode).resolve()
     recordings_dir = Path(recordings_dir)

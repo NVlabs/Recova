@@ -6,7 +6,7 @@
     python -m digital_twin.builders.mahjong draw
     python -m digital_twin.builders.mahjong discard --recording <episode folder>
 
-Starts from the station's shared settings (tasks/mahjong/station/base_config.json),
+Starts from the shared legacy YAM station in scene/assets/legacy_yam,
 lays out the hand row, the wall stacks and (for discard) the opponents' tiles
 from the recording's RGB views, and starts the arms at the recorded joint
 state. The built scene then gets a contact revision (elliptic impratio 20,
@@ -39,8 +39,9 @@ from ..storage import relative_path, sha256, write_json
 from .common import RUNS_DIR, TWIN_ROOT, recording_video
 
 MAHJONG_TASKS = TWIN_ROOT / "tasks/mahjong"
-BASE_CONFIG = MAHJONG_TASKS / "station/base_config.json"
-TILES = MAHJONG_TASKS / "tiles"
+ASSETS = Path(__file__).resolve().parents[1] / "scene/assets"
+BASE_CONFIG = ASSETS / "legacy_yam/base_config.json"
+TILES = ASSETS / "mahjong_tiles"
 RECORDINGS = TWIN_ROOT / "data/recordings"
 
 TILE = np.array([0.0195, 0.015, 0.012])  # half-extents (m) of a 39 x 30 x 24 mm tile

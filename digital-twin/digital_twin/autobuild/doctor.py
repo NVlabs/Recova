@@ -95,7 +95,7 @@ def _check_ffmpeg():
 
 
 def _check_grounding():
-    """The optional segmentation backend behind the alignment metrics (README.md)."""
+    """The optional segmentation backend behind the alignment metrics (docs/building.md)."""
     try:
         import torch
         import transformers

@@ -23,10 +23,12 @@ dependencies = [
     "pillow>=10,<13",
     "imageio>=2.35,<3",
     "imageio-ffmpeg>=0.5,<1",
+    "jsonschema>=4.20,<5",
 ]
 
 [project.optional-dependencies]
 test = ["pytest>=8,<10"]
+hf = ["huggingface_hub>=0.30"]
 # Automated twin builds driven by a Claude Code session (build_digital_twin.sh)
 autobuild = ["claude-agent-sdk>=0.2.170,<1"]
 collision-assets = ["coacd==1.0.14", "trimesh==5.1.0"]
@@ -46,15 +48,25 @@ grounding = [
 digital-twin = "digital_twin.__main__:main"
 
 [tool.setuptools.packages.find]
-include = ["digital_twin*"]
+include = ["digital_twin*", "scenes"]
 
 [tool.setuptools.package-data]
+# Keep model paths relative to the same shared assets in a checkout or a wheel.
+scenes = [
+    "*/model.xml",
+    "*/layout.json",
+    "*/reconstruction.json",
+    "*/provenance.json",
+    "*/assets/i2rt_LICENSE",
+]
 digital_twin = [
     "scene/assets/*/*",
     "scene/assets/*/assets/*",
     "monitor/static/*",
     "skills/*.json",
     "autobuild/*.md",
+    "autorecover/*.md",
+    "gallery/*.html",
 ]
 
 [tool.pytest.ini_options]

@@ -34,7 +34,7 @@ REPORT_SCHEMA = {
         "status": {"type": "string", "enum": list(STATUSES)},
         "task_folder": {
             "type": "string",
-            "description": "Task folder relative to the component root, e.g. tasks/assemble_pen/<episode-id>",
+            "description": "Task folder relative to the component root, e.g. tasks/<task>/<episode-id>",
         },
         "config": {
             "type": "string",
@@ -46,7 +46,7 @@ REPORT_SCHEMA = {
         },
         "builder": {
             "type": "string",
-            "description": "Builder module used, e.g. pencil_replay, pencil_box, custom:<module>",
+            "description": "Builder module used, e.g. rings, pencil_box, or custom:builder.py in the output folder",
         },
         "template": {"type": ["string", "null"], "description": "Template task folder, or null"},
         "rounds": {
@@ -113,8 +113,10 @@ def build_prompt(recording, output, max_rounds, template=None, notes=None, summa
         "# Task: build a digital twin of one recording",
         "",
         f"- Recording: `{portable_path(recording)}` (absolute: {recording})",
-        f"- Output task folder (create it; build only here): `{relative_to_root(output)}`",
+        f"- Output task folder (the workflow owns build/gallery, build/workflow.json, "
+        f"and its lock files): `{relative_to_root(output)}`",
         f"- Work files (inspection frames, previews, scratch): `{relative_to_root(output / 'build' / 'work')}`",
+        f"- If needed, write a custom builder at `{relative_to_root(output / 'builder.py')}`. Leave the package and tests unchanged.",
         f"- Replay budget: at most {max_rounds} full replays. Preview iterations are free.",
     ]
     if template:

@@ -3,47 +3,27 @@ SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All 
 SPDX-License-Identifier: Apache-2.0
 -->
 
-# Source recordings
+# YAM recordings
 
-The twins are built from eight human teleoperation recordings. They are not
-stored in this repository. Place each episode folder at
-
-```
-data/recordings/<task>/<episode-id>/
-```
-
-with these names (the task configurations refer to them by relative path):
-
-| Folder | Used by |
-| --- | --- |
-| `insert_circle_green/20260919T015403324436-d892565f` | `tasks/rings/insert_green` |
-| `push_circle/20260919T053152690821-5dcc2290` | `tasks/rings/push` |
-| `take_circle/20260919T054409872680-13c32842` | `tasks/rings/take` |
-| `assemble_pen/20260919T230634188063-068ea0e8` | `tasks/pencil_box/assemble_pen` |
-| `reinsert_pen/20260920T050746052644-6d5f32ed` | `tasks/pencil_box/reinsert_pen` |
-| `reinsert_box/20260920T055511029667-b1f16059` | `tasks/pencil_box/reinsert_box` |
-| `mahjong_draw/20260831T004152106739` | `tasks/mahjong/draw` |
-| `mahjong_discard/20260911T001515216149` | `tasks/mahjong/discard` |
-
-The recovery skills and their evaluations do not need recordings; they run in
-the accepted scenes in `scenes/`.
+Pass one episode folder to `--recording`. The workflow links external
+recordings into `data/recordings/` and keeps the original files intact.
+Git ignores those links, the recordings and local calibration results.
 
 ## Episode format
 
-One folder per episode, with one sample per control step (about 30 Hz):
+Use a common length `T` for the following arrays and videos.
 
-| File | Content |
+| File | Contents |
 | --- | --- |
-| `action-left-pos.npy`, `action-right-pos.npy` | `T x 7` commanded targets: six joint angles (rad) and normalized gripper opening (0 closed, 1 open) |
-| `timestamp.npy` | `T` sample times (s) |
-| `left-joint_pos.npy`, `right-joint_pos.npy` | `T x 6` measured joint angles (rad) |
-| `left-gripper_pos.npy`, `right-gripper_pos.npy` | `T x 1` measured normalized opening |
-| `action-source.json` | `T` labels of who produced each action (`human`, `policy`, `hold`) |
-| `{top,bottom,left,right}_camera-images-rgb.mp4` | 640 x 480, one frame per sample |
-| `metadata.json` | task name and camera info; the YAM Ultra recordings also give the robot (`arm_type`, `gripper_type`, `i2rt_revision`, `robot_info` gains and limits), the gripper controller (`config.gripper`) and camera intrinsics (`camera_info.*.intrinsic_data`), which the ring and pencil-box builders read |
+| `timestamp.npy` | Strictly increasing sample times in seconds |
+| `action-{left,right}-pos.npy` | One `T × 7` array per arm with six joint targets in radians and a normalized gripper target |
+| `{left,right}-joint_pos.npy` | Measured joint angles, `T × 6` per arm |
+| `{left,right}-gripper_pos.npy` | Measured opening, `T × 1` per arm, from 0 closed to 1 open |
+| `{top,bottom,left,right}_camera-images-rgb.mp4` | One RGB frame per action sample for each view |
+| `metadata.json` | Task name and camera information. YAM Ultra also needs the hardware revision, gains, limits, gripper settings and camera intrinsics. |
+| `action-source.json` | Optional label per sample identifying the action source |
 
-Other files written by the recorder (`raw_gello.npy`, `steps.jsonl`, ...)
-are not read.
+For a manual link, use `data/recordings/<task>/<episode>`.
 
 ## Before publishing recordings
 

@@ -3,7 +3,7 @@
 
 """Measure the scorecard on accepted twins and derive thresholds from them.
 
-    python -m digital_twin.autobuild calibrate-thresholds [tasks/pencil_box/assemble_pen ...] [--replay]
+    python -m digital_twin.autobuild calibrate-thresholds [TWIN ...] [--replay]
 
 An accepted twin defines what "good enough" looks like for its family. Each
 twin's latest finished run (or a fresh replay with --replay) is scored against
@@ -24,21 +24,20 @@ from . import DEFAULT_THRESHOLDS
 from .hooks import ensure_masks
 from .scorecard import THRESHOLDS_FILE, dynamic_scorecard
 
-ACCEPTED = (
-    "pencil_box/assemble_pen",
-    "pencil_box/reinsert_pen",
-    "pencil_box/reinsert_box",
-    "rings/insert_green",
-    "rings/push",
-    "rings/take",
-)
 MARGIN = 1.25
 CALIBRATED_KEYS = ("static_position_mm", "phase_displacement_mm", "end_position_mm", "ee_mm")
 
 
+def _accepted_folders():
+    for config in sorted(TASKS_DIR.glob("*/*/config.json")):
+        twin = Twin(config.parent)
+        if (twin.report() or {}).get("status") == "accepted":
+            yield config.parent
+
+
 def calibrate_thresholds(twins=None, replay=False, output=None, progress=None):
     progress = progress or (lambda _m: None)
-    folders = [Path(t) for t in twins] if twins else [TASKS_DIR / name for name in ACCEPTED]
+    folders = [Path(t) for t in twins] if twins else _accepted_folders()
     measured = {}
     for folder in folders:
         twin = Twin(folder)
@@ -76,6 +75,10 @@ def calibrate_thresholds(twins=None, replay=False, output=None, progress=None):
             "ee_mm": primary.get("ee_rms_mm"),
             "flags": primary.get("flags"),
         }
+    if not any("run" in result for result in measured.values()):
+        raise ValueError(
+            "No accepted twin with a recording and a finished run. Supply a twin or use --replay."
+        )
     thresholds = dict(DEFAULT_THRESHOLDS)
     for key in CALIBRATED_KEYS:
         values = [m[key] for m in measured.values() if isinstance(m.get(key), (int, float))]

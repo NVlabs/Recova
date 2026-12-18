@@ -15,7 +15,7 @@ Two execution modes share the same inputs and artifacts:
   feedback submission runs one more round.
 
 Every run lives in ``<output_dir>/<run-id>/`` with immutable ``inputs/`` and one
-folder per round; see README.md for the layout.
+folder per round.
 """
 
 from __future__ import annotations

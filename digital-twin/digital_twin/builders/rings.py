@@ -4,9 +4,8 @@
 """Build the YAM Ultra ring-stacking workstation from one recording (no replay).
 
     python -m digital_twin.builders.rings \
-        --episode data/recordings/insert_circle_green/<episode-id> \
-        --output tasks/rings/insert_green \
-        --reconstruction tasks/rings/insert_green/reconstruction.json
+        --episode "$EPISODE" --output "$TWIN" \
+        --reconstruction scenes/rings/reconstruction.json
 
 The arm chain comes from the vendored i2rt YAM Ultra model at the revision
 named in the episode metadata; the recorded joint PD gains become the actuator
@@ -632,18 +631,18 @@ def prepare(episode, calibration, output, reconstruction=None, runs_dir=RUNS_DIR
     colors = ["purple", "blue", "orange", "green"]
     default_target = next((c + "_ring" for c in colors if c in task_name.lower()), "purple_ring")
     target = measured.get("target_ring", default_target)
-    top = np.array(
-        measured.get("top_T_world_optical", read_json(calibration / "cam3_cam_extrinsics_R.json"))
-    )
-    bottom = np.array(
-        measured.get(
-            "bottom_T_world_optical", read_json(calibration / "front_cam_extrinsics_R.json")
-        )
-    )
-    if not reconstruction:
-        # Stored extrinsics use the planner frame, 0.75 m below the station world.
-        top[2, 3] += 0.75
-        bottom[2, 3] += 0.75
+
+    def extrinsics(view, filename):
+        key = f"{view}_T_world_optical"
+        if key in measured:
+            return np.asarray(measured[key], dtype=float)
+        # The recorder's calibration uses a planner frame 0.75 m below the station.
+        transform = np.array(read_json(calibration / filename), dtype=float)
+        transform[2, 3] += 0.75
+        return transform
+
+    top = extrinsics("top", "cam3_cam_extrinsics_R.json")
+    bottom = extrinsics("bottom", "front_cam_extrinsics_R.json")
     height = measured.get("table_height_m", DEFAULT_TABLE_HEIGHT_M)
     root.find(".//geom[@name='worktop']").set("pos", format_vector([0.455, 0, height - 0.016]))
     for side in ["left", "right"]:

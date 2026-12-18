@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 """Pencil-box episodes: the task policy with its two inline recoveries, and the
-seeded failure scenarios that exercise the five other recovery skills.
+seeded failure scenarios that exercise the remaining recovery skills.
 
 Failures in the scenarios are induced on purpose (stale grasp targets, a
 sleeve left over the tray, objects placed out of reach). They are controlled
@@ -16,13 +16,11 @@ import numpy as np
 from ..core import TABLE_Z, MotionError
 from .recoveries import (
     grasp_quality,
-    pickup_reachable,
     placing_pose_reachable,
     recover_clear_sleeve,
     recover_funnel_rim,
     recover_grasp_rebalance,
     recover_reacquire_pickup,
-    recover_relay_pen,
     recover_relocate_tray,
     recover_rock_tray,
     sleeve_obstructs_tray,
@@ -31,7 +29,6 @@ from .task import NOMINAL, pick, place
 
 # Scenario recoveries, grouped as they were evaluated (seeds 300-305 and 800-805).
 HANDLING_SCENARIOS = ("grasp_rebalance", "clear_sleeve", "relocate_tray")
-JAM_AND_RELAY_SCENARIOS = ("rock_tray", "relay_pen")
 
 
 def recovery_attempts(events):
@@ -106,8 +103,8 @@ def scenario_layout(skill, seed):
     layout = {name: (np.array(pos).copy(), float(yaw)) for name, (pos, yaw) in NOMINAL.items()}
     if skill in HANDLING_SCENARIOS:
         return _handling_layout(skill, layout, rng)
-    if skill in JAM_AND_RELAY_SCENARIOS:
-        return _jam_and_relay_layout(skill, layout, rng)
+    if skill == "rock_tray":
+        return _jam_layout(layout, rng)
     raise ValueError(skill)
 
 
@@ -146,18 +143,12 @@ def _handling_layout(skill, layout, rng):
     return layout
 
 
-def _jam_and_relay_layout(skill, layout, rng):
-    """Pencil and tray XY +/-6 mm and yaw +/-0.04 rad; relay_pen also moves the pencil
-    to XY (0.43, -0.19) m, outside the left arm's pickup reach."""
+def _jam_layout(layout, rng):
+    """Jitter pencil and tray positions by up to 6 mm and yaw by up to 0.04 rad."""
     for name in ("apple_pencil", "pencil_tray"):
         position, yaw = layout[name]
         position[:2] += rng.uniform(-0.006, 0.006, 2)
         layout[name] = (position, yaw + rng.uniform(-0.04, 0.04))
-    if skill == "relay_pen":
-        position = np.array([0.43, -0.19, TABLE_Z + 0.0039])
-        position[:2] += rng.uniform(-0.006, 0.006, 2)
-        layout["apple_pencil"] = (position, -1.35 + rng.uniform(-0.04, 0.04))
-        layout["pencil_sleeve"] = (np.array([0.26, -0.30, TABLE_Z + 0.0001]), -1.35)
     return layout
 
 
@@ -185,12 +176,6 @@ def run_scenario(env, skill):
             raise MotionError("Placement did not reproduce the intended failure")
         failure = "pen_caught_on_rounded_tray_end"
         recovery = recover_rock_tray
-    elif skill == "relay_pen":
-        if pickup_reachable(env):
-            raise MotionError("Left hand can already pick up the pen")
-        env.event("left_pickup_ik_failed")
-        failure = "pen_outside_left_pickup_reach"
-        recovery = recover_relay_pen
     else:
         raise ValueError(skill)
     env.checkpoint(failure)

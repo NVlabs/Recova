@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#122f32">
+<title>Recova · Digital twin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%231c4749'/%3E%3Cpath d='M12 9v9l5 5m7-14v9l-5 5M18 30v-7' stroke='%23b1eed8' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:#182d30;background:#f3f6f5;font-synthesis:none}
+*{box-sizing:border-box}
+h1,h2,h3,h4,p,body,figure{margin:0}
+main{width:min(92%,1220px);margin:clamp(18px,2.25vw,36px) auto 42px}
+video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#101f22}
+.hero{color:#fff;background:radial-gradient(ellipse at 0% 95%,#245654 0%,transparent 52%),linear-gradient(110deg,#133338,#102629);display:grid;grid-template-columns:47fr 53fr;align-items:center;border-radius:22px;overflow:hidden;box-shadow:0 12px 26px -18px #10272980}
+.copy{padding:26px clamp(24px,3.6vw,55px)}
+.tag{display:flex;gap:12px;align-items:center;margin:0 0 clamp(15px,2vw,30px);color:#c6ebe4;font-size:12px;letter-spacing:.125em;font-weight:650;text-transform:uppercase}
+.tag b{color:#7fd7c5;font-weight:400}
+.tag svg{width:28px;height:28px;color:#8fdfcb}
+h1{font-size:clamp(32px,3.2vw,46px);letter-spacing:-.045em;font-weight:620;line-height:1.14}
+.copy p{margin-top:9px;color:#e5f4f1;font-size:clamp(17px,1.55vw,22px);line-height:1.36;letter-spacing:-.02em}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin-top:clamp(18px,2.25vw,32px)}
+button,select{font:inherit;color:inherit;cursor:pointer;line-height:1.35;transition:background .15s,border-color .15s,box-shadow .15s}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 13px;background:#fff;border:1px solid #d3dfdd;border-radius:10px;font-size:14px;font-weight:590}
+button:hover{background:#e9f0ef}
+button:focus-visible,video:focus-visible,select:focus-visible{outline:3px solid #319bc1;outline-offset:2px}
+button svg{width:17px;height:17px}
+nav button{background:#183c3f;border:1px solid #54807d;color:#e3f5f3;font-size:13px}
+nav button:hover{background:#2d5657}
+nav button[aria-pressed=true]{background:#b4f1dc;border-color:#b4f1dc;color:#153633}
+section.cases{margin-top:clamp(26px,2.55vw,39px)}
+.row{display:flex;align-items:center;gap:16px;justify-content:space-between}
+h2{font-size:clamp(25px,2.1vw,32px);font-weight:640;letter-spacing:-.04em;line-height:1.15}
+.chooser,.select{display:flex;align-items:center;position:relative;min-width:0}
+.chooser{gap:7px}
+.select{flex:1}
+select{appearance:none;min-width:0;width:100%;padding:10px 39px 10px 15px;background:white;font-weight:570;font-size:14px;border:1px solid #d3dfdd;border-radius:10px;text-overflow:ellipsis}
+select:disabled{opacity:1;color:inherit;cursor:default;padding-right:15px}
+.select svg{position:absolute;right:12px;width:18px;height:18px;pointer-events:none}
+.chooser button{padding:0;height:40px;width:40px;flex-shrink:0}
+.instruction{margin:16px 0 19px;display:flex;align-items:center;gap:17px;padding:16px 19px;background:white;border:1px solid #dce6e3;border-radius:15px;box-shadow:0 2px 3px #152d2d03}
+.mark{flex-shrink:0;width:42px;height:42px;background:#e3f6ef;display:grid;place-items:center;border-radius:13px;color:#19695c}
+.mark svg{width:23px;height:23px}
+.instruction .text{flex:1}
+.instruction h4{color:#24685f;text-transform:uppercase;font-size:11px;font-weight:700;letter-spacing:.105em;margin-bottom:4px}
+.instruction p{font-size:clamp(15px,1.14vw,17px);max-width:88ch;text-wrap:pretty;line-height:1.52;letter-spacing:-.006em}
+.sequence{white-space:nowrap;background:#174e49;color:white;border-color:#174e49;font-size:13px;padding:10px 14px}
+.sequence:hover{background:#22685e}
+.sequence[aria-pressed=true]{background:#ecf8f6;border-color:#abcec8;color:#215c55}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.6vw,22px)}
+figure{border-radius:16px;min-width:0;overflow:hidden;background:white;border:1px solid #dce4e3;box-shadow:0 5px 16px -9px #172d3030}
+figcaption{display:flex;align-items:center;gap:9px;padding:12px 16px;font-weight:640;letter-spacing:-.02em;font-size:16px}
+figcaption svg{width:22px;height:22px;color:#b44a35;background:#ffeee8;border-radius:50%;padding:3px}
+figure:last-child figcaption svg{color:#14785e;background:#d9f6e9}
+time{font-size:13px;font-weight:500;color:#4a6463;font-variant-numeric:tabular-nums;margin-left:auto;letter-spacing:0}
+[hidden]{display:none!important}
+#skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:15px 0}
+#skills button{justify-content:flex-start;gap:10px;padding:9px 13px;font-weight:560;font-size:14px;letter-spacing:-.005em;text-align:left;color:#2b4748;border-color:#d4e2df;background:#fff}
+@media(min-width:1040px){#skills:has(>button:nth-child(10):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}#skills:has(>button:nth-child(10)) button{padding:10px;gap:7px;font-size:13px}}
+@media(min-width:681px) and (max-width:1039px){#skills:has(>button:nth-child(10):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+#skills button[data-ready=false]{background:transparent;color:#496160}
+#skills button:hover{background:#e5f2ed}
+#skills button[aria-pressed=true]{background:#194e4a;color:white;border-color:#194e4a}
+#skills button::before{content:"";display:block;height:8px;width:8px;flex:none;border:2px solid #95aaa7;border-radius:50%}
+#skills button[data-ready=true]::before{background:#26a27f;border-color:#26a27f}
+#skills button[aria-pressed=true]::before{border-color:#acf0db}
+#skills button[data-ready=true][aria-pressed=true]::before{background:#acf0db}
+#count{font-size:13px;color:#536f6c;font-weight:530;letter-spacing:0;white-space:nowrap;display:inline-block;margin-left:9px;vertical-align:middle}
+#legend{display:block;color:#bfdfdb;font-size:13px;line-height:1.35;margin-top:13px}
+#skills .number{flex:none;white-space:nowrap;font-size:11px;min-width:20px;margin-left:auto;border-radius:12px;padding:2px 6px;background:#edf4f2;color:#385e59;text-align:center;font-variant-numeric:tabular-nums}
+#skills button[aria-pressed=true] .number{background:#32635f;color:#e4fcf5}
+@media(max-width:900px){.row{align-items:stretch;flex-direction:column;gap:12px}#count{display:inline-block;margin-left:8px}}
+@media(max-width:550px){#skills .number{font-size:10px;padding:2px 4px;min-width:16px}#skills button{padding:8px;gap:6px}#count{display:block;margin:5px 0 0}}
+.sequence:disabled{background:#e9f0ef;border-color:#d8e4e2;color:#536c69;cursor:default}
+.sequence:disabled svg{display:none}
+@media(max-width:860px){#count{display:block;margin:6px 0 0}#skills button{padding:8px 10px;font-size:13px;gap:8px}}
+@media(max-width:680px){#skills{grid-template-columns:1fr 1fr}#count{display:inline-block;margin:0 0 0 7px}#skills button{font-size:12px}#skills button::before{width:6px;height:6px}}
+@media(max-width:430px){#count{display:block;margin:6px 0 0}}
+@media(max-width:980px){main{width:94%}.hero{grid-template-columns:42fr 58fr}.copy{padding:19px 22px}.tag{gap:8px;margin-bottom:14px;font-size:10px}nav{margin-top:15px}nav button{font-size:12px;padding:7px 10px}.instruction{gap:13px;padding:14px}.mark{display:none}}
+@media(max-width:760px){main{width:min(94%,600px);margin-top:13px}.hero,.pair{grid-template-columns:minmax(0,1fr)}.hero{border-radius:17px}.copy{padding:21px 20px 18px}.tag{margin-bottom:11px;font-size:11px}.tag svg{height:23px;width:23px}h1{font-size:30px}.copy p{font-size:17px;margin-top:4px}nav{margin-top:15px}.row{align-items:stretch;flex-direction:column;gap:14px}.chooser{flex:1}.instruction{flex-wrap:wrap;margin:12px 0 15px;gap:12px;padding:15px 16px}.instruction .text{flex:1 1 100%}select{font-size:14px}.pair{gap:16px}.sequence{padding:8px 12px}figcaption{padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#modes{display:flex;align-items:center;padding:4px;border-radius:12px;background:#e4ecea;width:max-content;border:1px solid #dbe6e2}
+#modes button{color:#48635f;background:transparent;border:none;border-radius:8px;padding:7px 13px;font-size:13px}
+#modes button:hover{background:#edf5f3}
+#modes button[aria-pressed=true]{background:white;color:#163f39;box-shadow:0 1px 4px #162d3020}
+#recovery-title,article{scroll-margin-top:22px}
+.line,.line h3{display:flex;align-items:center;gap:12px}
+.line{justify-content:space-between;min-height:42px}
+.line h3{font-size:clamp(20px,1.6vw,23px);font-weight:620;letter-spacing:-.036em}
+.line .serial{background:#dcece7;display:inline-flex;align-items:center;justify-content:center;flex:none;width:35px;height:35px;border-radius:11px;color:#23675d;font-size:14px;font-weight:640;letter-spacing:0;font-variant-numeric:tabular-nums}
+.only{font-size:15px;color:#42625d;font-weight:500}
+#stories{margin-top:24px}
+article:not([hidden])~article{margin-top:32px;padding-top:31px;border-top:1px solid #d3dfdb}
+article:first-child{padding-top:0}
+article .chooser{flex:0 1 480px}
+.instruction{margin:12px 0 15px}
+#top{position:fixed;z-index:2;bottom:22px;right:max(10px,calc((100vw - 1350px) / 4));display:grid;place-items:center;width:42px;height:42px;border:1px solid #d4dfdc;border-radius:50%;background:white;color:#164c44;box-shadow:0 4px 16px #10272923}
+#top svg{width:19px}
+#top:is(:hover,:focus-visible){background:#ddf3ed}
+.hero.compare{display:block}
+.hero.compare .copy{display:grid;grid-template-columns:1fr auto;gap:6px 20px;align-items:center;padding:25px 38px}
+.hero.compare .tag{margin:0;grid-column:1/3;font-size:11px}
+.hero.compare h1{font-size:32px;grid-area:2 / 1}
+.hero.compare .copy p{grid-area:3 / 1}
+.hero.compare nav{margin:0;justify-content:flex-end;grid-area:2 / 2}
+.hero.compare p,.hero.compare #legend{margin:0;font-size:15px}
+.hero.compare #legend{text-align:right;font-size:13px;grid-area:3 / 2}
+.hero.compare video{aspect-ratio:8/3}
+@media(max-width:1000px){.line .chooser{flex:0 1 400px}.hero.compare .copy{display:block;padding:20px 24px}.hero.compare .tag{margin-bottom:10px}.hero.compare nav{margin:12px 0;justify-content:flex-start}.hero.compare #legend{text-align:left}}
+@media(max-width:900px){section.cases>.row{align-items:center;flex-direction:row}#modes button{padding:7px 9px;font-size:12px}}
+@media(max-width:760px){.line{align-items:stretch;flex-direction:column;gap:10px}.line .chooser{flex:1}.only{margin:0 0 0 2px}#top{width:36px;height:36px;bottom:11px;right:7px}.line .serial{width:31px;height:31px;font-size:13px}.line h3{gap:10px}}
+@media(max-width:690px){section.cases>.row{flex-direction:column;align-items:flex-start;gap:13px}#modes button{font-size:13px;padding:7px 11px}#modes{margin:0}#skills{margin-top:10px}.hero.compare h1{font-size:30px}}
+@media(min-width:1220px){#stories{margin-top:26px}.line .chooser{flex-basis:492px}}
+@media(min-width:1040px){#skills:has(>button:nth-child(11)){grid-template-columns:repeat(4,minmax(0,1fr))}#skills:has(>button:nth-child(13)){grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:681px) and (max-width:1039px){#skills:has(>button:nth-child(11)){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:400px){.tag{font-size:10px;gap:7px;letter-spacing:.078em}}
+@media(max-width:760px){.pair figure{scroll-margin-bottom:54px}}
+
+
+#taskName,#instruction,.line h3,.only,.script,#skills button{overflow-wrap:anywhere}
+.tag{flex-wrap:wrap}
+.hero.waiting{display:block}
+.hero.waiting .copy{padding:clamp(24px,4vw,48px)}
+#progress{display:flex;align-items:center;gap:10px;margin:20px 4px;color:#43615d;font-size:14px;line-height:1.45}
+#progress::before{content:"";width:8px;height:8px;border-radius:50%;background:#329578;box-shadow:0 0 0 4px #d7eee5;flex:none}
+#progress[data-state=error]::before{background:#ac553c;box-shadow:0 0 0 4px #f5e5de}
+#views:empty{display:none}
+</style>
+</head>
+<body>
+<main>
+<section class="hero waiting" aria-labelledby="digital">
+ <div class="copy">
+  <div class="tag"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 7h6v9l6 6 6-6V7h6v11l-9 9h-6l-9-9Z"/><path d="m12 7 4-3 4 3-4 4zM16 11v4"/></svg> YAM <b>/</b> <span id="taskName"></span> <b>/</b> <span id="speed"></span></div>
+  <h1 id="digital">Digital twin</h1>
+  <p id="instruction"></p>
+  <nav id="views" aria-label="Digital twin videos"></nav>
+  <small id="legend" hidden></small>
+ </div>
+ <video hidden id="twin" playsinline muted controls preload="none" aria-label="Digital twin"></video>
+</section>
+<p id="progress" role="status" hidden></p>
+<section class="cases" hidden aria-labelledby="recovery-title">
+ <div class="row">
+  <h2 id="recovery-title">Failure recovery <span id="count"></span></h2>
+  <div id="modes" role="group" aria-label="Display recovery skills">
+   <button type="button" id="all" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/></svg>All skills</button>
+   <button type="button" id="focus" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/></svg>One at a time</button>
+  </div>
+ </div>
+ <nav id="skills" aria-label="Jump to a skill"></nav>
+ <div id="stories"></div>
+</section>
+</main>
+<template id="pair">
+ <article>
+  <div class="line">
+   <h3><span class="serial"></span><span class="skillName"></span></h3>
+   <div class="chooser">
+   <div class="select">
+    <select class="example" aria-label="Choose an example"></select>
+    <svg class="chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+   </div>
+   <button type="button" class="prev" aria-label="Previous example" title="Previous example"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg></button>
+   <button type="button" class="next" aria-label="Next example" title="Next example"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+   <span class="only"></span>
+  </div>
+  <div class="instruction">
+  <span class="mark"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18h9a3.5 3.5 0 0 0 0-7H9a3 3 0 0 1 0-6h10m-3-3 3 3-3 3"/><circle cx="5" cy="18" r="2.3" fill="#e3f6ef"/></svg></span>
+  <div class="text"><h4>Recovery instruction</h4><p class="script" aria-live="polite"></p></div>
+  <button type="button" class="sequence" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4 20 12 6 20Z"/></svg><span>Play in sequence</span></button>
+ </div>
+ <div class="pair">
+  <figure><figcaption><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10m0-10L5 15"/></svg>Failure<time class="failureTime"></time></figcaption><video class="failure" controls muted playsinline preload="none" aria-label="Failure"></video></figure>
+  <figure><figcaption><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 10 4 4 9-9"/></svg>Recovery<time class="recoveryTime"></time></figcaption><video class="recovery" controls muted playsinline preload="none" aria-label="Recovery"></video></figure>
+ </div>
+ </article>
+</template>
+<a id="top" href="#recovery-title" aria-label="Back to the skill list" title="Back to the skill list" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 7-7 7 7M12 5v15"/></svg></a>
+<script id="catalog" type="application/json">__RECOVA_CATALOG__</script>
+<script>
+const $=id=>document.getElementById(id)
+let signature='', updating=false, focusMode=new URLSearchParams(location.search).get('view')==='focus'
+let active=0, library={twin:[],recovery:[]}, skills=[], panels=[]
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)')
+const currentId=()=>location.hash.slice(1)
+const scrollTo=el=>el.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'})
+function clock(n){
+ const t=Math.max(1,Math.floor(n))
+ return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')
+}
+let speed=2
+function rate(item){return speed/(item.speed||1)}
+function video(el,item,label,seek=0){
+ const scale=rate(item)
+ if(el.defaultPlaybackRate!==scale)el.defaultPlaybackRate=scale
+ if(el.dataset.file!==item.file){
+  el.pause()
+  el.poster='media/'+item.file+'.jpg'
+  el.dataset.file=item.file
+  el.src='media/'+item.file+'.mp4'
+  el.load()
+  el.playbackRate=scale
+  if(seek>0){
+   el.preload='metadata'
+   el.currentTime=Math.min(seek,Math.max(0,item.duration-.1))
+  }
+ }
+ el.setAttribute('aria-label',label)
+}
+// Keep camera links stable as each finished render replaces its preview.
+function camera(item){
+ return item?.camera||item?.file.match(/-(top|left|right|bottom)-comparison$/)?.[1]||'film'
+}
+function saveView(item){
+ const url=new URL(location)
+ const view=camera(item)
+ if(view==='film')url.searchParams.delete('camera')
+ else url.searchParams.set('camera',view)
+ url.hash=''
+ history.replaceState(null,'',url)
+}
+function selectView(item,manual=false){
+ const p=$('twin')
+ const play=!p.paused || manual
+ const sec=p.ended?0:p.currentTime*rate(item)/p.defaultPlaybackRate
+ video(p,item,'Digital twin · '+item.name,sec)
+ const comparison=!!item.comparison
+ p.style.aspectRatio=item.width && item.height ? item.width+' / '+item.height : ''
+ $('legend').hidden=!comparison
+ document.querySelector('.hero').classList.toggle('compare',comparison)
+ for(const b of $('views').children)b.setAttribute('aria-pressed',String(b.dataset.file===item.file))
+ if(play&&p.paused)p.play().catch(()=>{})
+ if(manual)saveView(item)
+}
+function updateViews(items){
+ if(JSON.stringify(items)===JSON.stringify(library.twin))return
+ const p=$('twin'), current=items.find(i=>i.file===p.dataset.file)
+ const old=library.twin.find(i=>i.file===p.dataset.file)
+ const requested=new URLSearchParams(location.search).get('camera')
+ const target=requested||camera(old)
+ library.twin=items
+ const nodes=items.map(item=>{
+  const b=document.createElement('button')
+  b.type='button'
+  b.textContent=item.name
+  b.dataset.file=item.file
+  b.onclick=()=>selectView(item,true)
+  return b
+ })
+ $('views').replaceChildren(...nodes)
+ selectView(items.find(i=>camera(i)===target)||current||items[0])
+}
+function renderMode(){
+ $('all').setAttribute('aria-pressed',String(!focusMode))
+ $('focus').setAttribute('aria-pressed',String(focusMode))
+ panels.forEach((p,i)=>{
+  p.el.hidden=focusMode&&i!==active
+  if(p.el.hidden)p.stop()
+  p.jump.setAttribute('aria-pressed',String(i===active))
+ })
+}
+function activate(panel,hash=true){
+ active=panel.index
+ if(hash && currentId()!==panel.value.case)history.replaceState(null,'','#'+panel.value.case)
+ renderMode()
+}
+function mode(focus){
+ focusMode=focus
+ const url=new URL(location)
+ url.searchParams.set('view',focus?'focus':'skills')
+ history.replaceState(null,'',url)
+ renderMode()
+}
+$('all').onclick=()=>mode(false)
+$('focus').onclick=()=>mode(true)
+function makePanel(index){
+ const el=$('pair').content.firstElementChild.cloneNode(true)
+ const field=name=>el.querySelector('.'+name)
+ const jump=document.createElement('button')
+ const failure=field('failure'), repair=field('recovery'), sequence=field('sequence'), select=field('example')
+ const panel={el,jump,index,failure,repair,select,items:[],value:null,playing:false}
+ jump.type='button'
+ jump.dataset.group=index
+ jump.dataset.ready='true'
+ jump.setAttribute('aria-controls','skill-'+index)
+ el.id='skill-'+index
+ el.setAttribute('aria-labelledby','title-'+index)
+ el.querySelector('h3').id='title-'+index
+ field('serial').textContent=String(index+1).padStart(2,'0')
+ field('script').id='instruction-'+index
+ repair.setAttribute('aria-describedby',field('script').id)
+ function setSequence(state){
+  panel.playing=state
+  sequence.setAttribute('aria-pressed',String(state))
+  sequence.querySelector('span').textContent=state?'Stop sequence':'Play in sequence'
+  sequence.querySelector('path').setAttribute('d',state?'M5 5h14v14H5Z':'M6 4 20 12 6 20Z')
+ }
+ panel.stop=()=>{
+  failure.pause()
+  repair.pause()
+  if(panel.playing)setSequence(false)
+ }
+ panel.show=(item,manual=true)=>{
+  const same=panel.value?.case===item.case
+  if(!same)panel.stop()
+  panel.value=item
+  select.value=item.case
+  select.title=item.name
+  el.dataset.case=item.case
+  field('script').textContent=item.instruction
+  field('only').textContent=item.name
+  for(const [v,media,title,t] of [[failure,item.failure,'Failure','failureTime'],[repair,item.repair,'Recovery','recoveryTime']]){
+   const time=field(t)
+   time.textContent=clock(media.duration/rate(media))
+   time.dateTime='PT'+media.duration/rate(media)+'S'
+   video(v,media,title+' · '+item.name,same&&!v.ended?v.currentTime*rate(media)/v.defaultPlaybackRate:0)
+  }
+  if(manual)activate(panel)
+ }
+ panel.update=(skill,items,hash)=>{
+  const previous=panel.value?.case
+  panel.items=items
+  const multiple=items.length>1
+  jump.textContent=field('skillName').textContent=skill.title
+  if(multiple){
+   const badge=document.createElement('span')
+   badge.className='number'
+   badge.textContent=items.length
+   badge.setAttribute('aria-hidden','true')
+   jump.append(badge)
+  }
+  jump.title=skill.title
+  jump.setAttribute('aria-label',skill.title+(multiple?', '+items.length+' examples':''))
+  field('chooser').hidden=!multiple
+  field('only').hidden=multiple
+  select.setAttribute('aria-label','Choose an example for '+skill.title.toLowerCase())
+  select.replaceChildren(...items.map((item,i)=>new Option((i+1)+' / '+items.length+' · '+item.name,item.case)))
+  panel.show(items.find(v=>v.case===hash)||items.find(v=>v.case===previous)||items[0],false)
+ }
+ const step=distance=>{
+  const list=panel.items
+  panel.show(list[(select.selectedIndex+distance+list.length)%list.length])
+ }
+ select.onchange=()=>panel.show(panel.items[select.selectedIndex])
+ field('prev').onclick=()=>step(-1)
+ field('next').onclick=()=>step(1)
+ jump.onclick=()=>{
+  activate(panel)
+  if(!focusMode||$('skills').getBoundingClientRect().height>innerHeight*.25)scrollTo(el)
+ }
+ function reveal(v){
+  if(innerWidth>760||document.fullscreenElement)return
+  const box=v.getBoundingClientRect(), area=el.getBoundingClientRect()
+  if(area.top>=innerHeight || area.bottom<=0)return
+  if(box.top<0 || box.bottom>innerHeight-52){
+   v.closest('figure').scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'})
+  }
+ }
+ sequence.onclick=()=>{
+  if(panel.playing){panel.stop();return}
+  activate(panel)
+  setSequence(true)
+  for(const p of [failure,repair]){p.pause();p.currentTime=0}
+  reveal(failure)
+  failure.play().catch(()=>setSequence(false))
+ }
+ failure.onended=()=>{
+  if(!panel.playing)return
+  repair.currentTime=0
+  reveal(repair)
+  repair.play().catch(()=>setSequence(false))
+ }
+ repair.onended=()=>setSequence(false)
+ for(const v of [failure,repair]){
+  v.addEventListener('error',()=>setSequence(false))
+  v.addEventListener('play',()=>activate(panel))
+ }
+ $('stories').append(el)
+ $('skills').append(jump)
+ return panel
+}
+document.addEventListener('play',e=>{
+ if(e.target.tagName!=='VIDEO')return
+ for(const p of panels)if(!p.el.contains(e.target))p.stop()
+ for(const v of document.querySelectorAll('video'))if(v!==e.target&&!v.paused)v.pause()
+},true)
+function findCase(id){
+ return panels.find(p=>p.items.some(v=>v.case===id))
+}
+function visit(id,scroll=true){
+ const panel=findCase(id)
+ if(!panel)return
+ panel.show(panel.items.find(v=>v.case===id),false)
+ activate(panel,false)
+ if(scroll)scrollTo(panel.el)
+}
+function update(data){
+ const ready=new Map(data.recovery.filter(r=>r.failure&&r.repair).map(r=>[r.case,r]))
+ const groups=data.skills.map(g=>({...g,items:g.cases.map(r=>ready.get(r.case)).filter(Boolean)})).filter(g=>g.items.length)
+ speed=data.speed||2
+ $('speed').textContent=speed+'×'
+ $('taskName').textContent=data.title
+ $('instruction').textContent=data.instruction
+ $('legend').textContent='Recording on the left · '+(data.renderer==='MuJoCo'?'MuJoCo':'Blender')+' on the right'
+ document.title='YAM · '+data.title
+ $('progress').textContent=data.message||''
+ $('progress').dataset.state=data.state
+ $('progress').hidden=!data.message
+ $('twin').hidden=!data.twin.length
+ document.querySelector('.hero').classList.toggle('waiting',!data.twin.length)
+ document.querySelector('.cases').hidden=!groups.length
+ if(!data.twin.length){
+  $('twin').pause()
+  $('twin').removeAttribute('src')
+  delete $('twin').dataset.file
+  $('views').replaceChildren()
+  $('legend').hidden=true
+  document.querySelector('.hero').classList.remove('compare')
+  library.twin=[]
+ }
+ if(data.twin.length)updateViews(data.twin)
+ const hash=currentId()
+ const pendingLink=hash&&!findCase(hash)
+ skills=groups
+ library.recovery=groups.flatMap(g=>g.items)
+ groups.forEach((s,i)=>{
+  if(!panels[i])panels.push(makePanel(i))
+  panels[i].update(s,s.items,hash)
+ })
+ while(panels.length>groups.length){
+  const p=panels.pop()
+  p.stop()
+  p.jump.remove()
+  p.el.remove()
+ }
+ active=findCase(hash)?.index??Math.max(0,Math.min(active,panels.length-1))
+ $('count').textContent=groups.length+(groups.length===1?' skill · ':' skills · ')+
+  library.recovery.length+(library.recovery.length===1?' example':' examples')
+ topButton()
+ renderMode()
+ if(pendingLink)visit(hash)
+}
+// RECOVA_LIVE_BEGIN
+async function refresh(){
+ if(updating)return
+ updating=true
+ try{
+  const response=await fetch('gallery.json',{cache:'no-store'})
+  if(!response.ok)return
+  const raw=await response.text()
+  if(raw===signature)return
+  const data=JSON.parse(raw)
+  // Keep the current video and example stable until playback stops.
+  if([...document.querySelectorAll('video')].some(v=>!v.paused)){
+   const playing=panels.findIndex(p=>!p.failure.paused||!p.repair.paused)
+   if(playing>=0 && !data.skills[playing]?.cases.some(c=>c.case===panels[playing].value.case))return
+   const files=new Set(data.twin.map(v=>v.file))
+   for(const pair of data.recovery){files.add(pair.failure.file);files.add(pair.repair.file)}
+   if([...document.querySelectorAll('video')].some(v=>!v.paused&&!files.has(v.dataset.file)))return
+  }
+  update(data)
+  signature=raw
+ }catch(e){console.warn('Could not refresh the video library',e)}
+ finally{updating=false}
+}
+// RECOVA_LIVE_END
+addEventListener('hashchange',()=>visit(currentId()))
+function topButton(){$('top').hidden=!panels.length||$('skills').getBoundingClientRect().bottom>0}
+addEventListener('scroll',topButton,{passive:true})
+addEventListener('resize',topButton)
+update(JSON.parse($('catalog').textContent))
+// RECOVA_LIVE_BEGIN
+if(location.protocol!=='file:'){
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
+ refresh()
+ setInterval(refresh,3000)
+}
+// RECOVA_LIVE_END
+</script>
+</body>
+</html>

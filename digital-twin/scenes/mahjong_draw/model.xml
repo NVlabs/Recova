@@ -1,5 +1,5 @@
 <mujoco model="onshape">
-  <compiler angle="radian" strippath="false" />
+  <compiler angle="radian" strippath="false" assetdir="../../digital_twin/scene/assets/" />
   <size nkey="2" />
   <visual>
     <global azimuth="120" elevation="-20" offwidth="1280" offheight="720" />
@@ -46,278 +46,278 @@
     <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2" />
     <material name="black" rgba="0.25 0.25 0.25 1" />
     <material name="white" rgba="0.9 0.9 0.9 1" />
-    <mesh name="base_visual_gate" file="assets/base_visual_gate.stl" />
-    <mesh name="camera_d405" file="assets/d405.stl" />
-    <mesh name="model2" file="assets/model2.stl" />
-    <mesh name="model2__2" file="assets/model2__2.stl" />
-    <mesh name="model2__3" file="assets/model2__3.stl" />
-    <mesh name="model2__4" file="assets/model2__4.stl" />
-    <mesh name="model2__5" file="assets/model2__5.stl" />
-    <mesh name="model2__6" file="assets/model2__6.stl" />
-    <mesh name="model2__7" file="assets/model2__7.stl" />
-    <mesh name="model2__8" file="assets/model2__8.stl" />
-    <mesh name="model2__9" file="assets/model2__9.stl" />
-    <mesh name="model2__10" file="assets/model2__10.stl" />
-    <mesh name="model2__11" file="assets/model2__11.stl" />
-    <mesh name="model2__12" file="assets/model2__12.stl" />
-    <mesh name="model2__13" file="assets/model2__13.stl" />
-    <mesh name="model2__14" file="assets/model2__14.stl" />
-    <mesh name="model2__15" file="assets/model2__15.stl" />
-    <mesh name="model2__16" file="assets/model2__16.stl" />
-    <mesh name="model2__17" file="assets/model2__17.stl" />
-    <mesh name="linear4310_gripper" file="assets/gripper.stl" />
-    <mesh name="linear4310_tip_left" file="assets/tip_left.stl" />
-    <mesh name="linear4310_tip_right" file="assets/tip_right.stl" />
+    <mesh name="base_visual_gate" file="legacy_yam/assets/base_visual_gate.stl" />
+    <mesh name="camera_d405" file="wrist_d405/d405.stl" />
+    <mesh name="model2" file="legacy_yam/assets/model2.stl" />
+    <mesh name="model2__2" file="legacy_yam/assets/model2__2.stl" />
+    <mesh name="model2__3" file="legacy_yam/assets/model2__3.stl" />
+    <mesh name="model2__4" file="legacy_yam/assets/model2__4.stl" />
+    <mesh name="model2__5" file="legacy_yam/assets/model2__5.stl" />
+    <mesh name="model2__6" file="legacy_yam/assets/model2__6.stl" />
+    <mesh name="model2__7" file="legacy_yam/assets/model2__7.stl" />
+    <mesh name="model2__8" file="legacy_yam/assets/model2__8.stl" />
+    <mesh name="model2__9" file="legacy_yam/assets/model2__9.stl" />
+    <mesh name="model2__10" file="legacy_yam/assets/model2__10.stl" />
+    <mesh name="model2__11" file="legacy_yam/assets/model2__11.stl" />
+    <mesh name="model2__12" file="legacy_yam/assets/model2__12.stl" />
+    <mesh name="model2__13" file="legacy_yam/assets/model2__13.stl" />
+    <mesh name="model2__14" file="legacy_yam/assets/model2__14.stl" />
+    <mesh name="model2__15" file="legacy_yam/assets/model2__15.stl" />
+    <mesh name="model2__16" file="legacy_yam/assets/model2__16.stl" />
+    <mesh name="model2__17" file="legacy_yam/assets/model2__17.stl" />
+    <mesh name="linear4310_gripper" file="i2rt_linear_4310/assets/gripper.stl" />
+    <mesh name="linear4310_tip_left" file="i2rt_linear_4310/assets/tip_left.stl" />
+    <mesh name="linear4310_tip_right" file="i2rt_linear_4310/assets/tip_right.stl" />
     <material name="recorded_gripper_finish" rgba="0.035 0.035 0.04 1.0" specular="0.25" shininess="0.35" />
-    <mesh name="linear4310_collision_tip_left_000" file="assets/tip_left_000.obj" />
-    <mesh name="linear4310_collision_tip_left_001" file="assets/tip_left_001.obj" />
-    <mesh name="linear4310_collision_tip_left_002" file="assets/tip_left_002.obj" />
-    <mesh name="linear4310_collision_tip_left_003" file="assets/tip_left_003.obj" />
-    <mesh name="linear4310_collision_tip_left_004" file="assets/tip_left_004.obj" />
-    <mesh name="linear4310_collision_tip_left_005" file="assets/tip_left_005.obj" />
-    <mesh name="linear4310_collision_tip_left_006" file="assets/tip_left_006.obj" />
-    <mesh name="linear4310_collision_tip_left_007" file="assets/tip_left_007.obj" />
-    <mesh name="linear4310_collision_tip_left_008" file="assets/tip_left_008.obj" />
-    <mesh name="linear4310_collision_tip_left_009" file="assets/tip_left_009.obj" />
-    <mesh name="linear4310_collision_tip_left_010" file="assets/tip_left_010.obj" />
-    <mesh name="linear4310_collision_tip_left_011" file="assets/tip_left_011.obj" />
-    <mesh name="linear4310_collision_tip_left_012" file="assets/tip_left_012.obj" />
-    <mesh name="linear4310_collision_tip_left_013" file="assets/tip_left_013.obj" />
-    <mesh name="linear4310_collision_tip_left_014" file="assets/tip_left_014.obj" />
-    <mesh name="linear4310_collision_tip_left_015" file="assets/tip_left_015.obj" />
-    <mesh name="linear4310_collision_tip_left_016" file="assets/tip_left_016.obj" />
-    <mesh name="linear4310_collision_tip_left_017" file="assets/tip_left_017.obj" />
-    <mesh name="linear4310_collision_tip_left_018" file="assets/tip_left_018.obj" />
-    <mesh name="linear4310_collision_tip_left_019" file="assets/tip_left_019.obj" />
-    <mesh name="linear4310_collision_tip_left_020" file="assets/tip_left_020.obj" />
-    <mesh name="linear4310_collision_tip_left_021" file="assets/tip_left_021.obj" />
-    <mesh name="linear4310_collision_tip_left_022" file="assets/tip_left_022.obj" />
-    <mesh name="linear4310_collision_tip_left_023" file="assets/tip_left_023.obj" />
-    <mesh name="linear4310_collision_tip_left_024" file="assets/tip_left_024.obj" />
-    <mesh name="linear4310_collision_tip_left_025" file="assets/tip_left_025.obj" />
-    <mesh name="linear4310_collision_tip_left_026" file="assets/tip_left_026.obj" />
-    <mesh name="linear4310_collision_tip_left_027" file="assets/tip_left_027.obj" />
-    <mesh name="linear4310_collision_tip_left_028" file="assets/tip_left_028.obj" />
-    <mesh name="linear4310_collision_tip_left_029" file="assets/tip_left_029.obj" />
-    <mesh name="linear4310_collision_tip_left_030" file="assets/tip_left_030.obj" />
-    <mesh name="linear4310_collision_tip_left_031" file="assets/tip_left_031.obj" />
-    <mesh name="linear4310_collision_tip_right_000" file="assets/tip_right_000.obj" />
-    <mesh name="linear4310_collision_tip_right_001" file="assets/tip_right_001.obj" />
-    <mesh name="linear4310_collision_tip_right_002" file="assets/tip_right_002.obj" />
-    <mesh name="linear4310_collision_tip_right_003" file="assets/tip_right_003.obj" />
-    <mesh name="linear4310_collision_tip_right_004" file="assets/tip_right_004.obj" />
-    <mesh name="linear4310_collision_tip_right_005" file="assets/tip_right_005.obj" />
-    <mesh name="linear4310_collision_tip_right_006" file="assets/tip_right_006.obj" />
-    <mesh name="linear4310_collision_tip_right_007" file="assets/tip_right_007.obj" />
-    <mesh name="linear4310_collision_tip_right_008" file="assets/tip_right_008.obj" />
-    <mesh name="linear4310_collision_tip_right_009" file="assets/tip_right_009.obj" />
-    <mesh name="linear4310_collision_tip_right_010" file="assets/tip_right_010.obj" />
-    <mesh name="linear4310_collision_tip_right_011" file="assets/tip_right_011.obj" />
-    <mesh name="linear4310_collision_tip_right_012" file="assets/tip_right_012.obj" />
-    <mesh name="linear4310_collision_tip_right_013" file="assets/tip_right_013.obj" />
-    <mesh name="linear4310_collision_tip_right_014" file="assets/tip_right_014.obj" />
-    <mesh name="linear4310_collision_tip_right_015" file="assets/tip_right_015.obj" />
-    <mesh name="linear4310_collision_tip_right_016" file="assets/tip_right_016.obj" />
-    <mesh name="linear4310_collision_tip_right_017" file="assets/tip_right_017.obj" />
-    <mesh name="linear4310_collision_tip_right_018" file="assets/tip_right_018.obj" />
-    <mesh name="linear4310_collision_tip_right_019" file="assets/tip_right_019.obj" />
-    <mesh name="linear4310_collision_tip_right_020" file="assets/tip_right_020.obj" />
-    <mesh name="linear4310_collision_tip_right_021" file="assets/tip_right_021.obj" />
-    <mesh name="linear4310_collision_tip_right_022" file="assets/tip_right_022.obj" />
-    <mesh name="linear4310_collision_tip_right_023" file="assets/tip_right_023.obj" />
-    <mesh name="linear4310_collision_tip_right_024" file="assets/tip_right_024.obj" />
-    <mesh name="linear4310_collision_tip_right_025" file="assets/tip_right_025.obj" />
-    <mesh name="linear4310_collision_tip_right_026" file="assets/tip_right_026.obj" />
-    <mesh name="linear4310_collision_tip_right_027" file="assets/tip_right_027.obj" />
-    <mesh name="linear4310_collision_tip_right_028" file="assets/tip_right_028.obj" />
-    <mesh name="linear4310_collision_tip_right_029" file="assets/tip_right_029.obj" />
-    <mesh name="linear4310_collision_tip_right_030" file="assets/tip_right_030.obj" />
-    <mesh name="linear4310_collision_tip_right_031" file="assets/tip_right_031.obj" />
-    <mesh name="hand_0_mesh" file="assets/Sou7.obj" scale="1 1 1" />
-    <texture name="hand_0_texture" type="2d" file="assets/Sou7.png" />
+    <mesh name="linear4310_collision_tip_left_000" file="linear4310_collision/tip_left_000.obj" />
+    <mesh name="linear4310_collision_tip_left_001" file="linear4310_collision/tip_left_001.obj" />
+    <mesh name="linear4310_collision_tip_left_002" file="linear4310_collision/tip_left_002.obj" />
+    <mesh name="linear4310_collision_tip_left_003" file="linear4310_collision/tip_left_003.obj" />
+    <mesh name="linear4310_collision_tip_left_004" file="linear4310_collision/tip_left_004.obj" />
+    <mesh name="linear4310_collision_tip_left_005" file="linear4310_collision/tip_left_005.obj" />
+    <mesh name="linear4310_collision_tip_left_006" file="linear4310_collision/tip_left_006.obj" />
+    <mesh name="linear4310_collision_tip_left_007" file="linear4310_collision/tip_left_007.obj" />
+    <mesh name="linear4310_collision_tip_left_008" file="linear4310_collision/tip_left_008.obj" />
+    <mesh name="linear4310_collision_tip_left_009" file="linear4310_collision/tip_left_009.obj" />
+    <mesh name="linear4310_collision_tip_left_010" file="linear4310_collision/tip_left_010.obj" />
+    <mesh name="linear4310_collision_tip_left_011" file="linear4310_collision/tip_left_011.obj" />
+    <mesh name="linear4310_collision_tip_left_012" file="linear4310_collision/tip_left_012.obj" />
+    <mesh name="linear4310_collision_tip_left_013" file="linear4310_collision/tip_left_013.obj" />
+    <mesh name="linear4310_collision_tip_left_014" file="linear4310_collision/tip_left_014.obj" />
+    <mesh name="linear4310_collision_tip_left_015" file="linear4310_collision/tip_left_015.obj" />
+    <mesh name="linear4310_collision_tip_left_016" file="linear4310_collision/tip_left_016.obj" />
+    <mesh name="linear4310_collision_tip_left_017" file="linear4310_collision/tip_left_017.obj" />
+    <mesh name="linear4310_collision_tip_left_018" file="linear4310_collision/tip_left_018.obj" />
+    <mesh name="linear4310_collision_tip_left_019" file="linear4310_collision/tip_left_019.obj" />
+    <mesh name="linear4310_collision_tip_left_020" file="linear4310_collision/tip_left_020.obj" />
+    <mesh name="linear4310_collision_tip_left_021" file="linear4310_collision/tip_left_021.obj" />
+    <mesh name="linear4310_collision_tip_left_022" file="linear4310_collision/tip_left_022.obj" />
+    <mesh name="linear4310_collision_tip_left_023" file="linear4310_collision/tip_left_023.obj" />
+    <mesh name="linear4310_collision_tip_left_024" file="linear4310_collision/tip_left_024.obj" />
+    <mesh name="linear4310_collision_tip_left_025" file="linear4310_collision/tip_left_025.obj" />
+    <mesh name="linear4310_collision_tip_left_026" file="linear4310_collision/tip_left_026.obj" />
+    <mesh name="linear4310_collision_tip_left_027" file="linear4310_collision/tip_left_027.obj" />
+    <mesh name="linear4310_collision_tip_left_028" file="linear4310_collision/tip_left_028.obj" />
+    <mesh name="linear4310_collision_tip_left_029" file="linear4310_collision/tip_left_029.obj" />
+    <mesh name="linear4310_collision_tip_left_030" file="linear4310_collision/tip_left_030.obj" />
+    <mesh name="linear4310_collision_tip_left_031" file="linear4310_collision/tip_left_031.obj" />
+    <mesh name="linear4310_collision_tip_right_000" file="linear4310_collision/tip_right_000.obj" />
+    <mesh name="linear4310_collision_tip_right_001" file="linear4310_collision/tip_right_001.obj" />
+    <mesh name="linear4310_collision_tip_right_002" file="linear4310_collision/tip_right_002.obj" />
+    <mesh name="linear4310_collision_tip_right_003" file="linear4310_collision/tip_right_003.obj" />
+    <mesh name="linear4310_collision_tip_right_004" file="linear4310_collision/tip_right_004.obj" />
+    <mesh name="linear4310_collision_tip_right_005" file="linear4310_collision/tip_right_005.obj" />
+    <mesh name="linear4310_collision_tip_right_006" file="linear4310_collision/tip_right_006.obj" />
+    <mesh name="linear4310_collision_tip_right_007" file="linear4310_collision/tip_right_007.obj" />
+    <mesh name="linear4310_collision_tip_right_008" file="linear4310_collision/tip_right_008.obj" />
+    <mesh name="linear4310_collision_tip_right_009" file="linear4310_collision/tip_right_009.obj" />
+    <mesh name="linear4310_collision_tip_right_010" file="linear4310_collision/tip_right_010.obj" />
+    <mesh name="linear4310_collision_tip_right_011" file="linear4310_collision/tip_right_011.obj" />
+    <mesh name="linear4310_collision_tip_right_012" file="linear4310_collision/tip_right_012.obj" />
+    <mesh name="linear4310_collision_tip_right_013" file="linear4310_collision/tip_right_013.obj" />
+    <mesh name="linear4310_collision_tip_right_014" file="linear4310_collision/tip_right_014.obj" />
+    <mesh name="linear4310_collision_tip_right_015" file="linear4310_collision/tip_right_015.obj" />
+    <mesh name="linear4310_collision_tip_right_016" file="linear4310_collision/tip_right_016.obj" />
+    <mesh name="linear4310_collision_tip_right_017" file="linear4310_collision/tip_right_017.obj" />
+    <mesh name="linear4310_collision_tip_right_018" file="linear4310_collision/tip_right_018.obj" />
+    <mesh name="linear4310_collision_tip_right_019" file="linear4310_collision/tip_right_019.obj" />
+    <mesh name="linear4310_collision_tip_right_020" file="linear4310_collision/tip_right_020.obj" />
+    <mesh name="linear4310_collision_tip_right_021" file="linear4310_collision/tip_right_021.obj" />
+    <mesh name="linear4310_collision_tip_right_022" file="linear4310_collision/tip_right_022.obj" />
+    <mesh name="linear4310_collision_tip_right_023" file="linear4310_collision/tip_right_023.obj" />
+    <mesh name="linear4310_collision_tip_right_024" file="linear4310_collision/tip_right_024.obj" />
+    <mesh name="linear4310_collision_tip_right_025" file="linear4310_collision/tip_right_025.obj" />
+    <mesh name="linear4310_collision_tip_right_026" file="linear4310_collision/tip_right_026.obj" />
+    <mesh name="linear4310_collision_tip_right_027" file="linear4310_collision/tip_right_027.obj" />
+    <mesh name="linear4310_collision_tip_right_028" file="linear4310_collision/tip_right_028.obj" />
+    <mesh name="linear4310_collision_tip_right_029" file="linear4310_collision/tip_right_029.obj" />
+    <mesh name="linear4310_collision_tip_right_030" file="linear4310_collision/tip_right_030.obj" />
+    <mesh name="linear4310_collision_tip_right_031" file="linear4310_collision/tip_right_031.obj" />
+    <mesh name="hand_0_mesh" file="mahjong_tiles/Sou7.obj" scale="1 1 1" />
+    <texture name="hand_0_texture" type="2d" file="mahjong_tiles/Sou7.png" />
     <material name="hand_0_material" texture="hand_0_texture" specular="0.05" />
-    <mesh name="hand_1_mesh" file="assets/Pin8.obj" scale="1 1 1" />
-    <texture name="hand_1_texture" type="2d" file="assets/Pin8.png" />
+    <mesh name="hand_1_mesh" file="mahjong_tiles/Pin8.obj" scale="1 1 1" />
+    <texture name="hand_1_texture" type="2d" file="mahjong_tiles/Pin8.png" />
     <material name="hand_1_material" texture="hand_1_texture" specular="0.05" />
-    <mesh name="hand_2_mesh" file="assets/Pei.obj" scale="1 1 1" />
-    <texture name="hand_2_texture" type="2d" file="assets/Pei.png" />
+    <mesh name="hand_2_mesh" file="mahjong_tiles/Pei.obj" scale="1 1 1" />
+    <texture name="hand_2_texture" type="2d" file="mahjong_tiles/Pei.png" />
     <material name="hand_2_material" texture="hand_2_texture" specular="0.05" />
-    <mesh name="hand_3_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="hand_3_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="hand_3_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="hand_3_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="hand_3_material" texture="hand_3_texture" specular="0.05" />
-    <mesh name="hand_4_mesh" file="assets/Sou5.obj" scale="1 1 1" />
-    <texture name="hand_4_texture" type="2d" file="assets/Sou5.png" />
+    <mesh name="hand_4_mesh" file="mahjong_tiles/Sou5.obj" scale="1 1 1" />
+    <texture name="hand_4_texture" type="2d" file="mahjong_tiles/Sou5.png" />
     <material name="hand_4_material" texture="hand_4_texture" specular="0.05" />
-    <mesh name="near_0_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="near_0_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="near_0_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="near_0_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="near_0_0_material" texture="near_0_0_texture" specular="0.05" />
-    <mesh name="near_1_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="near_1_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="near_1_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="near_1_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="near_1_0_material" texture="near_1_0_texture" specular="0.05" />
-    <mesh name="target_tile_mesh" file="assets/Man2.obj" scale="1 1 1" />
-    <texture name="target_tile_texture" type="2d" file="assets/Man2.png" />
+    <mesh name="target_tile_mesh" file="mahjong_tiles/Man2.obj" scale="1 1 1" />
+    <texture name="target_tile_texture" type="2d" file="mahjong_tiles/Man2.png" />
     <material name="target_tile_material" texture="target_tile_texture" specular="0.05" />
-    <mesh name="near_2_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="near_2_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="near_2_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="near_2_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="near_2_0_material" texture="near_2_0_texture" specular="0.05" />
-    <mesh name="near_2_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="near_2_1_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="near_2_1_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="near_2_1_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="near_2_1_material" texture="near_2_1_texture" specular="0.05" />
-    <mesh name="near_3_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="near_3_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="near_3_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="near_3_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="near_3_0_material" texture="near_3_0_texture" specular="0.05" />
-    <mesh name="near_3_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="near_3_1_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="near_3_1_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="near_3_1_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="near_3_1_material" texture="near_3_1_texture" specular="0.05" />
-    <mesh name="near_4_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="near_4_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="near_4_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="near_4_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="near_4_0_material" texture="near_4_0_texture" specular="0.05" />
-    <mesh name="near_4_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="near_4_1_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="near_4_1_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="near_4_1_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="near_4_1_material" texture="near_4_1_texture" specular="0.05" />
-    <mesh name="far_0_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="far_0_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="far_0_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="far_0_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="far_0_0_material" texture="far_0_0_texture" specular="0.05" />
-    <mesh name="far_0_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="far_0_1_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="far_0_1_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="far_0_1_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="far_0_1_material" texture="far_0_1_texture" specular="0.05" />
-    <mesh name="far_1_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="far_1_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="far_1_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="far_1_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="far_1_0_material" texture="far_1_0_texture" specular="0.05" />
-    <mesh name="far_1_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="far_1_1_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="far_1_1_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="far_1_1_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="far_1_1_material" texture="far_1_1_texture" specular="0.05" />
-    <mesh name="far_2_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="far_2_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="far_2_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="far_2_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="far_2_0_material" texture="far_2_0_texture" specular="0.05" />
-    <mesh name="far_2_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="far_2_1_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="far_2_1_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="far_2_1_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="far_2_1_material" texture="far_2_1_texture" specular="0.05" />
-    <mesh name="far_3_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="far_3_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="far_3_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="far_3_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="far_3_0_material" texture="far_3_0_texture" specular="0.05" />
-    <mesh name="far_3_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="far_3_1_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="far_3_1_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="far_3_1_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="far_3_1_material" texture="far_3_1_texture" specular="0.05" />
-    <mesh name="far_4_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="far_4_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="far_4_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="far_4_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="far_4_0_material" texture="far_4_0_texture" specular="0.05" />
-    <mesh name="far_4_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="far_4_1_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="far_4_1_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="far_4_1_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="far_4_1_material" texture="far_4_1_texture" specular="0.05" />
-    <mesh name="far_5_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="far_5_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="far_5_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="far_5_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="far_5_0_material" texture="far_5_0_texture" specular="0.05" />
-    <mesh name="far_5_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="far_5_1_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="far_5_1_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="far_5_1_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="far_5_1_material" texture="far_5_1_texture" specular="0.05" />
-    <mesh name="far_6_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="far_6_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="far_6_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="far_6_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="far_6_0_material" texture="far_6_0_texture" specular="0.05" />
-    <mesh name="far_6_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="far_6_1_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="far_6_1_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="far_6_1_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="far_6_1_material" texture="far_6_1_texture" specular="0.05" />
-    <mesh name="far_7_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="far_7_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="far_7_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="far_7_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="far_7_0_material" texture="far_7_0_texture" specular="0.05" />
-    <mesh name="far_7_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="far_7_1_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="far_7_1_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="far_7_1_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="far_7_1_material" texture="far_7_1_texture" specular="0.05" />
-    <mesh name="left_0_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="left_0_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="left_0_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="left_0_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="left_0_0_material" texture="left_0_0_texture" specular="0.05" />
-    <mesh name="left_0_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="left_0_1_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="left_0_1_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="left_0_1_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="left_0_1_material" texture="left_0_1_texture" specular="0.05" />
-    <mesh name="left_1_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="left_1_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="left_1_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="left_1_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="left_1_0_material" texture="left_1_0_texture" specular="0.05" />
-    <mesh name="left_1_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="left_1_1_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="left_1_1_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="left_1_1_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="left_1_1_material" texture="left_1_1_texture" specular="0.05" />
-    <mesh name="left_2_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="left_2_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="left_2_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="left_2_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="left_2_0_material" texture="left_2_0_texture" specular="0.05" />
-    <mesh name="left_2_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="left_2_1_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="left_2_1_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="left_2_1_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="left_2_1_material" texture="left_2_1_texture" specular="0.05" />
-    <mesh name="left_3_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="left_3_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="left_3_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="left_3_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="left_3_0_material" texture="left_3_0_texture" specular="0.05" />
-    <mesh name="left_3_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="left_3_1_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="left_3_1_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="left_3_1_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="left_3_1_material" texture="left_3_1_texture" specular="0.05" />
-    <mesh name="left_4_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="left_4_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="left_4_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="left_4_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="left_4_0_material" texture="left_4_0_texture" specular="0.05" />
-    <mesh name="left_4_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="left_4_1_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="left_4_1_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="left_4_1_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="left_4_1_material" texture="left_4_1_texture" specular="0.05" />
-    <mesh name="left_5_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="left_5_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="left_5_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="left_5_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="left_5_0_material" texture="left_5_0_texture" specular="0.05" />
-    <mesh name="left_5_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="left_5_1_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="left_5_1_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="left_5_1_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="left_5_1_material" texture="left_5_1_texture" specular="0.05" />
-    <mesh name="left_6_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="left_6_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="left_6_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="left_6_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="left_6_0_material" texture="left_6_0_texture" specular="0.05" />
-    <mesh name="left_6_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="left_6_1_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="left_6_1_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="left_6_1_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="left_6_1_material" texture="left_6_1_texture" specular="0.05" />
-    <mesh name="left_7_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="left_7_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="left_7_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="left_7_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="left_7_0_material" texture="left_7_0_texture" specular="0.05" />
-    <mesh name="left_7_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="left_7_1_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="left_7_1_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="left_7_1_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="left_7_1_material" texture="left_7_1_texture" specular="0.05" />
-    <mesh name="right_0_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="right_0_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="right_0_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="right_0_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="right_0_0_material" texture="right_0_0_texture" specular="0.05" />
-    <mesh name="right_0_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="right_0_1_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="right_0_1_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="right_0_1_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="right_0_1_material" texture="right_0_1_texture" specular="0.05" />
-    <mesh name="right_1_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="right_1_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="right_1_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="right_1_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="right_1_0_material" texture="right_1_0_texture" specular="0.05" />
-    <mesh name="right_1_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="right_1_1_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="right_1_1_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="right_1_1_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="right_1_1_material" texture="right_1_1_texture" specular="0.05" />
-    <mesh name="right_2_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="right_2_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="right_2_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="right_2_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="right_2_0_material" texture="right_2_0_texture" specular="0.05" />
-    <mesh name="right_2_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="right_2_1_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="right_2_1_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="right_2_1_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="right_2_1_material" texture="right_2_1_texture" specular="0.05" />
-    <mesh name="right_3_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="right_3_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="right_3_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="right_3_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="right_3_0_material" texture="right_3_0_texture" specular="0.05" />
-    <mesh name="right_3_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="right_3_1_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="right_3_1_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="right_3_1_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="right_3_1_material" texture="right_3_1_texture" specular="0.05" />
-    <mesh name="right_4_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="right_4_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="right_4_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="right_4_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="right_4_0_material" texture="right_4_0_texture" specular="0.05" />
-    <mesh name="right_4_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="right_4_1_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="right_4_1_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="right_4_1_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="right_4_1_material" texture="right_4_1_texture" specular="0.05" />
-    <mesh name="right_5_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="right_5_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="right_5_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="right_5_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="right_5_0_material" texture="right_5_0_texture" specular="0.05" />
-    <mesh name="right_5_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="right_5_1_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="right_5_1_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="right_5_1_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="right_5_1_material" texture="right_5_1_texture" specular="0.05" />
-    <mesh name="right_6_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="right_6_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="right_6_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="right_6_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="right_6_0_material" texture="right_6_0_texture" specular="0.05" />
-    <mesh name="right_6_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="right_6_1_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="right_6_1_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="right_6_1_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="right_6_1_material" texture="right_6_1_texture" specular="0.05" />
-    <mesh name="right_7_0_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="right_7_0_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="right_7_0_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="right_7_0_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="right_7_0_material" texture="right_7_0_texture" specular="0.05" />
-    <mesh name="right_7_1_mesh" file="assets/Haku.obj" scale="1 1 1" />
-    <texture name="right_7_1_texture" type="2d" file="assets/Haku.png" />
+    <mesh name="right_7_1_mesh" file="mahjong_tiles/Haku.obj" scale="1 1 1" />
+    <texture name="right_7_1_texture" type="2d" file="mahjong_tiles/Haku.png" />
     <material name="right_7_1_material" texture="right_7_1_texture" specular="0.05" />
     <texture name="twin_surface_floor_texture" type="2d" builtin="flat" width="256" height="256" mark="random" random="0.12" rgb1="0.54 0.55 0.54" rgb2="0.54 0.55 0.54" markrgb="0.56 0.57 0.56" />
     <material name="twin_surface_floor_material" texture="twin_surface_floor_texture" texuniform="false" rgba="1.0 1.0 1.0 1.0" texrepeat="5.0 5.0" specular="0.05" shininess="0.1" reflectance="0.0" />

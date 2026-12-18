@@ -9,7 +9,7 @@
 #
 # The monitor shows the replay next to the reference videos, keyframe
 # comparisons, a 3D view of any saved state and the physics diagnostics
-# (README.md). It binds to loopback only.
+# (docs/building.md). It binds to loopback only.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -20,8 +20,8 @@ if [ ! -x "$PYTHON" ] || ! "$PYTHON" -c "import mujoco, uvicorn" >/dev/null 2>&1
         echo "uv is required to prepare the environment (https://docs.astral.sh/uv/)" >&2
         exit 4
     fi
-    echo "[serve_digital_twin] preparing the environment (uv sync --extra autobuild --extra test)" >&2
-    uv sync --project "$HERE" --inexact --extra autobuild --extra test >&2
+    echo "[serve_digital_twin] preparing the environment (uv sync --locked)" >&2
+    uv sync --project "$HERE" --locked --inexact >&2
 fi
 
 export MUJOCO_GL="${MUJOCO_GL:-egl}"

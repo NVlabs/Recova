@@ -1,0 +1,54 @@
+{
+  "objects": {
+    "apple_pencil": {
+      "position": [
+        0.299,
+        0.199,
+        0.74985
+      ],
+      "quaternion": [
+        0.9136690650826087,
+        0.0,
+        0.0,
+        -0.4064589026101801
+      ]
+    },
+    "pencil_sleeve": {
+      "position": [
+        0.29496047,
+        -0.11624842,
+        0.7461
+      ],
+      "quaternion": [
+        0.7779617308605192,
+        0.0,
+        0.0,
+        -0.628311662566043
+      ]
+    },
+    "pencil_tray": {
+      "position": [
+        0.29453957,
+        -0.11429321,
+        0.74765
+      ],
+      "quaternion": [
+        0.7779617308605192,
+        0.0,
+        0.0,
+        -0.628311662566043
+      ]
+    }
+  },
+  "base_registration": {
+    "left": {
+      "position": [
+        -0.0021002555181,
+        0.232051261994,
+        0.75
+      ],
+      "evidence": "Left base pose estimated from the pencil-box station geometry and top camera view."
+    }
+  },
+  "evidence": "Initial poses estimated from the pencil-box demonstration on the YAM Ultra workstation."
+}
